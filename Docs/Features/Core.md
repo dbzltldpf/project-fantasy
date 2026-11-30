@@ -14,7 +14,7 @@
 | [IDamageMultiplier.cs](../../Assets/Project/Scripts/Core/Interfaces/IDamageMultiplier.cs) | 피해 배율 (`GetMultiplier`, 보스 부위 등), Health가 방어력 계산 전에 호출 |
 | [IDamageFilter.cs](../../Assets/Project/Scripts/Core/Interfaces/IDamageFilter.cs) | 피해를 받을지 결정 (`CanReceive`, false면 무시 + `Rejected`), Health가 방어 판정 전에 호출 (적 진영 구역·무기 제한) |
 | [DamageType.cs](../../Assets/Project/Scripts/Core/Types/DamageType.cs) | `Physical` / `Magic` (방어력 종류 구분) |
-| [DamageResult.cs](../../Assets/Project/Scripts/Core/Types/DamageResult.cs) | `Applied` / `Blocked` / `Ignored` (투사체가 박힐지 튕길지 등 공격 측 반응 결정) |
+| [DamageResult.cs](../../Assets/Project/Scripts/Core/Types/DamageResult.cs) | `Applied` / `Blocked` / `Ignored`(사망·무적·0 피해) / `Rejected`(피해 필터 거부, "무효") (투사체가 박힐지 튕길지, 히트스톱 여부 등 공격 측 반응 결정) |
 | [DamageInfo.cs](../../Assets/Project/Scripts/Core/Types/DamageInfo.cs) | 피해 정보 값 타입 (양, 타격 지점, 방향, 가해자, 종류, 맞은 콜라이더 `HitCollider`, 경직 횟수 `StaggerLimit`), `WithAmount` |
 | [TransformExtensions.cs](../../Assets/Project/Scripts/Utils/TransformExtensions.cs) | `FindDeepChild` 하위 계층 이름 탐색 (초기화 전용) |
 | [IKillRewardReceiver.cs](../../Assets/Project/Scripts/Core/Interfaces/IKillRewardReceiver.cs) | 처치 보상 수신 (`KillReward`가 호출, 플레이어는 숙련 경험치) |
@@ -54,3 +54,4 @@
 | 2026-11-05 | `IDamageMultiplier`, `DamageInfo.HitCollider` 추가 |
 | 2026-11-17 | `IDamageFilter` 추가 |
 | 2026-11-10 | `DamageInfo.StaggerLimit`·`NoStaggerLimit` 추가 |
+| 2026-11-30 | `DamageResult.Rejected` 추가 (무효를 무적·사망과 구분) |

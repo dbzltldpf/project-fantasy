@@ -379,8 +379,8 @@
 | HitStop | Animator | 멈출 애니메이터 | 자동 |
 | EquipmentVisual | Right / Left Hand Slot | 손 소켓 | 자동 (`handslot.r/l`) |
 | PlayerAmmoVisual · PlayerRangedWeapon · PlayerMagicCaster · PlayerMasteryRewarder · QuickSlots | — | 설정 없음 | — |
-| HealthSoundEmitter | Hit / Heavy Hit / Block / Guard Break / Death Sound | 맞을 때 소리 | `Hit_Player` / 비움 / `Block` / `GuardBreak` / 비움 |
-| AttackSoundEmitter · PlayerSoundEmitter | Sound Player / Draw·Reload·Equip·Pick Up Sound | 공격 소리(데이터에서) / 플레이어 행동 소리 | 비움(자동) / `Draw_Bow`·`Reload_CrossBow`·`Equip`·`PickUp` |
+| HealthSoundEmitter | Hit / Heavy Hit / Block / Guard Break / Rejected / Death Sound | 맞을 때 소리 | `Hit_Player` / 비움 / `Block` / `GuardBreak` / 비움 / 비움 |
+| AttackSoundEmitter · PlayerSoundEmitter | Sound Player / Draw·Reload·Equip·Pick Up·Reject Sound | 공격 소리(데이터에서) / 플레이어 행동 소리 | 비움(자동) / `Draw_Bow`·`Reload_CrossBow`·`Equip`·`PickUp`·`Rejected` |
 
 ## 적 프리팹 컴포넌트
 레이어는 **Enemy**. 루트에 `EnemyController`를 붙이면 Navigator(NavMeshAgent)·Animator·Perception·Loadout(EquipmentVisual·MeleeAttacker·ShieldGuard)·Health·HitStop·KillReward가 자동 추가된다.
@@ -400,7 +400,7 @@
 | 자식: Skeleton 모델 | Animator Controller | 상태 재생 | `Create Enemy Animator` 결과 |
 | 자식: EnemyHealthBar | Hide Delay | 전투 종료 후 체력바 유지 | 4 |
 | ProjectileStickBones (직접 추가) | Skinned Mesh | 화살이 박힐 뼈 탐색 (사망 모션을 따라감) | 비움 (자식 자동) |
-| HealthSoundEmitter · AttackSoundEmitter (직접 추가) | Hit / Heavy Hit / Block / Guard Break / Death Sound | 맞을 때·공격 소리 | `Hit_Skeleton` / `Hit_Heavy` / `Block` / `GuardBreak` / `Death_Skeleton` ([Audio](Features/Audio.md)) |
+| HealthSoundEmitter · AttackSoundEmitter (직접 추가) | Hit / Heavy Hit / Block / Guard Break / Rejected / Death Sound | 맞을 때·공격 소리 | `Hit_Skeleton` / `Hit_Heavy` / `Block` / `GuardBreak` / `Rejected` / `Death_Skeleton` ([Audio](Features/Audio.md)) |
 | PartBreakSoundEmitter (보스, 직접 추가) | Break Sound | 부위 파괴음 | `PartBreak` |
 | BreakablePartManager (보스, 직접 추가) | Breakable Parts | 부위별 이름·히트박스·렌더러·내구도 비율·배율 | 히트박스 = 뼈 아래 콜라이더, 렌더러 = 부위 메시, 비율 합계는 1보다 충분히 낮게 ([Part Break](Features/PartBreak.md)) |
 | PartBreakGroggy (보스, 직접 추가) | Groggy Duration | 부위 파괴 시 그로기 시간 | 3 |
@@ -435,6 +435,7 @@
 | UI Presenters | PlayerHudPresenter | Experience / Level Up / Tier Unlock Format | 숙련 안내 문구, 기본값 (`{0}` 이름, `{1}` 값, `{2}` 티어) |
 | 데미지 숫자 스포너 | DamageNumberSpawner | Pool Root | 비움 (`Pools/DamageNumbers` 자동) |
 | 데미지 숫자 스포너 | DamageNumberSpawner | Immune Text / Immune Color | `무효` / 회색 (적 진영 구역 밖 공격) |
+| 데미지 숫자 스포너 | DamageNumberSpawner | Guard Break Text / Guard Break Color / Text Raise | `가드 파괴` / 주황 / 0.3 (숫자와 겹치면 0.4~0.5) |
 | 필드 아이템 | WorldItem | Item / Count / Tier / Model Root | 아이템 / 수량 (장비는 1) / 티어 / 비움 |
 | 허수아비 | Health · TrainingDummy · DamageNumberEmitter · KillReward | Invincible Duration / Virtual Health / Experience | 0 / 100 / 30 |
 | 스폰 지점 | EnemySpawner | Enemy Prefab / Count / Spawn Radius / Respawn Delay | 적 프리팹 / 3 / 5 / 30 |

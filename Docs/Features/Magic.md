@@ -9,7 +9,7 @@
 | **Wand** | 방패 또는 마법서 | 화면 중앙 방향 **직선 마법탄** (단일 대상) | 방패면 가드, 마법서면 없음 |
 | **Staff** | **마법서만** (`allowsShield = false`) | 조준 모드에서만: 마법진 위치에 시전 | **조준 모드**: 마법진이 지면을 따라다님 + 숄더뷰 |
 
-- **쿨타임**: 마법별 재사용 대기 (시전 시작 시 적용), 대기 중 좌클릭 무시.
+- **쿨타임**: 마법별 재사용 대기 (시전 시작 시 적용). 쿨타임 중 조준하면 조준점 아래 게이지가 차오르고(다 차면 사라짐), Staff 조준 중 좌클릭하면 거부음("툭"). Wand는 선입력 버퍼가 받아 줌.
 - **Staff 범위 마법**: 시전 시작 시 조준 모드 해제 → 시전 모션 → 시전 위치에 마법진이 남고 `activationDelay` 후 범위 피해 → 시전 종료 시 우클릭 유지면 조준 모드 복귀.
 - **데미지**: `장착 개체 마법력 × 무기 숙련 보너스 × 마법 damageMultiplier × 마법서 배율(활성 시, 등급·마법서 숙련 보너스 반영)` 반올림 ([Mastery](Mastery.md)), 피해 종류는 **마법**(받는 쪽 마법 방어력 적용).
 
@@ -22,7 +22,7 @@
 | [MagicWeaponData.cs](../../Assets/Project/Scripts/Magic/Data/MagicWeaponData.cs) | 마법 무기 (WeaponData 상속): 마법, 마법탄 발사 지점 |
 | [SpellCaster.cs](../../Assets/Project/Scripts/Magic/SpellCaster.cs) | 조준 마법진 표시, 시전 위치 마법진 + 지연 발동, `OverlapSphereNonAlloc` 범위 피해(대상당 1회) |
 | [GroundTargeting.cs](../../Assets/Project/Scripts/Magic/GroundTargeting.cs) | 조준 레이의 지면 지점, 사거리 밖이면 사거리 끝 지면으로 제한 |
-| [PlayerMagicCaster.cs](../../Assets/Project/Scripts/Player/PlayerMagicCaster.cs) | 장착 마법, 마법별 쿨타임, 데미지 계산(마법서 배율) |
+| [PlayerMagicCaster.cs](../../Assets/Project/Scripts/Player/PlayerMagicCaster.cs) | 장착 마법, 마법별 쿨타임(`IsCoolingDown`·`ReadyRatio`), 거부 알림(`CastRejected`), 데미지 계산(마법서 배율) |
 | [States/](../../Assets/Project/Scripts/Player/States/) | `PlayerCastState`(시전), `PlayerSpellTargetState`(Staff 조준 모드) |
 
 마법탄 비행·명중은 [Ranged Combat](RangedCombat.md)의 `RangedAttacker`/`Projectile`을 공유한다.
@@ -108,3 +108,4 @@ PlayerCastState
 | 2026-10-08 | 마법 에셋 위치 `Data/Player`, 적 전용 마법(마법탄·예고형 범위 마법) 분리 |
 | 2026-11-23 | 튜닝: Staff 범위 마법(`AreaSpell`) 조준 유지 0.3·발동 지연 0.3·반경 4·쿨타임 2 |
 | 2026-11-27 | 시전·명중 소리: `SpellData.castSound·impactSound`, 시전 시작 알림(`SpellCaster.CastStarted`·`NotifyCastStarted`: 조준 범위 마법은 조준 시작, 그 외 시전 모션 시작), `AreaCast`·`AreaActivated` 이벤트, 투사체 마법 발사음은 비움. 적 범위 마법 쿨타임 3 → 5 ([Audio](Audio.md)) |
+| 2026-11-30 | 쿨타임 피드백: `PlayerMagicCaster.ReadyRatio`·`IsCoolingDown`(조준점 게이지), Staff 조준 중 쿨타임 클릭 시 `CastRejected` → 거부음 |

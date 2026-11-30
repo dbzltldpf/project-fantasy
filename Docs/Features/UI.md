@@ -6,7 +6,7 @@
 ## 구성 스크립트
 | 파일 | 책임 |
 |---|---|
-| [CrosshairView.cs](../../Assets/Project/Scripts/UI/CrosshairView.cs) | 화면 중앙 조준점: 평소엔 점(`defaultRoot`), 조준 모드엔 조준점(`aimRoot`) 전환(`SetAiming`), 활 당김 게이지(`SetDraw`: 채움 비율, 가득 차면 색 변경) |
+| [CrosshairView.cs](../../Assets/Project/Scripts/UI/CrosshairView.cs) | 화면 중앙 조준점: 평소엔 점(`defaultRoot`), 조준 모드엔 조준점(`aimRoot`) 전환(`SetAiming`), 조준점 아래 게이지(`SetDraw`: 활 당김·마법 쿨타임 공용, 채움 비율, 가득 차면 색 변경) |
 | [DamageNumberEmitter.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumberEmitter.cs) | `Health.Damaged`·`Rejected` 구독 → 스포너에 숫자·무효 표시 요청 (허수아비·적 공용) |
 | [DamageNumberSpawner.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumberSpawner.cs) | 씬 단위 데미지 숫자 생성·풀링, 겹침 방지 랜덤 오프셋, 무효 글자(`SpawnImmune`) |
 | [DamageNumber.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumber.cs) | 떠오르며 사라지는 TextMeshPro 숫자·글자(`ShowText`), 카메라 방향 빌보드, `SetText`로 GC 없음 |
@@ -30,11 +30,12 @@
 ## 동작 흐름
 ```
 조준: PlayerController.AimViewChanged → PlayerAimPresenter → CrosshairView.SetAiming / ThirdPersonCamera.SetAiming
-당김: PlayerAimPresenter.LateUpdate (조준 중만) → CrosshairView.SetDraw(PlayerController.Draw 비율), 조준 해제 시 숨김
+게이지: PlayerAimPresenter.LateUpdate (조준 중만) → 활 당김 중이면 Draw 비율, 마법 쿨타임 중이면 ReadyRatio, 아니면 숨김 → CrosshairView.SetDraw
 아이템: Inventory·QuickSlots·IItemActions 변경 → PlayerMenuPresenter / PlayerHudPresenter → InventoryWindow · QuickSlotBarView · AmmoCounterView · NoticeView
 숙련: WeaponMastery.ExperienceGained·LevelChanged → MasteryWindow(해당 줄만) · PlayerHudPresenter → NoticeView
 피해: Health.Damaged → DamageNumberEmitter → DamageNumberSpawner.Spawn(피해량, 타격 지점) → DamageNumber (수명 후 풀 반환)
 무효: Health.Rejected → DamageNumberEmitter → DamageNumberSpawner.SpawnImmune(타격 지점) → DamageNumber.ShowText("무효")
+가드 파괴: ShieldGuard.GuardBroken → DamageNumberEmitter → DamageNumberSpawner.SpawnGuardBreak(타격 지점) → ShowText("가드 파괴")
 목표: ObjectiveTracker.StepCompleted·Changed → ObjectivePresenter → ObjectiveView (단계 완료 연출 후 다음 목표)
 화면 전환: TitleView·EndingView 버튼 / StageDirector.AllStagesCleared → GameFlowPresenter ([Flow](Flow.md))
 내레이션: StageDirector.GoToStage → NarrationPlayer.Play → NarrationView.Show / Hide ([Narration](Narration.md))
@@ -51,6 +52,8 @@
 | DamageNumber | alphaOverLifetime / scaleOverLifetime | 1→0 / 1 | 수명 비율별 투명도·크기 커브 |
 | DamageNumberSpawner | damageColor | 흰색 | 숫자 색 |
 | DamageNumberSpawner | immuneText / immuneColor | `무효` / 회색 | 피해 거부(적 진영 구역 밖 공격) 시 글자·색 |
+| DamageNumberSpawner | guardBreakText / guardBreakColor | `가드 파괴` / 주황 | 양손검으로 가드를 깼을 때 글자·색 |
+| DamageNumberSpawner | textRaise | 0.3 | 글자를 같은 타격의 데미지 숫자보다 위로 올리는 높이 (m) |
 | DamageNumberSpawner | spawnOffset / randomHorizontalRadius | (0, 0.3, 0) / 0.3 | 타격 지점 기준 위치, 겹침 방지 반경 |
 | DamageNumberSpawner | poolRoot | 비움 | 숫자 부모 (비우면 `Pools/DamageNumbers/프리팹 이름`) |
 | StatusBarView | warningThreshold / blinkSpeed / minBlinkAlpha | 0.3 / 2 / 0.35 | 깜빡임 시작 비율 / 속도 / 가장 흐린 알파 |
@@ -85,3 +88,4 @@
 | 2026-11-23 | 일시정지 메뉴에 프레임 제한 드롭다운(`FrameRateDropdownView`, DevPanel 밖) |
 | 2026-11-25 | 일시정지 메뉴 조작표(`ControlsPanel`, 레이아웃만), Pretendard-Regular 아틀라스 2048 (두 번째 아틀라스·SubMesh 방지) |
 | 2026-11-25 | 기본 조준점(평소 점·조준 모드 조준점), 활 당김 게이지(`CrosshairView.SetDraw`), 설정 드롭다운 공용 View(`SettingsDropdownView`, 화면 모드 추가), Canvas Scaler 1920x1080 |
+| 2026-11-30 | 조준점 게이지에 마법 쿨타임 표시, "가드 파괴" 글자(`SpawnGuardBreak`, 글자 표시 공용 `SpawnText`, `textRaise`) |
