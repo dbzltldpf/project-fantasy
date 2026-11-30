@@ -12,7 +12,7 @@
 | [PlayerAnimator.cs](../../Assets/Project/Scripts/Player/PlayerAnimator.cs) | 애니메이터 상태 재생(해시 캐싱, 중복 CrossFade 방지), 무기별 대기 모션, 상태 누락 검증 (상태 이름은 `PlayerAnimationData`), 자세 고정은 `AnimatorPoseHold`(적과 공용) |
 | [PlayerLoadout.cs](../../Assets/Project/Scripts/Player/PlayerLoadout.cs) | 장착 무기·보조 장비 **개체** 적용, 무기와 맞지 않는 보조 장비 비활성, `IWeaponWielder` 구현(현재 무기 종류, 없으면 Unarmed) ([Weapon](Weapon.md), [Inventory](Inventory.md)) |
 | [PlayerRangedWeapon.cs](../../Assets/Project/Scripts/Player/PlayerRangedWeapon.cs) / [PlayerAmmoVisual.cs](../../Assets/Project/Scripts/Player/PlayerAmmoVisual.cs) | 원거리 발사·장전 규칙, 화살 표시 ([Ranged Combat](RangedCombat.md)) |
-| [PlayerMagicCaster.cs](../../Assets/Project/Scripts/Player/PlayerMagicCaster.cs) | 마법 쿨타임·데미지 ([Magic](Magic.md)) |
+| [PlayerMagicCaster.cs](../../Assets/Project/Scripts/Player/PlayerMagicCaster.cs) | 마법 쿨타임·쿨타임 비율(`ReadyRatio`)·거부 알림(`CastRejected`)·데미지 ([Magic](Magic.md)) |
 | [PlayerAimPresenter.cs](../../Assets/Project/Scripts/Player/PlayerAimPresenter.cs) | 조준 뷰 → 카메라 숄더뷰·조준점, 조준 중 활 당김 게이지 |
 | [AimHeadFader.cs](../../Assets/Project/Scripts/Player/AimHeadFader.cs) | 조준 뷰 동안 머리 메시를 디더 반투명 머티리얼로 교체 (숄더뷰에서 화면 가림 방지) |
 | [RangedDraw.cs](../../Assets/Project/Scripts/Player/RangedDraw.cs) | 활 당김 비율 (`PlayerController.Draw`, [Ranged Combat](RangedCombat.md)) |
@@ -204,3 +204,4 @@ flowchart LR
 | 2026-11-25 | 인벤토리 키 Tab → I (조작표와 일치) |
 | 2026-11-25 | 근접 공격을 조준점(카메라) 방향으로, 조준 머리 페이드(`AimHeadFader`), 석궁 장전 중 회피·이동·무기 교체, 발사 후 회피 캔슬, `HasMoveInput`·`TryHandleQuickSlot`·`CanUseItems` 공용화, 활 당김(`Draw`), 플레이어 피격 경직 0.45초(전용 에셋) |
 | 2026-11-27 | 소리 알림: `PlayerItemHandler.Equipped`(직접 바꿀 때만)·`PickedUp`, `RangedDraw.Started`, `PlayerSpellTargetState.Enter`·`PlayerCastState`에서 시전 시작 알림, `PlayerAttackState`의 `IActionContext.PlaySound` ([Audio](Audio.md)) |
+| 2026-11-30 | `PlayerAimPresenter` 게이지: 활 당김 우선, 아니면 마법 쿨타임. `PlayerSpellTargetState`에서 쿨타임 중 클릭 시 `NotifyCastRejected` |

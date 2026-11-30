@@ -12,14 +12,17 @@ namespace ProjectFantasy.Audio
         [SerializeField] private SoundData reloadSound;
         [SerializeField] private SoundData equipSound;
         [SerializeField] private SoundData pickUpSound;
+        [SerializeField] private SoundData rejectSound;
         private PlayerController controller;
         private PlayerRangedWeapon rangedWeapon;
         private PlayerItemHandler itemHandler;
+        private PlayerMagicCaster magicCaster;
         private void Awake()
         {
             controller = GetComponent<PlayerController>();
             rangedWeapon = GetComponent<PlayerRangedWeapon>();
             itemHandler = GetComponent<PlayerItemHandler>();
+            magicCaster = GetComponent<PlayerMagicCaster>();
             if (soundPlayer == null) soundPlayer = FindFirstObjectByType<SoundPlayer>();
         }
         private void OnEnable()
@@ -28,6 +31,7 @@ namespace ProjectFantasy.Audio
             rangedWeapon.LoadedChanged += HandleReloadChanged;
             itemHandler.Equipped += HandleEquipped;
             itemHandler.PickedUp += HandlePickUp;
+            magicCaster.CastRejected += HandleCastRejected;
         }
         private void OnDisable()
         {
@@ -35,6 +39,7 @@ namespace ProjectFantasy.Audio
             rangedWeapon.LoadedChanged -= HandleReloadChanged;
             itemHandler.Equipped -= HandleEquipped;
             itemHandler.PickedUp -= HandlePickUp;
+            magicCaster.CastRejected -= HandleCastRejected;
         }
         private void HandleDrawStarted()
         {
@@ -52,7 +57,10 @@ namespace ProjectFantasy.Audio
         {
             soundPlayer.Play(pickUpSound, transform.position);
         }
-
+        private void HandleCastRejected()
+        {
+            soundPlayer.Play(rejectSound, transform.position);
+        }
     }
 
 }

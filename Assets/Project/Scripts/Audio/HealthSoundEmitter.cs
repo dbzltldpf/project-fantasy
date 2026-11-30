@@ -18,6 +18,7 @@ namespace ProjectFantasy.Audio
         [SerializeField] private SoundData blockSound;
         [SerializeField] private SoundData guardBreakSound;
         [SerializeField] private SoundData deathSound;
+        [SerializeField] private SoundData rejectedSound;
         private Health health;
         private ShieldGuard shieldGuard;
         private void Awake()
@@ -31,6 +32,7 @@ namespace ProjectFantasy.Audio
             health.Damaged += HandleDamaged;
             health.Blocked += HandleBlocked;
             health.Died += HandleDied;
+            health.Rejected += HandleRejected;
             if (shieldGuard != null) shieldGuard.GuardBroken += HandleGuardBroken;
         }
         private void OnDisable()
@@ -38,6 +40,7 @@ namespace ProjectFantasy.Audio
             health.Damaged -= HandleDamaged;
             health.Blocked -= HandleBlocked;
             health.Died -= HandleDied;
+            health.Rejected -= HandleRejected;
             if (shieldGuard != null) shieldGuard.GuardBroken -= HandleGuardBroken;
         }
         // 물리만 재생 (마법은 투사체 명중음이 담당), 양손검이면 무거운 타격음
@@ -49,11 +52,12 @@ namespace ProjectFantasy.Audio
             soundPlayer.Play(isHeavy ? heavyHitSound : hitSound, damageInfo.HitPoint);
         }
         private void HandleBlocked(DamageInfo damageInfo) => soundPlayer.Play(blockSound, damageInfo.HitPoint);
-        private void HandleGuardBroken()
+        private void HandleGuardBroken(DamageInfo damageInfo)
         {
             guardBrokenFrame = Time.frameCount;
-            soundPlayer.Play(guardBreakSound, transform.position);
+            soundPlayer.Play(guardBreakSound, damageInfo.HitPoint);
         }
         private void HandleDied() => soundPlayer.Play(deathSound, transform.position);
+        private void HandleRejected(DamageInfo damageInfo) => soundPlayer.Play(rejectedSound, damageInfo.HitPoint);
     }
 }

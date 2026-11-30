@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ProjectFantasy.Magic;
 using ProjectFantasy.Mastery;
@@ -12,7 +13,8 @@ namespace ProjectFantasy.Player
     public sealed class PlayerMagicCaster : MonoBehaviour
     {
         private const float NoMultiplier = 1f;
-
+        private const float FullRatio = 1f;
+        private const float NoCooldown = 0f;
         private readonly Dictionary<SpellData, float> readyTimes = new Dictionary<SpellData, float>();
         private PlayerLoadout loadout;
         private WeaponMastery mastery;
@@ -22,6 +24,20 @@ namespace ProjectFantasy.Player
         public bool IsEquipped => CurrentSpell != null;
         public bool RequiresTargeting => IsEquipped && CurrentSpell.RequiresTargeting;
         public bool IsReady => IsEquipped && (!readyTimes.TryGetValue(CurrentSpell, out float readyTime) || Time.time >= readyTime);
+        // 마법 무기를 들고 쿨타임이 도는 중
+        public bool IsCoolingDown => IsEquipped && !IsReady;
+        // 쿨타임 진행 비율 (0 = 방금 사용, 1 = 사용 가능)
+        public float ReadyRatio
+        {
+            get
+            {
+                if (!IsEquipped || !readyTimes.TryGetValue(CurrentSpell, out float readyTime) || CurrentSpell.Cooldown <= NoCooldown) return FullRatio;
+                return Mathf.Clamp01(FullRatio - (readyTime - Time.time) / CurrentSpell.Cooldown);
+            }
+        }
+        // 쿨타임 중 시전 시도 알림 (실패음용)
+        public event Action CastRejected;
+        public void NotifyCastRejected() => CastRejected?.Invoke();
 
         private void Awake()
         {

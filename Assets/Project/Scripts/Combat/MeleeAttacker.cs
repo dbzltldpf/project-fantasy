@@ -128,8 +128,8 @@ namespace ProjectFantasy.Combat
                 Collider nearestCollider = HitColliderUtility.FindNearest(hitBuffer, hitBufferTargets, hitCount, target, referencePoint);
 
                 Vector3 hitPoint = nearestCollider.ClosestPoint(referencePoint);
-                target.TakeDamage(new DamageInfo(currentDamage, hitPoint, nearestCollider, GetHitDirection(hitPoint), gameObject, staggerLimit: staggerLimit));
-                ApplyHitStop(nearestCollider);
+                DamageResult result = target.TakeDamage(new DamageInfo(currentDamage, hitPoint, nearestCollider, GetHitDirection(hitPoint), gameObject, staggerLimit: staggerLimit));
+                if (result != DamageResult.Rejected) ApplyHitStop(nearestCollider);
             }
         }
 

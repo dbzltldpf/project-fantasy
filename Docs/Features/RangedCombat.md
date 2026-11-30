@@ -94,7 +94,7 @@ Release → 속도 × Lerp(minDrawSpeedMultiplier, 1, 비율)
 - `IDamageable`이면 피해(화살 = 장착 개체 공격력, 물리 / 마법탄 = 마법 피해), 명중 이펙트(1회 재생) 후 화살은 박힘 / 마법탄은 소멸.
 - 박힐 때 부모로 붙이지 않고 **맞은 Transform 기준 로컬 자세를 기억해 `LateUpdate`에서 추적** → 움직이는 대상도 따라감.
 - 추적 대상: 맞은 콜라이더의 부모에 `ProjectileStickBones`가 있으면 **맞은 지점에서 가장 가까운 뼈** → 적이 죽어 쓰러져도 화살이 공중에 남지 않음. 없으면 맞은 콜라이더의 Transform.
-- **방패에 막히면**(`DamageResult.Blocked`) 박히지 않고 명중 이펙트 후 풀 반환 (플레이어 몸에 화살이 남지 않음).
+- **방패에 막히거나 무효 처리되면**(`DamageResult.Blocked`·`Rejected`) 박히지 않고 명중 이펙트 후 풀 반환 (플레이어 몸에 화살이 남지 않음, 무효 대상에 화살이 꽂히지 않음). 무효일 때는 명중음도 생략하고 대상의 무효 소리만 난다.
 - **`NonStickSurface`가 붙은 콜라이더**(구역 문 벽 등)도 박히지 않고 명중 이펙트 후 풀 반환. 명중 시 `TryGetComponent`로 한 번만 검사.
 - 대상이 **파괴/비활성화되면 즉시 풀 반환**, 그 외 `stickDuration` 후, 비행 중 `lifetime` 초과 시 반환.
 - 투사체는 `PrefabPool<Projectile>`, 이펙트는 `EffectPool`로 풀링 ([Combat](Combat.md)).
@@ -170,3 +170,4 @@ Release → 속도 × Lerp(minDrawSpeedMultiplier, 1, 비율)
 | 2026-11-18 | 박히지 않는 표면 표시 컴포넌트(`NonStickSurface`, [World](World.md) 구역 문 벽) |
 | 2026-11-25 | 활 당기기(`RangedDraw`: 당김 비율로 속도·데미지, 조준 windup 게이트, 당김 게이지), 착탄 마커, 화살이 가장 가까운 뼈에 박힘(`ProjectileStickBones`), 석궁 장전을 이동·회피·무기 교체로 취소·멈췄을 때만 자동 장전, 발사 후 회피 캔슬, 석궁 데미지 상향(한손 20~26, 양손 36~46), 활 속도 50·화살 중력 10 |
 | 2026-11-27 | 발사·명중 소리: `AmmoData.fireSound·impactSound` → `ProjectileProfile.FireSound·ImpactSound`, `RangedAttacker.ShotFired`(프로필 포함)·`Impacted`, 활 당기기 시작 알림(`RangedDraw.Started`) ([Audio](Audio.md)) |
+| 2026-11-30 | 무효 처리된 화살은 튕김, `PlayImpactEffect`·`Impacted`에 `DamageResult` 전달 (무효면 명중음 생략) |

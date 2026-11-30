@@ -130,7 +130,7 @@ Dead: 콜라이더·에이전트 끔, 사망 모션 → corpseDuration 후 비�
 
 ### 피해·보상
 - 방패가 있으면 막기 중 정면 공격 완전 방어, 평소에도 `defense`/`magicDefense`로 감소 ([Combat](Combat.md)).
-- 방패에 막힌 화살은 박히지 않고 사라진다 (`DamageResult.Blocked`).
+- 방패에 막히거나 무효 처리된 화살은 박히지 않고 사라진다 (`DamageResult.Blocked`·`Rejected`).
 - 처치 시 `KillReward`가 기여자마다 `experience` 지급 → 플레이어 무기·보조 장비 숙련 ([Mastery](Mastery.md)), `EnemyLoot`가 드랍.
 
 ### 머리 위 체력바

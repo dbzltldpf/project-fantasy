@@ -8,6 +8,8 @@ namespace ProjectFantasy.Core
         // 가드로 막힘
         Blocked,
         // 사망·무적·0 피해로 무시
-        Ignored
+        Ignored,
+        // 피해 필터가 거부 (진영 구역 밖·허용되지 않은 무기, "무효" 표시)
+        Rejected
     }
 }

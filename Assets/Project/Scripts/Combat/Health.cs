@@ -54,7 +54,7 @@ namespace ProjectFantasy.Combat
             if (damageFilter != null && !damageFilter.CanReceive(damageInfo))
             {
                 Rejected?.Invoke(damageInfo);
-                return DamageResult.Ignored;
+                return DamageResult.Rejected;
             }
             if (damageBlocker != null && damageBlocker.TryBlock(damageInfo))
             {

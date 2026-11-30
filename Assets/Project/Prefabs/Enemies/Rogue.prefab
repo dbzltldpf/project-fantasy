@@ -333,6 +333,7 @@ MonoBehaviour:
   blockSound: {fileID: 11400000, guid: 453b6cd40799ac24abcba80de9359c9f, type: 2}
   guardBreakSound: {fileID: 11400000, guid: c7fd7b843d924474bafbb81608d75a32, type: 2}
   deathSound: {fileID: 11400000, guid: 9cb632ea31f604540aafd336847fbb05, type: 2}
+  rejectedSound: {fileID: 11400000, guid: 7705e3c844fa13448887074a6139dc3f, type: 2}
 --- !u!114 &3112752680142813749
 MonoBehaviour:
   m_ObjectHideFlags: 0

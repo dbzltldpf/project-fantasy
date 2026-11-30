@@ -93,11 +93,12 @@ namespace ProjectFantasy.Combat
                 result = target.TakeDamage(new DamageInfo(shot.Damage, hit.point, hit.collider, direction.normalized, shot.Instigator, shot.DamageType));
             }
 
-            if (owner != null) owner.PlayImpactEffect(profile, hit.point, hit.normal);
+            if (owner != null) owner.PlayImpactEffect(profile, hit.point, hit.normal, result);
 
             bool canStick = !hit.collider.TryGetComponent(out NonStickSurface _);
-            // 방패나 박히지 않는 표면이면 튕겨 나감 (풀 반환)
-            if (profile.StickOnHit && result != DamageResult.Blocked && canStick) StickTo(ResolveStickTarget(hit), hit.point, Quaternion.LookRotation(velocity));
+            // 방패에 막히거나 무효 처리되면 튕겨 나감 (박히지 않는 표면도 동일)
+            bool isDeflected = result == DamageResult.Blocked || result == DamageResult.Rejected;
+            if (profile.StickOnHit && !isDeflected && canStick) StickTo(ResolveStickTarget(hit), hit.point, Quaternion.LookRotation(velocity));
             else Release();
         }
 

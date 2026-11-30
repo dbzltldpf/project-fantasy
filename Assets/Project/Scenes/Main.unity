@@ -2797,6 +2797,7 @@ MonoBehaviour:
   reloadSound: {fileID: 11400000, guid: cc3b14b73eccb6148b79803c781f87fb, type: 2}
   equipSound: {fileID: 11400000, guid: 38e3a0334b014b7479452442f5512774, type: 2}
   pickUpSound: {fileID: 11400000, guid: 446c08a4f2874a74c9cbecf6ba8df840, type: 2}
+  rejectSound: {fileID: 11400000, guid: 7705e3c844fa13448887074a6139dc3f, type: 2}
 --- !u!1 &220313848
 GameObject:
   m_ObjectHideFlags: 0

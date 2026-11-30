@@ -10,10 +10,10 @@
 |---|---|
 | [Audio/SoundData.cs](../../Assets/Project/Scripts/Audio/SoundData.cs) | 소리 하나의 설정 SO: 클립 배열(무작위 선택), 볼륨, 피치 범위(재생마다 무작위), 2D/3D(`spatialBlend`) |
 | [Audio/SoundPlayer.cs](../../Assets/Project/Scripts/Audio/SoundPlayer.cs) | 씬에 하나. AudioSource 풀(16개)을 돌려 쓰며 `Play(SoundData, 위치)`. 다 차면 가장 오래된 소리를 덮어씀, 데이터·클립이 비면 건너뜀 |
-| [Audio/HealthSoundEmitter.cs](../../Assets/Project/Scripts/Audio/HealthSoundEmitter.cs) | 맞을 때: `Health.Damaged`(물리만, 양손검이면 무거운 소리)·`Blocked`·`Died`, `ShieldGuard.GuardBroken`. 가드가 깨진 프레임에는 피격음을 건너뜀 |
+| [Audio/HealthSoundEmitter.cs](../../Assets/Project/Scripts/Audio/HealthSoundEmitter.cs) | 맞을 때: `Health.Damaged`(물리만, 양손검이면 무거운 소리)·`Blocked`·`Rejected`(무효)·`Died`, `ShieldGuard.GuardBroken`(맞은 지점). 가드가 깨진 프레임에는 피격음을 건너뜀 |
 | [Audio/AttackSoundEmitter.cs](../../Assets/Project/Scripts/Audio/AttackSoundEmitter.cs) | 공격할 때: `MeleeAttacker.SoundCued`(휘두르기), `RangedAttacker.ShotFired`·`Impacted`(발사·명중), `SpellCaster.CastStarted`·`AreaActivated`(시전·폭발). 없는 컴포넌트는 건너뜀 |
 | [Audio/PartBreakSoundEmitter.cs](../../Assets/Project/Scripts/Audio/PartBreakSoundEmitter.cs) | 보스 `BreakablePartManager.PartBroken` → 그 부위 히트박스 중심에서 파괴음 |
-| [Audio/PlayerSoundEmitter.cs](../../Assets/Project/Scripts/Audio/PlayerSoundEmitter.cs) | 플레이어 행동: 활 당기기(`RangedDraw.Started`), 석궁 장전 완료(`LoadedChanged(true)`), 장비 교체(`Equipped`), 줍기(`PickedUp`) |
+| [Audio/PlayerSoundEmitter.cs](../../Assets/Project/Scripts/Audio/PlayerSoundEmitter.cs) | 플레이어 행동: 활 당기기(`RangedDraw.Started`), 석궁 장전 완료(`LoadedChanged(true)`), 장비 교체(`Equipped`), 줍기(`PickedUp`), 마법 쿨타임 중 시전 시도(`CastRejected`) |
 | [Audio/GateSoundEmitter.cs](../../Assets/Project/Scripts/Audio/GateSoundEmitter.cs) | `AreaGate.Opened`·`Closed` (2D, 진행 알림) |
 | [Audio/WindowSoundEmitter.cs](../../Assets/Project/Scripts/Audio/WindowSoundEmitter.cs) | `InventoryWindow.OpenChanged` → 열기·닫기 (2D) |
 | [Combat/Action/Events/SoundEvent.cs](../../Assets/Project/Scripts/Combat/Action/Events/SoundEvent.cs) | 액션 타임라인 소리 트랙: 지정 프레임에 `IActionContext.PlaySound` → `MeleeAttacker.CueSound` |
@@ -46,6 +46,7 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 |---|---|
 | 화살이 적에게 명중 | 꽂히는 소리(`Arrow_Impact`) + 피격음(`Hit_Skeleton`) 둘 다 |
 | 마법이 적에게 명중 | 명중음만 (`HealthSoundEmitter`는 마법 피해를 건너뜀) |
+| 무효 (근접·화살·마법) | 대상의 `Rejected`("툭")만. 투사체 명중음은 `Impacted`의 결과가 `Rejected`면 생략 |
 | 양손검으로 가드를 깸 | 가드 파괴음만. `GuardBroken`(방어 판정)이 `Damaged`보다 먼저 오므로 같은 프레임 번호면 피격음 생략 |
 | 부위 파괴 | 파괴음(0.6) + 피격음(0.3), 파괴음이 커서 묻히지 않음 |
 
@@ -92,6 +93,7 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 | Equip / PickUp | beltHandle ×2 / cloth ×4 | 0.3 | 0.95~1.05 | 플레이어 equip·pickUpSound |
 | Gate_Open / Gate_Close | forceField_003 | 0.1 / 0.08 | 1.1 / 0.8 고정 | 게이트 (2D) |
 | UI_Open / UI_Close | bookOpen / bookClose | 0.3 / 0.15 | — | 인벤토리 창 (2D) |
+| Rejected | impactSoft_medium (1개) | 0.2 | 0.7 고정 | 적 rejectedSound(무효), 플레이어 rejectSound(쿨타임 중 시전) — 거부 신호 공용 |
 
 ## 에디터 설정
 1. `Assets/Project/Audio/MainMixer`: Master 아래 SFX·BGM 그룹, BGM -13 dB
@@ -112,8 +114,8 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 - **볼륨 기준**: 플레이어 위치에서 나는 소리(시전·발사·휘두르기)는 카메라 바로 앞이라 감쇠가 거의 없다 → 맞은 지점·멀리서 나는 소리보다 낮게. 2D 소리도 감쇠가 없어 3D의 절반 정도로. Sci-Fi 팩은 원본이 커서 Impact·RPG 팩의 절반 이하.
 - **크기 순서**: 부위 파괴 > 처치 > 가드 파괴 > 게이트 > 막기·적 피격·화살 명중 > 내 피격 > 휘두르기·발사 > 줍기·UI > 시전음.
 - **한 SoundData 안의 클립은 크기·성격이 비슷해야** 한다. 하나만 다르면 그 클립이 걸릴 때만 튄다.
-- **신호음은 고정**(클립 1개, min = max 피치): 게이트·UI·장전 완료·가드 파괴. 자주 반복되는 전투음은 무작위 유지.
-- 계열 구분: 내가 때림 = Punch("퍽"), 내가 맞음 = Soft("툭"), 막음 = Plate("텅"), 깨짐 = Glass("쩍").
+- **신호음은 고정**(클립 1개, min = max 피치): 게이트·UI·장전 완료·가드 파괴·거부(`Rejected`). 자주 반복되는 전투음은 무작위 유지.
+- 계열 구분: 내가 때림 = Punch("퍽"), 내가 맞음 = Soft("툭"), 막음 = Plate("텅"), 깨짐 = Glass("쩍"), 통하지 않음 = 낮게 고정한 Soft. 금속 클릭은 가까이서 들으면 날카로워 거부음에 쓰지 않는다.
 - 시전 도중 끊겨도 이미 재생된 시전음은 끝까지 난다 (정지 기능 없음). 조준 내내 울리는 루프가 필요하면 SoundPlayer에 핸들·정지 추가.
 - 확장: 보스 BGM 교체(`MusicPlayer` 교차 페이드), 일시정지 Snapshot, 설정 볼륨 슬라이더(믹서 파라미터 노출 + Settings 구조), 숙련 레벨업·목표 완료음(`LevelChanged`·`StepCompleted`).
 - `using NUnit.Framework`가 자동 완성으로 들어가면 빌드에서 컴파일 오류가 난다. 런타임 스크립트에서는 지운다.
@@ -122,3 +124,4 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 | 날짜 | 내용 |
 |---|---|
 | 2026-11-27 | 최초 작성: SoundData·SoundPlayer(풀)·MainMixer, 피격·막기·가드 파괴·사망음, 휘두르기(SoundEvent), 화살·마법 발사·명중·시전음, 부위 파괴음, 활 당기기·장전 완료·장비 교체·줍기·게이트·인벤토리 소리, BGM 루프 |
+| 2026-11-30 | 거부 소리(`Rejected`): 무효 피격(`HealthSoundEmitter.rejectedSound`)·쿨타임 중 시전(`PlayerSoundEmitter.rejectSound`) 공용, 무효 투사체 명중음 생략, 가드 파괴음을 맞은 지점에서 |

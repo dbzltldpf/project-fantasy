@@ -23,7 +23,7 @@ namespace ProjectFantasy.Combat
         public bool HasShield { get; private set; }
         public bool IsGuarding { get; private set; }
         // 가드 중 양손검에 뚫렸을 때 알림 (소리·연출용)
-        public event Action GuardBroken;
+        public event Action<DamageInfo> GuardBroken;
 
         private void Awake()
         {
@@ -51,7 +51,7 @@ namespace ProjectFantasy.Combat
             // 양손검 공격은 막을 수 없음 (가드 파괴)
             if (damageInfo.IsFromWeapon(WeaponType.TwoHanded))
             {
-                GuardBroken?.Invoke();
+                GuardBroken?.Invoke(damageInfo);
                 return false;
             }
             // 가해자 방향 = 피격 방향의 반대

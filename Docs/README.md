@@ -97,3 +97,4 @@ Assets/Project/Scripts/
 | 2026-11-25 | Settings, UI, Dev, Flow, RangedCombat, Player, Combat, Weapon, InspectorGuide | 빌드 전 다듬기: 화면 모드 설정(창모드 1280x720·Alt+Enter 차단·Canvas Scaler), 기본 조준점, 근접 공격 카메라 방향, 석궁 장전 취소(이동·회피·무기 교체)·데미지 상향, 활 당기기(게이지·속도·데미지), 착탄 마커, 조준 머리 디더 페이드, 화살 뼈 박힘, 플레이어 피격 경직 0.45, 테스트 패널 이전 스테이지·타이틀로(씬 다시 로드) |
 | 2026-11-25 | Weapon, Player, Inventory, UI, Narration, Flow, InspectorGuide | 플레이 안내: 맨손 마법서 장착 허용, 장비 설명 문구, 일시정지 메뉴 조작표, 인벤토리 키 I, 방패·마법책 인트로 안내, 한글 폰트 아틀라스 2048 |
 | 2026-11-27 | Audio(신규), Combat, RangedCombat, Magic, Enemy, World, Player, InspectorGuide | 사운드: SoundData·SoundPlayer(풀)·MainMixer(SFX/BGM), 피격·막기·가드 파괴·사망·휘두르기(SoundEvent)·발사·명중·시전·부위 파괴·활 당기기·장전 완료·장비 교체·줍기·게이트·인벤토리 소리, BGM 루프, Mage 공격 간격 완화 |
+| 2026-11-30 | Core, Combat, RangedCombat, Enemy, Magic, Player, UI, Audio, InspectorGuide | 피드백: 마법 쿨타임 게이지·거부음, "가드 파괴" 글자·맞은 지점 소리, 무효(`DamageResult.Rejected`) 시 화살 튕김·히트스톱 생략·"툭" 소리 통일 |
