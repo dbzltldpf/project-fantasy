@@ -1,5 +1,6 @@
 
 using ProjectFantasy.Combat;
+using ProjectFantasy.Core;
 using ProjectFantasy.Magic;
 using UnityEngine;
 namespace ProjectFantasy.Audio
@@ -50,8 +51,9 @@ namespace ProjectFantasy.Audio
         {
             soundPlayer.Play(profile.FireSound, rangedShot.Origin);
         }
-        private void HandleImpacted(ProjectileProfile profile, Vector3 position)
+        private void HandleImpacted(ProjectileProfile profile, Vector3 position, DamageResult result)
         {
+            if (result == DamageResult.Rejected) return;
             soundPlayer.Play(profile.ImpactSound, position);
         }
         private void HandleCastStarted(SpellData spellData)

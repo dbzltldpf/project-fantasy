@@ -45,7 +45,8 @@ namespace ProjectFantasy.Player
                 Controller.ChangeState(Controller.CastState);
                 return;
             }
-
+            // 쿨타임 중 클릭은 거부 알림 (반응 없이 무시되면 버그처럼 느껴짐)
+            if (!MagicCaster.IsReady && InputHandler.ConsumeAttack()) MagicCaster.NotifyCastRejected();
             ApplyMoveInput(MovementData.AimMoveSpeed, MovementData.Acceleration, MovementData.Deceleration, deltaTime, false);
             Motor.RotateTowards(hasTarget ? targetPoint - Controller.transform.position : Controller.GetCameraFlatForward(), deltaTime);
 

@@ -26,7 +26,7 @@ namespace ProjectFantasy.Combat
         private readonly EffectPool effectPool = new EffectPool();
 
         public event Action<RangedShot, ProjectileProfile> ShotFired;
-        public event Action<ProjectileProfile, Vector3> Impacted;
+        public event Action<ProjectileProfile, Vector3, DamageResult> Impacted;
 
         private void Awake()
         {
@@ -68,10 +68,10 @@ namespace ProjectFantasy.Combat
 
         public void ReturnProjectile(Projectile prefab, Projectile projectile) => projectilePool.Return(prefab, projectile);
 
-        public void PlayImpactEffect(in ProjectileProfile profile, Vector3 position, Vector3 normal)
+        public void PlayImpactEffect(in ProjectileProfile profile, Vector3 position, Vector3 normal, DamageResult result)
         {
             effectPool.Spawn(profile.ImpactEffectPrefab, position, Quaternion.LookRotation(normal), EffectPool.OneShot);
-            Impacted?.Invoke(profile, position);
+            Impacted?.Invoke(profile, position, result);
         }
     }
 }

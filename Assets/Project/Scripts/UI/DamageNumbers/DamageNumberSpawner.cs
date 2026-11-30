@@ -13,6 +13,12 @@ namespace ProjectFantasy.UI
         [Tooltip("구역 밖 공격 등 피해 거부 시 표시할 글자")]
         [SerializeField] private string immuneText = "무효";
         [SerializeField] private Color immuneColor = Color.green;
+        [Tooltip("가드 파괴 시 글자")]
+        [SerializeField] private string guardBreakText = "가드 파괴";
+        [Tooltip("가드 파괴 글자 색")]
+        [SerializeField] private Color guardBreakColor = new Color(1f, 0.6f, 0.1f);
+        [Tooltip("글자(무효·가드 파괴)를 데미지 숫자보다 위로 올리는 높이 (m)")]
+        [SerializeField, Min(0f)] private float textRaise = 0.3f;
         [SerializeField] private Transform cameraTransform;
         [Tooltip("타격 지점 기준 생성 오프셋")]
         [SerializeField] private Vector3 spawnOffset = new Vector3(0f, 0.3f, 0f);
@@ -30,16 +36,18 @@ namespace ProjectFantasy.UI
             pool.SetRoot(PoolContainers.Resolve(poolRoot, PoolContainers.DamageNumbers));
             if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
         }
+        public void SpawnImmune(Vector3 worldPosition) => SpawnText(immuneText, immuneColor, worldPosition);
+        public void SpawnGuardBreak(Vector3 worldPosition) => SpawnText(guardBreakText, guardBreakColor, worldPosition);
 
         public void Spawn(int amount, Vector3 worldPosition)
         {
             if (damageNumberPrefab == null) return;
             Rent(worldPosition, out Vector3 position).Show(amount, position, damageColor, cameraTransform, returnAction);
         }
-        public void SpawnImmune(Vector3 worldPosition)
+        private void SpawnText(string message, Color color, Vector3 worldPosition)
         {
             if (damageNumberPrefab == null) return;
-            Rent(worldPosition, out Vector3 position).ShowText(immuneText, position, immuneColor, cameraTransform, returnAction);
+            Rent(worldPosition + Vector3.up * textRaise, out Vector3 position).ShowText(message, position, color, cameraTransform, returnAction);
         }
         private DamageNumber Rent(Vector3 worldPosition, out Vector3 position)
         {
