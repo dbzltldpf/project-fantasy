@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28a04c55433b42f4b91645e778321a42, type: 3}
   m_Name: Kill_Boss_1
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Objective.ObjectiveData
-  description: "\uD574\uACE8 \uB300\uC7A5 \uCC98\uCE58"
+  description: "\uBD80\uC704\uB97C \uBD80\uC234 \uD574\uACE8 \uB300\uC7A5 \uCC98\uCE58"
   target: {fileID: 11400000, guid: ce1f7703554c3ec45b08bfec1474654e, type: 2}
   requiredCount: 1

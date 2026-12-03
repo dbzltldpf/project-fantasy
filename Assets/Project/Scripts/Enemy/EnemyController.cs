@@ -54,7 +54,7 @@ namespace ProjectFantasy.Enemy
                 return (transform.position - HomePosition).sqrMagnitude > data.LeashRange * data.LeashRange;
             }
         }
-        public bool CanGuard => data.HasShield && Time.time >= nextGuardTime;
+        public bool CanGuard => Loadout.ShieldGuard.HasShield && Time.time >= nextGuardTime;
         public bool IsAttackReady => Time.time >= nextAttackTime;
 
         public EnemySpawnState SpawnState { get; private set; }

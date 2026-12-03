@@ -24,10 +24,6 @@ namespace ProjectFantasy.Audio
         {
             partManager.PartBroken -= HandlePartBroken;
         }
-        private void HandlePartBroken(BreakablePart part) => soundPlayer.Play(breakSound, GetPartCenter(part));
-
-        // 부위 히트박스 중심 (없으면 보스 위치)
-        private Vector3 GetPartCenter(BreakablePart part) =>
-            part.Colliders != null && part.Colliders.Length > 0 ? part.Colliders[0].bounds.center : transform.position;
+        private void HandlePartBroken(BreakablePart part) => soundPlayer.Play(breakSound, part.GetCenter(transform.position));
     }
 }

@@ -12,7 +12,7 @@ namespace ProjectFantasy.Enemy
         private EquipmentVisual equipmentVisual;
         private MeleeAttacker attacker;
         private ShieldGuard shieldGuard;
-
+        private EnemyData enemyData;
         public ShieldGuard ShieldGuard => shieldGuard;
 
         public void Apply(EnemyData data)
@@ -20,7 +20,7 @@ namespace ProjectFantasy.Enemy
             equipmentVisual = GetComponent<EquipmentVisual>();
             attacker = GetComponent<MeleeAttacker>();
             shieldGuard = GetComponent<ShieldGuard>();
-
+            enemyData = data;
             ApplyWeapon(data.Weapon);
             ApplyShield(data);
         }
@@ -49,5 +49,11 @@ namespace ProjectFantasy.Enemy
             equipmentVisual.Show(EquipHand.Left, data.Shield);
             shieldGuard.EnableShield(data.Shield.GuardAngle, data.Defense, data.MagicDefense);
         }
+        public void RemoveShield()
+        {
+            equipmentVisual.Hide(EquipHand.Left);
+            shieldGuard.DisableShield();
+        }
+        public void RestoreShield() => ApplyShield(enemyData);
     }
 }

@@ -19,13 +19,17 @@ namespace ProjectFantasy.Audio
         [SerializeField] private SoundData guardBreakSound;
         [SerializeField] private SoundData deathSound;
         [SerializeField] private SoundData rejectedSound;
+        [SerializeField] private SoundData armoredHitSound;
+
         private Health health;
         private ShieldGuard shieldGuard;
+        private IHealthFloor healthFloor;
         private void Awake()
         {
             health = GetComponent<Health>();
             TryGetComponent(out shieldGuard);
             if (soundPlayer == null) soundPlayer = FindFirstObjectByType<SoundPlayer>();
+            TryGetComponent(out healthFloor);
         }
         private void OnEnable()
         {
@@ -48,6 +52,11 @@ namespace ProjectFantasy.Audio
         {
             if (Time.frameCount == guardBrokenFrame) return;
             if (damageInfo.Type != DamageType.Physical) return;
+            if (armoredHitSound != null && healthFloor != null && healthFloor.IsActive)
+            {
+                soundPlayer.Play(armoredHitSound, damageInfo.HitPoint);
+                return;
+            }
             bool isHeavy = heavyHitSound != null && damageInfo.IsFromWeapon(WeaponType.TwoHanded);
             soundPlayer.Play(isHeavy ? heavyHitSound : hitSound, damageInfo.HitPoint);
         }

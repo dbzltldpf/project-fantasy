@@ -88,7 +88,10 @@ namespace ProjectFantasy.Enemy
 
         public void PlaySpawn() => CrossFade(spawnHash, data.ActionCrossFade, true);
         public void PlayHit() => CrossFade(hitHash, data.ActionCrossFade, true);
-        public void PlayGroggy() => CrossFade(groggyHash, data.ActionCrossFade, true);
+        public void PlayGroggy() => CrossFade(groggyHash, data.GroggyCrossFade, true);
+        // 앉은 자세에서 대기 자세로 천천히 블렌딩 (일어서기)
+        public void PlayGroggyRecover() => CrossFade(idleHash, data.GroggyRecoverCrossFade, false);
+        public float GroggyRecoverDuration => data.GroggyRecoverCrossFade;
         public void PlayDeath() => CrossFade(deathHash, data.ActionCrossFade, true);
         public void PlayGuard() => CrossFade(guardHash, data.ActionCrossFade, false);
         public void PlayBlockHit() => CrossFade(blockHitHash, data.ActionCrossFade, true);
