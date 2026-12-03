@@ -21,7 +21,7 @@ MonoBehaviour:
   distance: 2.2
   targetHeight: 2
   followSmoothTime: 0.05
-  shoulderOffset: 1
+  shoulderOffset: 0.5
   fieldOfView: 50
   minZoomDistance: 3
   maxZoomDistance: 12
