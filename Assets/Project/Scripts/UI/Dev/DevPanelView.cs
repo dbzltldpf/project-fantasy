@@ -16,6 +16,8 @@ namespace ProjectFantasy.UI
         [SerializeField] private Button toggleInvincible;
         [Tooltip("현재 스테이지 적 전멸 버튼")]
         [SerializeField] private Button killStageEnemies;
+        [Tooltip("현재 스테이지 적에게 최대 체력만큼 피해 (보스 반피 테스트)")]
+        [SerializeField] private Button heavyHitStageEnemies;
         [Tooltip("플레이어 즉사 버튼")]
         [SerializeField] private Button killPlayer;
         [Tooltip("배속 순환 버튼 (x1 → x2 → x0.5)")]
@@ -32,6 +34,7 @@ namespace ProjectFantasy.UI
             nextStage.onClick.AddListener(() => CommandChosen?.Invoke(DevCommand.NextStage));
             toggleInvincible.onClick.AddListener(() => CommandChosen?.Invoke(DevCommand.ToggleInvincible));
             killStageEnemies.onClick.AddListener(() => CommandChosen?.Invoke(DevCommand.KillStageEnemies));
+            heavyHitStageEnemies.onClick.AddListener(() => CommandChosen?.Invoke(DevCommand.HeavyHitStageEnemies));
             killPlayer.onClick.AddListener(() => CommandChosen?.Invoke(DevCommand.KillPlayer));
             cycleGameSpeed.onClick.AddListener(() => CommandChosen?.Invoke(DevCommand.CycleGameSpeed));
             exit.onClick.AddListener(() => CommandChosen?.Invoke(DevCommand.Exit));
