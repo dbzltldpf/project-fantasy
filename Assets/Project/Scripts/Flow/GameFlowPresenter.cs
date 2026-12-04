@@ -1,4 +1,5 @@
 using ProjectFantasy.CameraSystem;
+using ProjectFantasy.Narration;
 using ProjectFantasy.Player;
 using ProjectFantasy.Stage;
 using ProjectFantasy.UI;
@@ -16,6 +17,8 @@ namespace ProjectFantasy.Flow
         [SerializeField] private TitleView titleView;
         [SerializeField] private PlayRecord playRecord;
         [SerializeField] private EndingView endingView;
+        [SerializeField] private NarrationPlayer narrationPlayer;
+        [SerializeField] private NarrationData endingNarration;
 
         private void Start()
         {
@@ -40,6 +43,7 @@ namespace ProjectFantasy.Flow
             titleView.QuitClicked -= QuitGame;
             stageDirector.AllStagesCleared -= HandleAllStagesCleared;
             endingView.TitleClicked -= RestartToTitle;
+            narrationPlayer.Finished -= HandleEndingNarrationFinished;
         }
         private void StartGame()
         {
@@ -56,6 +60,22 @@ namespace ProjectFantasy.Flow
         {
             playRecord.End();
             SetInputEnabled(false);
+
+            if (endingNarration == null)
+            {
+                ShowEnding();
+                return;
+            }
+            narrationPlayer.Finished += HandleEndingNarrationFinished;
+            narrationPlayer.Play(endingNarration);
+        }
+        private void HandleEndingNarrationFinished()
+        {
+            narrationPlayer.Finished -= HandleEndingNarrationFinished;
+            ShowEnding();
+        }
+        private void ShowEnding()
+        {
             endingView.Show(playRecord.PlayTime, playRecord.DeathCount);
         }
         // 입력 핸들러를 꺼서 ESC·Tab·K까지 막음 (일시정지·메뉴 쪽 수정 없이)
@@ -65,6 +85,7 @@ namespace ProjectFantasy.Flow
             inputHandler.SetGameplayEnabled(isEnabled);
             thirdPersonCamera.SetLookEnabled(isEnabled);
         }
+
         // 씬을 다시 불러와 처음 실행 상태(타이틀)로 복귀
         public void RestartToTitle()
         {
