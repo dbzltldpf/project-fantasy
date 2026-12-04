@@ -65,6 +65,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7038791202786066844}
   - component: {fileID: 5656306428332008373}
+  - component: {fileID: 2801899382887408023}
   m_Layer: 8
   m_Name: HitBox_LowerLeg_R
   m_TagString: Untagged
@@ -110,6 +111,29 @@ CapsuleCollider:
   m_Height: 0.3862278
   m_Direction: 1
   m_Center: {x: -0.0020764803, y: 0.099248305, z: -0.01336715}
+--- !u!136 &2801899382887408023
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797331732834656572}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.06
+  m_Height: 0.27
+  m_Direction: 2
+  m_Center: {x: -0.0020764803, y: 0.22, z: -0.07}
 --- !u!1 &1575446052743069046
 GameObject:
   m_ObjectHideFlags: 0
@@ -230,6 +254,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5115166508933279481}
   - component: {fileID: 4068299100945713458}
+  - component: {fileID: 7923930562728658386}
   m_Layer: 8
   m_Name: HitBox_LowerLeg_L
   m_TagString: Untagged
@@ -275,6 +300,29 @@ CapsuleCollider:
   m_Height: 0.3862278
   m_Direction: 1
   m_Center: {x: -0.0020764803, y: 0.099248305, z: -0.01336715}
+--- !u!136 &7923930562728658386
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3975458139820374455}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.06
+  m_Height: 0.27
+  m_Direction: 2
+  m_Center: {x: -0.0020764803, y: 0.22, z: -0.07}
 --- !u!1 &6928128390492599730
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,6 +397,10 @@ PrefabInstance:
       value: -7.9663634
       objectReference: {fileID: 0}
     - target: {fileID: 4425007386616535339, guid: 1a5872baf5f105e4bb32cc5335c25a4d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4540414830005714733, guid: 1a5872baf5f105e4bb32cc5335c25a4d, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}

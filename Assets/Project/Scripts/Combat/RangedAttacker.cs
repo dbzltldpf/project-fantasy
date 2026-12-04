@@ -73,5 +73,11 @@ namespace ProjectFantasy.Combat
             effectPool.Spawn(profile.ImpactEffectPrefab, position, Quaternion.LookRotation(normal), EffectPool.OneShot);
             Impacted?.Invoke(profile, position, result);
         }
+        public bool IsLaunchBlocked(Vector3 origin, Vector3 aimPoint, float endMargin)
+        {
+            Vector3 toAimPoint = aimPoint - origin;
+            float distance = toAimPoint.magnitude - endMargin;
+            return distance > 0f && Physics.Raycast(origin, toAimPoint.normalized, distance, projectileHitLayers, QueryTriggerInteraction.Ignore);
+        }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using ProjectFantasy.UI;
@@ -7,10 +8,13 @@ namespace ProjectFantasy.Narration
     // 내레이션을 한 줄씩 일정 시간 표시 (게임 시간 기준, 일시정지 시 함께 멈춤)
     public sealed class NarrationPlayer : MonoBehaviour
     {
+        [Tooltip("내레이션 자막 UI")]
         [SerializeField] private NarrationView narrationView;
+        [Tooltip("한 줄 표시 시간 (초)")]
         [SerializeField] private float lineDuration = 3f;
         private Coroutine currentCoroutine;
         private WaitForSeconds lineWait;
+        public event Action Finished;
         private void Awake()
         {
             lineWait = new WaitForSeconds(lineDuration);
@@ -29,6 +33,7 @@ namespace ProjectFantasy.Narration
             }
             narrationView.Hide();
             currentCoroutine = null;
+            Finished?.Invoke();
         }
     }
 

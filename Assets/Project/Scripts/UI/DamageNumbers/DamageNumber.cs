@@ -12,7 +12,9 @@ namespace ProjectFantasy.UI
         private const string NumberFormat = "{0}";
         private const float StartProgress = 0f;
         private const float CompleteProgress = 1f;
-
+        public const float NormalLifetimeScale = 1f;
+        private float currentLifetime;
+        private float currentRiseSpeed;
         [SerializeField, Min(0.01f)] private float lifetime = 0.8f;
         [SerializeField] private float riseSpeed = 1.5f;
         [Tooltip("수명 비율(0~1)에 따른 투명도")]
@@ -38,15 +40,17 @@ namespace ProjectFantasy.UI
         public void Show(int amount, Vector3 position, Color color, Transform cameraTransform, Action<DamageNumber> finished)
         {
             text.SetText(NumberFormat, amount);
-            Begin(position, color, cameraTransform, finished);
+            Begin(position, color, cameraTransform, finished, NormalLifetimeScale);
         }
-        public void ShowText(string message, Vector3 position, Color color, Transform cameraTransform, Action<DamageNumber> finished)
+        public void ShowText(string message, Vector3 position, Color color, Transform cameraTransform, Action<DamageNumber> finished, float lifetimeScale = NormalLifetimeScale)
         {
             text.SetText(message);
-            Begin(position, color, cameraTransform, finished);
+            Begin(position, color, cameraTransform, finished, lifetimeScale);
         }
-        private void Begin(Vector3 position, Color color, Transform cameraTransform, Action<DamageNumber> finished)
+        private void Begin(Vector3 position, Color color, Transform cameraTransform, Action<DamageNumber> finished, float lifetimeScale)
         {
+            currentLifetime = lifetime * lifetimeScale;
+            currentRiseSpeed = riseSpeed / lifetimeScale;
             baseColor = color;
             viewCamera = cameraTransform;
             onFinished = finished;
@@ -59,7 +63,7 @@ namespace ProjectFantasy.UI
         private void Update()
         {
             elapsedTime += Time.deltaTime;
-            float progress = elapsedTime / lifetime;
+            float progress = elapsedTime / currentLifetime;
             if (progress >= CompleteProgress)
             {
                 gameObject.SetActive(false);
@@ -67,7 +71,7 @@ namespace ProjectFantasy.UI
                 return;
             }
 
-            cachedTransform.position += Vector3.up * (riseSpeed * Time.deltaTime);
+            cachedTransform.position += Vector3.up * (currentRiseSpeed * Time.deltaTime);
             ApplyLifetimeVisual(progress);
         }
 

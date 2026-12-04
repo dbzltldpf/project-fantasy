@@ -11,17 +11,17 @@
 | [Weapon](Features/Weapon.md) | 무기·보조 장비 데이터, 손 소켓 장착, 티어(외형 아우라·테두리 발광)·등급·능력치, 보조 장비 규칙, 애니메이션 마스크 임포트 |
 | [Mastery](Features/Mastery.md) | 무기 종류별 숙련도(알비온식), 처치 경험치, 티어 장착 조건, 숙련 보너스, 숙련도 창(K) |
 | [Enemy](Features/Enemy.md) | 적 4종(근접 Minion·Warrior, 사격 Rogue, 시전 Mage), 전투 방식 드롭다운: 감지·추격·공격·막기·반격·귀환, 무기별 경직 규칙, 적별 허용 무기(무기 제한), 플레이어 기준 이동 속도, 진영 구역, 스폰·리스폰, 드랍, 머리 위 체력바, 애니메이터 생성 |
-| [Part Break](Features/PartBreak.md) | 보스 부위 파괴: 맞은 부위 판별, 체력 비율 내구도·피해 배율, 파괴 이벤트, 파괴 부위 아웃라인 번쩍임, 그로기, 귀환·리스폰 시 복구 |
+| [Part Break](Features/PartBreak.md) | 보스 부위 파괴: 맞은 부위 판별, 체력 비율 내구도·피해 배율, 갑옷 상태 체력 하한(반피), 부위 모델 제거·방패 상실, 파괴 이펙트·히트스톱·글자, 안내 내레이션·힌트 아웃라인, 그로기(앉기), 귀환·리스폰 시 복구 |
 | [Inventory](Features/Inventory.md) | 아이템·장비 개체, 가방·퀵슬롯, 줍기·버리기·사용, 실시간 인벤토리 창, 등급·랜덤 능력치 |
 | [Ranged Combat](Features/RangedCombat.md) | 활·석궁 조준·발사·장전, 화살 수량, 포물선 투사체·경로 미리보기 |
 | [Magic](Features/Magic.md) | Wand 직선 마법탄, Staff 지면 범위 마법, 쿨타임, 마법서 배율 |
 | [Objective](Features/Objective.md) | 스토리 목표 진행, 처치·도착 목표(`IsMatch`), 진행도 집계, HUD 목표 표시·단계 완료 연출 |
-| [World](Features/World.md) | 장소 SO·도착 트리거·전역 알림, 열고 닫히는 게이트(불투명 벽 / 반투명 문) |
+| [World](Features/World.md) | 장소 SO·도착 트리거·전역 알림, 열고 닫히는 게이트(불투명 벽 / 반투명 문), 적 진영 울타리(Splines 배치) |
 | [Stage](Features/Stage.md) | 맵·게이트 재사용 5스테이지 진행: 스테이지 목록에서 목표 자동 생성, 클리어 시 게이트 개방, 진입 시 순간이동·다음 적 그룹, 사망 시 현재 스테이지 재시작 |
-| [Flow](Features/Flow.md) | 한 씬 타이틀·엔딩 화면 전환, 플레이 기록(시간·쓰러진 횟수), 화면별 입력 차단 |
-| [Narration](Features/Narration.md) | 자막형 내레이션(화자 없음, 시간 정지 없음), 스테이지 인트로 |
+| [Flow](Features/Flow.md) | 한 씬 타이틀·엔딩 화면 전환, 엔딩 내레이션, 플레이 기록(시간·쓰러진 횟수), 화면별 입력 차단 |
+| [Narration](Features/Narration.md) | 자막형 내레이션(화자 없음, 시간 정지 없음), 스테이지 인트로, 보스전 안내, 엔딩 |
 | [Settings](Features/Settings.md) | 플레이어 설정: 프레임 제한(모니터 주사율 기본, 일시정지 메뉴 드롭다운, PlayerPrefs 저장) |
-| [Dev](Features/Dev.md) | 테스트 패널(일시정지 메뉴 안): 다음 스테이지·무적·적 전멸·즉사·배속 |
+| [Dev](Features/Dev.md) | 테스트 패널(일시정지 메뉴 안): 이전·다음 스테이지·무적·적 전멸·적 강타·즉사·배속·타이틀로 |
 | [Camera](Features/Camera.md) | 3인칭 오빗 카메라, 휠 줌, 조준 숄더뷰 |
 | [Audio](Features/Audio.md) | 효과음·BGM: SoundData·SoundPlayer(풀), 이벤트 구독 Emitter(피격·공격·부위 파괴·플레이어 행동·게이트·창), 액션 타임라인 소리 트랙, MainMixer |
 | [UI](Features/UI.md) | 조준점, 데미지 숫자, 인벤토리·숙련도 창, 퀵슬롯 바·플레이어 상태바·HUD, 적 체력바, 일시정지 메뉴 |
@@ -98,3 +98,4 @@ Assets/Project/Scripts/
 | 2026-11-25 | Weapon, Player, Inventory, UI, Narration, Flow, InspectorGuide | 플레이 안내: 맨손 마법서 장착 허용, 장비 설명 문구, 일시정지 메뉴 조작표, 인벤토리 키 I, 방패·마법책 인트로 안내, 한글 폰트 아틀라스 2048 |
 | 2026-11-27 | Audio(신규), Combat, RangedCombat, Magic, Enemy, World, Player, InspectorGuide | 사운드: SoundData·SoundPlayer(풀)·MainMixer(SFX/BGM), 피격·막기·가드 파괴·사망·휘두르기(SoundEvent)·발사·명중·시전·부위 파괴·활 당기기·장전 완료·장비 교체·줍기·게이트·인벤토리 소리, BGM 루프, Mage 공격 간격 완화 |
 | 2026-11-30 | Core, Combat, RangedCombat, Enemy, Magic, Player, UI, Audio, InspectorGuide | 피드백: 마법 쿨타임 게이지·거부음, "가드 파괴" 글자·맞은 지점 소리, 무효(`DamageResult.Rejected`) 시 화살 튕김·히트스톱 생략·"툭" 소리 통일 |
+| 2026-12-04 | PartBreak, Narration, Flow, World, Enemy, Combat, Core, RangedCombat, Camera, UI, Audio, Dev, InspectorGuide | 보스 부위 파괴 강조·엔딩: 갑옷 상태 체력 하한(`IHealthFloor`, 반피)·부위 모델 제거·방패 상실·파괴 이펙트·히트스톱·"○○ 파괴!" 글자·갑옷 피격음, 안내 내레이션·힌트 아웃라인, 그로기 앉기, 데미지 숫자 맞은 지점·Overlay 머티리얼, 근접 화살 발사 보정(조준선 위 발사), 엔딩 내레이션(`NarrationPlayer.Finished`), 적 진영 울타리(Splines)·NavMesh Build Height Mesh, 테스트 패널 적 강타, 보스 정강이 히트박스 보강 |

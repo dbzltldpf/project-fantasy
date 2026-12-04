@@ -19,7 +19,11 @@ MonoBehaviour:
   walkState: Walking_B
   runState: Running_B
   hitState: Hit_A
-  groggyState: Hit_B
+  groggyState: Sit_Floor_Idle
+  groggyLoopState: Sit_Floor_Idle
+  groggyEndState: Sit_Floor_StandUp
+  groggyCrossFade: 0.25
+  groggyRecoverCrossFade: 0.4
   deathState: Death_A
   spawnState: Spawn_Ground
   guardState: Melee_Blocking

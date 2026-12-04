@@ -26,6 +26,10 @@ namespace ProjectFantasy.Player
         [SerializeField] private Transform cameraTransform;
         [Tooltip("조준 지점이 이 거리보다 가깝거나 뒤쪽이면 카메라 정면을 바라봄")]
         [SerializeField, Min(0f)] private float minAimFacingDistance = 1.5f;
+        [Tooltip("조준점이 이 거리보다 가까우면 조준선 위에서 발사 (m)")]
+        [SerializeField, Min(0f)] private float minLaunchAimDistance = 3f;
+        [Tooltip("근접 발사 시 조준점에서 뒤로 물릴 거리 (m)")]
+        [SerializeField, Min(0f)] private float closeLaunchBackOffset = 0.3f;
         [Tooltip("피격 경직·넉백 데이터")]
         [SerializeField] private HitReactionData hitReactionData;
         [Tooltip("조준 모드 예상 경로 표시 (선택)")]
@@ -207,14 +211,34 @@ namespace ProjectFantasy.Player
         // 조준점에 맞는 발사 속도 계산 (미리보기·발사 공용)
         public bool TryResolveLaunch(float speedScale, out Vector3 origin, out Vector3 launchVelocity, out ProjectileProfile profile)
         {
+
             origin = default;
             launchVelocity = default;
             if (!RangedWeapon.TryGetProjectileProfile(out profile)) return false;
 
             profile = profile.WithSpeedScale(speedScale);
             origin = GetMuzzlePosition();
-            launchVelocity = RangedAttacker.ResolveLaunchVelocity(origin, GetAimPoint(), profile);
+            ResolveLaunch(ref origin, profile, out launchVelocity);
             return true;
+        }
+        // 평소엔 활에서 조준점으로, 근접·뒤쪽·활 경로가 막히면 조준선 위에서 발사
+        private void ResolveLaunch(ref Vector3 origin, in ProjectileProfile profile, out Vector3 launchVelocity)
+        {
+            Vector3 aimPoint = GetAimPoint();
+            Vector3 toAimPoint = aimPoint - origin;
+            bool isTooClose = toAimPoint.sqrMagnitude < minLaunchAimDistance * minLaunchAimDistance;
+            bool isBehind = Vector3.Dot(toAimPoint, cameraTransform.forward) <= 0f;
+            bool isBlocked = RangedAttacker.IsLaunchBlocked(origin, aimPoint, closeLaunchBackOffset);
+            if (isTooClose || isBehind || isBlocked)
+            {
+                Ray aimRay = GetAimRay();
+                float muzzleDepth = Vector3.Dot(origin - aimRay.origin, aimRay.direction);
+                float aimDistance = Vector3.Distance(aimRay.origin, aimPoint);
+                origin = aimRay.GetPoint(Mathf.Max(0f, Mathf.Min(muzzleDepth, aimDistance - closeLaunchBackOffset)));
+                launchVelocity = aimRay.direction * profile.Speed;
+                return;
+            }
+            launchVelocity = RangedAttacker.ResolveLaunchVelocity(origin, aimPoint, profile);
         }
         public void SetInvincible(bool isInvincible) => health.SetInvincible(isInvincible);
         private void CreateStates()

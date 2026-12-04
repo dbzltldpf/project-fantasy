@@ -22,7 +22,12 @@ namespace ProjectFantasy.Enemy
         [SerializeField] private string walkState = "Walking_B";
         [SerializeField] private string runState = "Running_B";
         [SerializeField] private string hitState = "Hit_A";
-        [SerializeField] private string groggyState = "Hit_B";
+        [Tooltip("그로기 시작 (주저앉기)")]
+        [SerializeField] private string groggyState = "Sit_Floor_Down";
+        [Tooltip("그로기 진입 블렌딩 (주저앉는 시간)")]
+        [SerializeField, Min(0f)] private float groggyCrossFade = 0.25f;
+        [Tooltip("그로기 회복 블렌딩 (일어서는 시간)")]
+        [SerializeField, Min(0f)] private float groggyRecoverCrossFade = 0.4f;
         [SerializeField] private string deathState = "Death_A";
         [Tooltip("스폰(리스폰) 시 등장 모션")]
         [SerializeField] private string spawnState = "Spawn_Ground";
@@ -30,7 +35,6 @@ namespace ProjectFantasy.Enemy
         [SerializeField] private string guardState = "Melee_Blocking";
         [Tooltip("가드로 막았을 때")]
         [SerializeField] private string blockHitState = "Melee_Block_Hit";
-
         [Header("Locomotion")]
         [Tooltip("수평 속도가 이 값(m/s) 미만이면 대기 모션")]
         [SerializeField, Min(0f)] private float idleSpeedThreshold = 0.1f;
@@ -53,6 +57,8 @@ namespace ProjectFantasy.Enemy
         public string RunState => runState;
         public string HitState => hitState;
         public string GroggyState => groggyState;
+        public float GroggyCrossFade => groggyCrossFade;
+        public float GroggyRecoverCrossFade => groggyRecoverCrossFade;
         public string DeathState => deathState;
         public string SpawnState => spawnState;
         public string GuardState => guardState;

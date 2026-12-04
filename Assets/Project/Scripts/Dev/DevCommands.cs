@@ -1,4 +1,5 @@
 using ProjectFantasy.Combat;
+using ProjectFantasy.Core;
 using ProjectFantasy.Flow;
 using ProjectFantasy.Player;
 using ProjectFantasy.Stage;
@@ -6,7 +7,7 @@ using ProjectFantasy.UI;
 using UnityEngine;
 namespace ProjectFantasy.Dev
 {
-    // 테스트 패널 명령 실행 (스테이지 이동·무적·전멸·즉사·배속·타이틀 복귀)
+    // 테스트 패널 명령 실행 (스테이지 이동·무적·전멸·강타·즉사·배속·타이틀 복귀)
     public sealed class DevCommands : MonoBehaviour
     {
         private const int FirstStageIndex = 0;
@@ -48,6 +49,9 @@ namespace ProjectFantasy.Dev
                 case DevCommand.KillStageEnemies:
                     KillStageEnemies();
                     break;
+                case DevCommand.HeavyHitStageEnemies:
+                    HeavyHitStageEnemies();
+                    break;
                 case DevCommand.KillPlayer:
                     KillPlayer();
                     break;
@@ -80,6 +84,15 @@ namespace ProjectFantasy.Dev
         {
             foreach (Health enemyHealth in stageDirector.CurrentGroup.GetComponentsInChildren<Health>())
                 enemyHealth.Kill();
+        }
+        // 최대 체력만큼 실제 피해, 공격자 없음으로 영역·무기 제한 무시 (보스 반피 테스트)
+        private void HeavyHitStageEnemies()
+        {
+            foreach (Health enemyHealth in stageDirector.CurrentGroup.GetComponentsInChildren<Health>())
+            {
+                DamageInfo damageInfo = new DamageInfo(enemyHealth.MaxHealth, enemyHealth.transform.position, null, Vector3.zero, null);
+                enemyHealth.TakeDamage(damageInfo);
+            }
         }
         private void KillPlayer()
         {

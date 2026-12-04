@@ -10,7 +10,7 @@
 |---|---|
 | [Audio/SoundData.cs](../../Assets/Project/Scripts/Audio/SoundData.cs) | 소리 하나의 설정 SO: 클립 배열(무작위 선택), 볼륨, 피치 범위(재생마다 무작위), 2D/3D(`spatialBlend`) |
 | [Audio/SoundPlayer.cs](../../Assets/Project/Scripts/Audio/SoundPlayer.cs) | 씬에 하나. AudioSource 풀(16개)을 돌려 쓰며 `Play(SoundData, 위치)`. 다 차면 가장 오래된 소리를 덮어씀, 데이터·클립이 비면 건너뜀 |
-| [Audio/HealthSoundEmitter.cs](../../Assets/Project/Scripts/Audio/HealthSoundEmitter.cs) | 맞을 때: `Health.Damaged`(물리만, 양손검이면 무거운 소리)·`Blocked`·`Rejected`(무효)·`Died`, `ShieldGuard.GuardBroken`(맞은 지점). 가드가 깨진 프레임에는 피격음을 건너뜀 |
+| [Audio/HealthSoundEmitter.cs](../../Assets/Project/Scripts/Audio/HealthSoundEmitter.cs) | 맞을 때: `Health.Damaged`(물리만, 양손검이면 무거운 소리)·`Blocked`·`Rejected`(무효)·`Died`, `ShieldGuard.GuardBroken`(맞은 지점). 가드가 깨진 프레임에는 피격음을 건너뜀. 체력 하한(`IHealthFloor`)이 켜진 동안(보스 갑옷 상태)은 피격음 대신 `armoredHitSound` |
 | [Audio/AttackSoundEmitter.cs](../../Assets/Project/Scripts/Audio/AttackSoundEmitter.cs) | 공격할 때: `MeleeAttacker.SoundCued`(휘두르기), `RangedAttacker.ShotFired`·`Impacted`(발사·명중), `SpellCaster.CastStarted`·`AreaActivated`(시전·폭발). 없는 컴포넌트는 건너뜀 |
 | [Audio/PartBreakSoundEmitter.cs](../../Assets/Project/Scripts/Audio/PartBreakSoundEmitter.cs) | 보스 `BreakablePartManager.PartBroken` → 그 부위 히트박스 중심에서 파괴음 |
 | [Audio/PlayerSoundEmitter.cs](../../Assets/Project/Scripts/Audio/PlayerSoundEmitter.cs) | 플레이어 행동: 활 당기기(`RangedDraw.Started`), 석궁 장전 완료(`LoadedChanged(true)`), 장비 교체(`Equipped`), 줍기(`PickedUp`), 마법 쿨타임 중 시전 시도(`CastRejected`) |
@@ -81,6 +81,7 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 | GuardBreak | impactGlass_heavy_001 | 0.45 | 0.7~0.8 | 플레이어·적 guardBreakSound |
 | Death_Skeleton | impactWood_heavy, impactPlank_medium | 0.5 | 0.95~1.05 | 적 deathSound |
 | PartBreak | impactPlate_heavy ×5 | 0.6 | 0.95~1.05 | 보스 breakSound (가장 큼) |
+| ArmoredHit | impactPlate_heavy_004 | 0.3 | 0.9~1 | 보스 armoredHitSound (갑옷 상태 피격, 단단한 금속음) |
 | Fire_Bow | drawKnife1 | 0.35 | 1.2~1.3 | ArrowBow fireSound |
 | Fire_CrossBow | metalLatch | 0.35 | 0.95~1.05 | ArrowCrossBow fireSound |
 | Arrow_Impact | impactWood_light ×5 | 0.4 | 0.95~1.05 | 두 화살 impactSound |
@@ -125,3 +126,4 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 |---|---|
 | 2026-11-27 | 최초 작성: SoundData·SoundPlayer(풀)·MainMixer, 피격·막기·가드 파괴·사망음, 휘두르기(SoundEvent), 화살·마법 발사·명중·시전음, 부위 파괴음, 활 당기기·장전 완료·장비 교체·줍기·게이트·인벤토리 소리, BGM 루프 |
 | 2026-11-30 | 거부 소리(`Rejected`): 무효 피격(`HealthSoundEmitter.rejectedSound`)·쿨타임 중 시전(`PlayerSoundEmitter.rejectSound`) 공용, 무효 투사체 명중음 생략, 가드 파괴음을 맞은 지점에서 |
+| 2026-12-04 | 갑옷 피격음(`HealthSoundEmitter.armoredHitSound`, `ArmoredHit`, 보스 체력 하한 동안), 부위 파괴음 위치를 `BreakablePart.GetCenter`로 공용화 |

@@ -3,41 +3,25 @@ using UnityEngine;
 
 namespace ProjectFantasy.Enemy
 {
-    // 부위 파괴 시 아웃라인 번쩍임 후 약하게 유지, 전투 초기화 시 제거
+    // 갑옷에 막히면 안 부서진 부위 아웃라인 깜빡임, 첫 파괴·전투 초기화 시 끔
     [RequireComponent(typeof(BreakablePartManager), typeof(EnemyController))]
     [DisallowMultipleComponent]
     public sealed class BrokenPartOutline : MonoBehaviour
     {
-        [Tooltip("부서진 부위 렌더러에 덧씌울 아웃라인 머티리얼")]
+        private const float BlinkRange = 1f;
+        private static readonly Color HiddenColor = Color.black;
+        [Tooltip("힌트 아웃라인 머티리얼")]
         [SerializeField] private Material outlineMaterial;
-        [Tooltip("파괴 순간 번쩍이는 시간 (초)")]
-        [SerializeField, Min(0.01f)] private float flashDuration = 3f;
-        [Tooltip("번쩍일 때 아웃라인 색")]
-        [SerializeField]
-        [ColorUsage(false, true)]
-        private Color flashColor = new Color(1f, 0.1f, 0.05f);
-        [Tooltip("번쩍임 후 유지되는 약한 아웃라인 색")]
-        [SerializeField]
-        [ColorUsage(false, true)]
-        private Color idleColor = new Color(0.5f, 0.05f, 0.02f);
+        [Tooltip("힌트 아웃라인 색")]
+        [SerializeField, ColorUsage(false, true)] private Color hintColor = new Color(1f, 0.1f, 0.05f);
+        [Tooltip("초당 깜빡임 속도")]
+        [SerializeField, Min(0f)] private float blinkSpeed = 2f;
+        private bool isHinting;
         private EnemyController enemyController;
         private BreakablePartManager breakablePartManager;
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private MaterialPropertyBlock propertyBlock;
         private readonly Dictionary<Renderer, int> outlineSlotByRenderer = new Dictionary<Renderer, int>();
-        private readonly List<ActiveFlash> activeFlashes = new List<ActiveFlash>();
-        private readonly struct ActiveFlash
-        {
-            public readonly BreakablePart BreakablePart;
-            public readonly float EndTime;
-
-            public ActiveFlash(BreakablePart breakablePart, float endTime)
-            {
-                BreakablePart = breakablePart;
-                EndTime = endTime;
-            }
-        }
-
         private void Awake()
         {
             enemyController = GetComponent<EnemyController>();
@@ -52,7 +36,7 @@ namespace ProjectFantasy.Enemy
 
             foreach (var breakablePart in breakablePartManager.BreakableParts)
             {
-                foreach (var renderer in breakablePart.Renderers)
+                foreach (var renderer in breakablePart.HintRenderers)
                 {
                     if (renderer == null) continue;
 
@@ -63,7 +47,7 @@ namespace ProjectFantasy.Enemy
                     renderer.sharedMaterials = newMaterial;
                     outlineSlotByRenderer[renderer] = baseMaterial.Length;
                 }
-                SetOutLineColor(breakablePart, Color.black);
+                SetOutLineColor(breakablePart, HiddenColor);
 
             }
         }
@@ -71,49 +55,38 @@ namespace ProjectFantasy.Enemy
         {
             enemyController.CombatReset += HandleCombatReset;
             breakablePartManager.PartBroken += HandlePartBroken;
+            breakablePartManager.ArmorBlocked += HandleArmorBlocked;
         }
         private void OnDisable()
         {
             enemyController.CombatReset -= HandleCombatReset;
             breakablePartManager.PartBroken -= HandlePartBroken;
+            breakablePartManager.ArmorBlocked -= HandleArmorBlocked;
         }
-        private void HandlePartBroken(BreakablePart breakablePart)
+        private void HandleArmorBlocked() => isHinting = true;
+        private void HandlePartBroken(BreakablePart breakablePart) => StopHint();
+        private void HandleCombatReset() => StopHint();
+        private void StopHint()
         {
-            activeFlashes.Add(new ActiveFlash(breakablePart, Time.time + flashDuration));
-            SetOutLineColor(breakablePart, flashColor);
-        }
-
-        private void HandleCombatReset()
-        {
-            activeFlashes.Clear();
-
+            isHinting = false;
             foreach (var breakablePart in breakablePartManager.BreakableParts)
             {
-                SetOutLineColor(breakablePart, Color.black);
+                SetOutLineColor(breakablePart, HiddenColor);
             }
         }
-
         private void Update()
         {
-            if (activeFlashes.Count == 0) return;
-            for (int i = activeFlashes.Count - 1; i >= 0; i--)
+            if (!isHinting) return;
+            Color color = Color.Lerp(HiddenColor, hintColor, Mathf.PingPong(Time.time * blinkSpeed, BlinkRange));
+            foreach (var breakablePart in breakablePartManager.BreakableParts)
             {
-                ActiveFlash flash = activeFlashes[i];
-                if (Time.time >= flash.EndTime)
-                {
-                    SetOutLineColor(flash.BreakablePart, idleColor);
-                    activeFlashes.RemoveAt(i);
-                    continue;
-                }
-                float remainingTime = flash.EndTime - Time.time;
-                float progress = 1 - (remainingTime / flashDuration);
-                SetOutLineColor(flash.BreakablePart, Color.Lerp(flashColor, idleColor, progress));
+                if (!breakablePart.IsBroken) SetOutLineColor(breakablePart, color);
             }
         }
         private void SetOutLineColor(BreakablePart breakablePart, Color color)
         {
             propertyBlock.SetColor(BaseColorId, color);
-            foreach (var renderer in breakablePart.Renderers)
+            foreach (var renderer in breakablePart.HintRenderers)
             {
                 if (renderer == null) continue;
 

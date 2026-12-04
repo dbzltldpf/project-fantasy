@@ -30,6 +30,10 @@ GameObject:
   - component: {fileID: 1835970750533648992}
   - component: {fileID: 4478548985444571486}
   - component: {fileID: 8075277396752897492}
+  - component: {fileID: 6650722934605132004}
+  - component: {fileID: 7704744958959394414}
+  - component: {fileID: 8037079832491331763}
+  - component: {fileID: 4638993305844712264}
   m_Layer: 8
   m_Name: Warrior_Boss
   m_TagString: Untagged
@@ -272,55 +276,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Enemy.BreakablePartManager
   logPartDamage: 1
+  armoredHealthRatio: 0.5
   breakableParts:
   - displayName: "\uBA38\uB9AC"
     colliders:
     - {fileID: 3678023738987012401}
     renderers:
     - {fileID: 6371805385525956641}
+    hintRenderers:
+    - {fileID: 5196161761049542014}
+    - {fileID: 6371805385525956641}
     normalMultiplier: 1
     brokenMultiplier: 1.5
     durabilityRatio: 0.08
+    removesShield: 0
   - displayName: "\uBAB8\uD1B5"
     colliders:
     - {fileID: 1600393651847197524}
     renderers:
+    - {fileID: 8577689276723511895}
+    hintRenderers:
     - {fileID: 654467629694292819}
+    - {fileID: 8577689276723511895}
     normalMultiplier: 1
     brokenMultiplier: 1.5
     durabilityRatio: 0.15
+    removesShield: 0
   - displayName: "\uC67C\uD314"
     colliders:
     - {fileID: 6313619197798893682}
     renderers:
     - {fileID: 7981553809001041443}
+    hintRenderers: []
     normalMultiplier: 1
     brokenMultiplier: 1.5
     durabilityRatio: 0.1
-  - displayName: "\uC624\uB978\uD314"
-    colliders:
-    - {fileID: 5255176698441628572}
-    renderers:
-    - {fileID: 6263851492925694297}
-    normalMultiplier: 1
-    brokenMultiplier: 1.5
-    durabilityRatio: 0.1
-  - displayName: "\uC67C\uB2E4\uB9AC"
-    colliders:
-    - {fileID: 5496138441390193026}
-    renderers:
-    - {fileID: 7509224505327255512}
-    normalMultiplier: 1
-    brokenMultiplier: 1.5
-    durabilityRatio: 0.1
-  - displayName: "\uC624\uB978\uB2E4\uB9AC"
-    colliders:
-    - {fileID: 4200882132148261637}
-    renderers:
-    - {fileID: 4287943860825018014}
-    normalMultiplier: 1
-    brokenMultiplier: 1.5
-    durabilityRatio: 0.1
+    removesShield: 1
 --- !u!114 &7022007504373310120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334,9 +325,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Enemy.BrokenPartOutline
   outlineMaterial: {fileID: 2100000, guid: 20896fd8399920f418c7dd0c45cb5afe, type: 2}
-  flashDuration: 3
-  flashColor: {r: 1, g: 0.1, b: 0.05, a: 1}
-  idleColor: {r: 0.5, g: 0.05, b: 0.02, a: 1}
+  hintColor: {r: 5.992157, g: 0.5992157, b: 0.29960784, a: 1}
+  blinkSpeed: 2
 --- !u!114 &2520733362312511176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -382,6 +372,7 @@ MonoBehaviour:
   guardBreakSound: {fileID: 11400000, guid: c7fd7b843d924474bafbb81608d75a32, type: 2}
   deathSound: {fileID: 11400000, guid: 9cb632ea31f604540aafd336847fbb05, type: 2}
   rejectedSound: {fileID: 11400000, guid: 7705e3c844fa13448887074a6139dc3f, type: 2}
+  armoredHitSound: {fileID: 11400000, guid: 935c9ac890022c54796a4696660579a2, type: 2}
 --- !u!114 &4478548985444571486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,6 +400,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Audio.PartBreakSoundEmitter
   soundPlayer: {fileID: 0}
   breakSound: {fileID: 11400000, guid: 43f33d5972d5495419e1159657d383e6, type: 2}
+--- !u!114 &6650722934605132004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170531701318803243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9389c557de8b3fb4a9b8ffadf0e42e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Enemy.PartBreakShieldLoss
+--- !u!114 &7704744958959394414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170531701318803243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d88556110784d84fa8e6b3ba35168a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Enemy.BrokenPartVisual
+--- !u!114 &8037079832491331763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170531701318803243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35b6eef7b1e8f8c4ea2a5d7340bf0511, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Enemy.PartBreakEffect
+  breakEffectPrefab: {fileID: 1689765864227773192, guid: 2ce82b656541eed48bcc9cc6d8432d6f, type: 3}
+  breakHitStopDuration: 0.15
+  effectRoot: {fileID: 0}
+--- !u!114 &4638993305844712264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170531701318803243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 192043b566f41af42a53b24ee1138d32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Enemy.PartBreakNarration
+  armorBlockedNarration: {fileID: 11400000, guid: 4883497156c06ca43ae1db60b14703f6, type: 2}
+  armorBrokenNarration: {fileID: 11400000, guid: 542e3c32a38c51a48be88b87c0df1dbd, type: 2}
+  narrationPlayer: {fileID: 0}
 --- !u!1001 &5915890007787152090
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -592,29 +637,9 @@ SphereCollider:
   m_CorrespondingSourceObject: {fileID: 5132207649152110977, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
   m_PrefabInstance: {fileID: 8373234803784773808}
   m_PrefabAsset: {fileID: 0}
---- !u!136 &4200882132148261637 stripped
-CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 5656306428332008373, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
-  m_PrefabInstance: {fileID: 8373234803784773808}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &4287943860825018014 stripped
+--- !u!137 &5196161761049542014 stripped
 SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5742760818719440430, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
-  m_PrefabInstance: {fileID: 8373234803784773808}
-  m_PrefabAsset: {fileID: 0}
---- !u!136 &5255176698441628572 stripped
-CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 4385828660083591980, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
-  m_PrefabInstance: {fileID: 8373234803784773808}
-  m_PrefabAsset: {fileID: 0}
---- !u!136 &5496138441390193026 stripped
-CapsuleCollider:
-  m_CorrespondingSourceObject: {fileID: 4068299100945713458, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
-  m_PrefabInstance: {fileID: 8373234803784773808}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &6263851492925694297 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2512479787329884649, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
+  m_CorrespondingSourceObject: {fileID: 4336910535956368846, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
   m_PrefabInstance: {fileID: 8373234803784773808}
   m_PrefabAsset: {fileID: 0}
 --- !u!136 &6313619197798893682 stripped
@@ -627,13 +652,13 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3197141829211742353, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
   m_PrefabInstance: {fileID: 8373234803784773808}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &7509224505327255512 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2019208394844868456, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
-  m_PrefabInstance: {fileID: 8373234803784773808}
-  m_PrefabAsset: {fileID: 0}
 --- !u!137 &7981553809001041443 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1943189261006880403, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
+  m_PrefabInstance: {fileID: 8373234803784773808}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &8577689276723511895 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 232399664766202599, guid: 198cbc6cf10a1a54bbf4b6cb36ecb279, type: 3}
   m_PrefabInstance: {fileID: 8373234803784773808}
   m_PrefabAsset: {fileID: 0}

@@ -9,7 +9,7 @@ namespace ProjectFantasy.Combat
     public sealed class Health : MonoBehaviour, IDamageable
     {
         private const int MinMaxHealth = 1;
-
+        private const int NoMinHealth = 0;
         [Tooltip("최대 체력")]
         [SerializeField, Min(MinMaxHealth)] private int maxHealth = 100;
         [Tooltip("피격 후 무적 시간 (초, 허수아비는 0)")]
@@ -19,6 +19,7 @@ namespace ProjectFantasy.Combat
         private IDamageReducer damageReducer;
         private IDamageMultiplier damageMultiplier;
         private IDamageFilter damageFilter;
+        private IHealthFloor healthFloor;
         private float invincibleEndTime;
         private bool isInvincibleForced;
         public int MaxHealth => maxHealth;
@@ -39,6 +40,7 @@ namespace ProjectFantasy.Combat
             damageReducer = GetComponent<IDamageReducer>();
             damageMultiplier = GetComponent<IDamageMultiplier>();
             damageFilter = GetComponent<IDamageFilter>();
+            healthFloor = GetComponent<IHealthFloor>();
         }
 
         private DamageInfo ApplyMultiplier(in DamageInfo damageInfo)
@@ -64,8 +66,8 @@ namespace ProjectFantasy.Combat
 
             DamageInfo multiplied = ApplyMultiplier(damageInfo);
             DamageInfo applied = damageReducer != null ? multiplied.WithAmount(damageReducer.Reduce(multiplied)) : multiplied;
-
-            CurrentHealth = Mathf.Max(0, CurrentHealth - applied.Amount);
+            int minHealth = healthFloor != null && healthFloor.IsActive ? healthFloor.GetMinHealth(maxHealth) : NoMinHealth;
+            CurrentHealth = Mathf.Max(minHealth, CurrentHealth - applied.Amount);
             invincibleEndTime = Time.time + invincibleDuration;
 
             HealthChanged?.Invoke(CurrentHealth, maxHealth);
