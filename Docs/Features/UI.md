@@ -7,9 +7,9 @@
 | 파일 | 책임 |
 |---|---|
 | [CrosshairView.cs](../../Assets/Project/Scripts/UI/CrosshairView.cs) | 화면 중앙 조준점: 평소엔 점(`defaultRoot`), 조준 모드엔 조준점(`aimRoot`) 전환(`SetAiming`), 조준점 아래 게이지(`SetDraw`: 활 당김·마법 쿨타임 공용, 채움 비율, 가득 차면 색 변경) |
-| [DamageNumberEmitter.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumberEmitter.cs) | `Health.Damaged`·`Rejected` 구독 → 스포너에 숫자·무효 표시 요청 (허수아비·적 공용) |
-| [DamageNumberSpawner.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumberSpawner.cs) | 씬 단위 데미지 숫자 생성·풀링, 겹침 방지 랜덤 오프셋, 무효 글자(`SpawnImmune`) |
-| [DamageNumber.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumber.cs) | 떠오르며 사라지는 TextMeshPro 숫자·글자(`ShowText`), 카메라 방향 빌보드, `SetText`로 GC 없음 |
+| [DamageNumberEmitter.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumberEmitter.cs) | `Health.Damaged`·`Rejected`, `ShieldGuard.GuardBroken`, `BreakablePartManager.PartBroken` 구독 → 스포너에 숫자·무효·가드 파괴·부위 파괴 표시 요청 (허수아비·적 공용, 모두 맞은 지점 기준) |
+| [DamageNumberSpawner.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumberSpawner.cs) | 씬 단위 데미지 숫자 생성·풀링, 겹침 방지 랜덤 오프셋, 글자 표시 공용 `SpawnText`(무효·가드 파괴·부위 파괴, 수명 배율) |
+| [DamageNumber.cs](../../Assets/Project/Scripts/UI/DamageNumbers/DamageNumber.cs) | 떠오르며 사라지는 TextMeshPro 숫자·글자(`ShowText`, 수명 배율만큼 길게·천천히), 카메라 방향 빌보드, `SetText`로 GC 없음 |
 | [Inventory/](../../Assets/Project/Scripts/UI/Inventory/) | 인벤토리 창, 아이템 칸, 우클릭 메뉴, 드래그 고스트, 능력치 비교 문구 ([Inventory](Inventory.md)) |
 | [HUD/](../../Assets/Project/Scripts/UI/HUD/) | 상태바(`StatusBarView`: 체력·자원 공용, 수치, 낮으면 깜빡임), 퀵슬롯 바, 화살 수, 줍기 안내, 안내 문구(여러 줄 동시 표시), 목표 표시(`ObjectiveView`, [Objective](Objective.md)) |
 | [Mastery/](../../Assets/Project/Scripts/UI/Mastery/) | 숙련도 창(K)·줄 ([Mastery](Mastery.md)) |
@@ -36,9 +36,10 @@
 피해: Health.Damaged → DamageNumberEmitter → DamageNumberSpawner.Spawn(피해량, 타격 지점) → DamageNumber (수명 후 풀 반환)
 무효: Health.Rejected → DamageNumberEmitter → DamageNumberSpawner.SpawnImmune(타격 지점) → DamageNumber.ShowText("무효")
 가드 파괴: ShieldGuard.GuardBroken → DamageNumberEmitter → DamageNumberSpawner.SpawnGuardBreak(타격 지점) → ShowText("가드 파괴")
+부위 파괴: BreakablePartManager.PartBroken → DamageNumberEmitter → DamageNumberSpawner.SpawnPartBreak(부위 이름, 부위 중심) → ShowText("○○ 파괴!", 수명 2.5배)
 목표: ObjectiveTracker.StepCompleted·Changed → ObjectivePresenter → ObjectiveView (단계 완료 연출 후 다음 목표)
 화면 전환: TitleView·EndingView 버튼 / StageDirector.AllStagesCleared → GameFlowPresenter ([Flow](Flow.md))
-내레이션: StageDirector.GoToStage → NarrationPlayer.Play → NarrationView.Show / Hide ([Narration](Narration.md))
+내레이션: StageDirector.GoToStage · PartBreakNarration · GameFlowPresenter(엔딩) → NarrationPlayer.Play → NarrationView.Show / Hide ([Narration](Narration.md))
 일시정지: PlayerInputHandler.PausePressed → PausePresenter → PauseMenuView.Show / Hide
 테스트: DevPanelView.CommandChosen → DevCommands ([Dev](Dev.md))
 설정: SettingsDropdownView.Selected → FrameRateSettings / DisplayModeSettings (드롭다운별) ([Settings](Settings.md))
@@ -53,6 +54,7 @@
 | DamageNumberSpawner | damageColor | 흰색 | 숫자 색 |
 | DamageNumberSpawner | immuneText / immuneColor | `무효` / 회색 | 피해 거부(적 진영 구역 밖 공격) 시 글자·색 |
 | DamageNumberSpawner | guardBreakText / guardBreakColor | `가드 파괴` / 주황 | 양손검으로 가드를 깼을 때 글자·색 |
+| DamageNumberSpawner | partBreakFormat / partBreakColor / partBreakLifetimeScale | `{0} 파괴!` / 빨강 / 2.5 | 부위 파괴 글자 형식({0} = 부위 이름)·색·수명 배율 (수명이 길어진 만큼 상승 속도는 나눠 같은 높이까지만 오름) |
 | DamageNumberSpawner | textRaise | 0.3 | 글자를 같은 타격의 데미지 숫자보다 위로 올리는 높이 (m) |
 | DamageNumberSpawner | spawnOffset / randomHorizontalRadius | (0, 0.3, 0) / 0.3 | 타격 지점 기준 위치, 겹침 방지 반경 |
 | DamageNumberSpawner | poolRoot | 비움 | 숫자 부모 (비우면 `Pools/DamageNumbers/프리팹 이름`) |
@@ -64,7 +66,8 @@
 
 ## 에디터 설정
 1. `Window → TextMeshPro → Import TMP Essential Resources` (최초 1회)
-2. **데미지 숫자 프리팹**: TextMeshPro(3D, UI 아님) + `DamageNumber` → 씬 오브젝트 `DamageNumberSpawner`에 연결
+2. **데미지 숫자 프리팹**(`DamageText`): TextMeshPro(3D, UI 아님) + `DamageNumber` → 씬 오브젝트 `DamageNumberSpawner`에 연결
+   - 폰트 Black Han Sans, TMP 컴포넌트의 **Material Preset**을 `BlackHanSans-Regular Atlas Material - Overlay`(셰이더 `TextMeshPro/Distance Field Overlay`)로 지정 → 줌 상태에서도 적 몸에 가려지지 않음. MeshRenderer 머티리얼을 바꾸면 TMP가 덮어써서 적용되지 않는다.
 3. **조준점**: Canvas(Screen Space Overlay) 중앙 `CrosshairView` → 자식 Default Root(작은 점)·Aim Root(조준점)·Draw Gauge(Image Type Filled, Radial 360) 연결 → `PlayerAimPresenter`에 연결
 4. **피격 대상**: `Health` 오브젝트에 `DamageNumberEmitter` 추가 (허수아비는 [Combat](Combat.md)의 `TrainingDummy` 참고)
 5. **플레이어 상태바**: Create Inventory UI 이후 `Tools → ProjectFantasy → Create Player Status UI` (다시 만들어도 Presenter 연결 유지)
@@ -89,3 +92,4 @@
 | 2026-11-25 | 일시정지 메뉴 조작표(`ControlsPanel`, 레이아웃만), Pretendard-Regular 아틀라스 2048 (두 번째 아틀라스·SubMesh 방지) |
 | 2026-11-25 | 기본 조준점(평소 점·조준 모드 조준점), 활 당김 게이지(`CrosshairView.SetDraw`), 설정 드롭다운 공용 View(`SettingsDropdownView`, 화면 모드 추가), Canvas Scaler 1920x1080 |
 | 2026-11-30 | 조준점 게이지에 마법 쿨타임 표시, "가드 파괴" 글자(`SpawnGuardBreak`, 글자 표시 공용 `SpawnText`, `textRaise`) |
+| 2026-12-04 | 데미지 숫자를 항상 맞은 지점에 표시, Black Han Sans + Overlay 머티리얼(가려짐 방지), "○○ 파괴!" 글자(`SpawnPartBreak`, 수명 배율 `partBreakLifetimeScale`) |

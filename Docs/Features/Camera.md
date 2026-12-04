@@ -41,7 +41,7 @@
 | distance | 5 | 기본 거리 |
 | targetHeight | 1.5 | 초점 높이 |
 | followSmoothTime | 0.05 | 추적 스무딩 |
-| shoulderOffset | 0 | 좌우 어깨 오프셋 (조준 프로필 0.6 권장) |
+| shoulderOffset | 0 | 좌우 어깨 오프셋 (조준 프로필 0.5 권장) |
 | fieldOfView | 60 | 시야각 (조준 프로필 50 권장) |
 | collisionLayers | Default Raycast Layers | 충돌 검사 레이어 |
 | collisionRadius | 0.25 | SphereCast 반경 |
@@ -53,7 +53,7 @@
 
 ## 에디터 설정
 - Main Camera에 `ThirdPersonCamera` 추가 → Target(Rogue), CameraData, Look 액션(`Player/Look`), Zoom 액션(`Player/Zoom`) 연결
-- 조준용 `AimCameraData`(distance 2.2, targetHeight 1.6, shoulderOffset 0.6, FOV 50, mouseSensitivity 0.06) → `Aim Camera Data` (비우면 조준 전환 없음)
+- 조준용 `AimCameraData`(distance 2.2, targetHeight 2, shoulderOffset 0.5, FOV 50, mouseSensitivity 0.06) → `Aim Camera Data` (비우면 조준 전환 없음)
 - `Project/Data`에서 Create → ProjectFantasy → Camera → Third Person Camera Data 생성
 - ⚠️ `collisionLayers`에서 **Player 레이어 제외** (안 하면 캐릭터 몸에 걸려 카메라가 당겨짐)
 
@@ -68,3 +68,4 @@
 | 2026-10-02 | 조준 프로필 블렌드(숄더뷰), `shoulderOffset`·`fieldOfView` 추가 |
 | 2026-10-06 | 마우스 휠 줌, 벽 충돌만 보간하도록 변경(조준 해제 복귀가 줌 거리와 무관), 메뉴 중 시점·줌 정지 |
 | 2026-11-19 | `SnapToTarget` (순간이동 직후 카메라가 날아오지 않게 즉시 맞춤) |
+| 2026-12-04 | 조준 프로필 `shoulderOffset` 1 → 0.5 (근접 화살 발사 보정과 함께, [Ranged Combat](RangedCombat.md)) |

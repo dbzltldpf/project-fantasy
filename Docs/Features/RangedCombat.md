@@ -86,6 +86,11 @@ Release → 속도 × Lerp(minDrawSpeedMultiplier, 1, 비율)
 - **조준 지점**: 카메라 중앙 레이가 처음 닿는 지점 (없으면 `maxAimDistance`), 프레임당 1회 캐싱.
 - **캐릭터 방향**: 캐릭터 → 조준 지점 수평 방향 (몸·활·조준선 일치). 1.5m 이내 또는 뒤쪽이면 카메라 정면.
 - **발사 방향**: 발사 지점 → 조준 지점으로 **직사** (각도 보정 없음). 가까우면 조준점에 명중, 멀수록 중력으로 조준점 아래로 떨어짐(야숨 방식).
+- **근접 발사 보정** (`PlayerController.ResolveLaunch`): 카메라(조준선)와 활(발사 지점)이 떨어져 있어 바로 앞 적을 쏘면 화살이 엉뚱하게 튄다. 아래 중 하나면 **조준선 위에서** 조준선 방향으로 쏜다 (중력은 그대로).
+  - 조준점이 `minLaunchAimDistance`(3m)보다 가까움 / 조준점이 카메라 뒤쪽 / 활 → 조준점 사이가 막힘(`RangedAttacker.IsLaunchBlocked`, 조준점 `closeLaunchBackOffset` 앞까지 검사)
+  - 발사 위치 = 조준선 위에서 활 깊이(카메라 정면 거리)와 `조준점 거리 − closeLaunchBackOffset(0.3)` 중 가까운 점 (0 미만이면 카메라 위치)
+  - 미리보기와 실제 발사가 같은 `TryResolveLaunch`를 쓰므로 경로선도 똑같이 바뀐다.
+  - 보정 전·후 발사 위치 차이를 줄이려고 조준 카메라 `shoulderOffset`을 0.5, 활 `muzzleOffset.x`를 0.3으로 둔다 (가까이서 적 왼쪽·오른쪽을 겨눌 때 꺾이는 각도가 비슷해짐).
 - **비행**: `위치 = 원점 + v·t + ½·g·t²` 해석적 계산(프레임레이트 무관), 이전→현재 위치 구간 레이캐스트로 명중 판정.
 - **경로 미리보기**: 같은 공식으로 0.03초 간격 샘플링, 충돌 지점에서 종료 → 미리보기와 실제 경로 일치.
 - **착탄 마커**: 직사라 멀리 쏘면 조준점과 실제 착탄 지점이 어긋난다. 경로의 마지막 점에 마커를 두어 떨어지는 곳을 보여 준다. 벽·바닥에 반쯤 묻히지 않게 카메라 쪽으로 `surfaceOffset`만큼 당기고, 카메라를 바라보며, 카메라 깊이에 비례해 크기를 키워 화면에서 항상 같은 크기(`screenSize`)로 보인다.
@@ -107,7 +112,7 @@ Release → 속도 × Lerp(minDrawSpeedMultiplier, 1, 비율)
 | ammo | — | 사용할 화살 (AmmoData) |
 | canAim | true | 우클릭 조준 모드 사용 (한손 석궁 false) |
 | requiresReload | false | 발사 후 장전 필요 (석궁 true) |
-| muzzleOffset | (0, 1.4, 0.5) | 캐릭터 로컬 발사 지점 (조준 모드 경로선 시작점으로 확인) |
+| muzzleOffset | (0, 1.4, 0.5) | 캐릭터 로컬 발사 지점 (조준 모드 경로선 시작점으로 확인, Bow는 (0.3, 1.2, 0.8)) |
 | launchSpeed | 40 | 발사 속도 (활·석궁 50) |
 | drawDuration | 0 | 가득 당기는 시간 (0 = 당기기 없음·항상 최대, 활 1) |
 | minDrawSpeedMultiplier | 0.5 | 덜 당겼을 때 속도 배율 (활 0.3, 낮을수록 사거리 차이 큼) |
@@ -140,6 +145,8 @@ Release → 속도 × Lerp(minDrawSpeedMultiplier, 1, 비율)
 | TrajectoryPreview | surfaceOffset / screenSize | 0.2 / 0.02 | 표면에서 카메라 쪽으로 당기는 거리(m, 마커 반지름 이상) / 화면 높이 대비 마커 크기 |
 | ProjectileStickBones | skinnedMesh | 자식 자동 | 뼈 목록을 가져올 메시 |
 | PlayerController | minAimFacingDistance | 1.5 | 이보다 가까운 조준 지점은 카메라 정면을 바라봄 |
+| PlayerController | minLaunchAimDistance | 3 | 조준점이 이 거리보다 가까우면 조준선 위에서 발사 (m) |
+| PlayerController | closeLaunchBackOffset | 0.3 | 근접 발사 시 조준점에서 뒤로 물릴 거리, 막힘 검사도 이만큼 앞에서 멈춤 (m) |
 | PlayerMovementData | aimMoveSpeed | 1.5 | 조준 중 이동 속도 |
 
 ## 에디터 설정
@@ -149,7 +156,7 @@ Release → 속도 × Lerp(minDrawSpeedMultiplier, 1, 비율)
 4. **화살 프리팹**: 빈 루트(`Projectile`, Layer **Projectile**) + 자식 모델(`arrow_bow`/`arrow_crossbow`)을 화살촉이 **+Z**를 향하게 배치. 콜라이더 불필요.
 5. **데이터**: AmmoData(화살, 볼트, Max Stack 99) → 무기 `Ammo`에 지정, `InventoryData` 시작 아이템에 화살 수량 지정.
 6. **플레이어**: `PlayerRangedWeapon`, `Inventory`, `RangedAttacker`, `PlayerAmmoVisual` 추가, 자식 오브젝트에 `TrajectoryPreview`(LineRenderer) → PlayerController에 연결.
-7. **카메라/UI**: `AimCameraData`(distance 2.2, targetHeight 1.6, shoulderOffset 0.6, FOV 50, mouseSensitivity 0.06) → ThirdPersonCamera `Aim Camera Data`. `PlayerAimPresenter`에 Player / Camera / Crosshair 연결 ([UI](UI.md)).
+7. **카메라/UI**: `AimCameraData`(distance 2.2, targetHeight 2, shoulderOffset 0.5, FOV 50, mouseSensitivity 0.06) → ThirdPersonCamera `Aim Camera Data`. `PlayerAimPresenter`에 Player / Camera / Crosshair 연결 ([UI](UI.md)).
 8. **입력**: `Guard` 액션 → `Secondary`로 이름 변경 (ID 유지, 무기에 따라 가드/조준).
 9. **착탄 마커**: TrajectoryPreview 자식 Quad(콜라이더 제거, Cast Shadows Off) + `ImpactMaker` 머티리얼(`ImpactMarker` Unlit Shader Graph: Transparent, Depth Test Always, Base Map `Circle2`) → Impact Marker 연결.
 10. **적 화살 박힘**: 적 프리팹 루트에 `ProjectileStickBones` (Skinned Mesh는 비우면 자식에서 찾음).
@@ -171,3 +178,4 @@ Release → 속도 × Lerp(minDrawSpeedMultiplier, 1, 비율)
 | 2026-11-25 | 활 당기기(`RangedDraw`: 당김 비율로 속도·데미지, 조준 windup 게이트, 당김 게이지), 착탄 마커, 화살이 가장 가까운 뼈에 박힘(`ProjectileStickBones`), 석궁 장전을 이동·회피·무기 교체로 취소·멈췄을 때만 자동 장전, 발사 후 회피 캔슬, 석궁 데미지 상향(한손 20~26, 양손 36~46), 활 속도 50·화살 중력 10 |
 | 2026-11-27 | 발사·명중 소리: `AmmoData.fireSound·impactSound` → `ProjectileProfile.FireSound·ImpactSound`, `RangedAttacker.ShotFired`(프로필 포함)·`Impacted`, 활 당기기 시작 알림(`RangedDraw.Started`) ([Audio](Audio.md)) |
 | 2026-11-30 | 무효 처리된 화살은 튕김, `PlayImpactEffect`·`Impacted`에 `DamageResult` 전달 (무효면 명중음 생략) |
+| 2026-12-04 | 근접 발사 보정: 조준점이 가깝거나 뒤쪽이거나 활 경로가 막히면 조준선 위에서 발사(`minLaunchAimDistance` 3, `closeLaunchBackOffset` 0.3, `RangedAttacker.IsLaunchBlocked`), 조준 카메라 `shoulderOffset` 1 → 0.5, 활 `muzzleOffset.x` 0.2 → 0.3 |

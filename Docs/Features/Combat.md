@@ -70,8 +70,10 @@ TakeDamage
  ├─ IDamageBlocker.TryBlock == true → Blocked 이벤트 후 종료 (피해 없음)
  ├─ IDamageMultiplier.GetMultiplier → 피해 × 배율, 반올림 (보스 부위 배율 등, 없으면 1)
  ├─ IDamageReducer.Reduce → 피해 × 100 / (100 + 방어력), 최소 1 (물리 = 방어력, 마법 = 마법 방어력)
+ ├─ IHealthFloor: IsActive면 체력이 GetMinHealth 아래로 안 내려감 (보스 갑옷 상태 반피, 없으면 0)
  └─ 감소된 피해 적용 → 무적 시작 → HealthChanged → Damaged(감소 후 피해) → (체력 0) Died
 ```
+- 하한에 막혀 체력이 덜 깎여도 `Damaged`는 감소 후 피해 그대로 나간다 (데미지 숫자·부위 내구도는 정상 동작).
 - `ShieldGuard.TryBlock`: 가드 중이고 가해자 방향이 정면 `guardAngle/2` 이내면 방어. 가해자가 양손검(`IWeaponWielder.CurrentWeaponType == TwoHanded`)이면 막지 못한다 (가드 파괴, 가해자가 없으면 일반 판정). 이때 `GuardBroken(DamageInfo)` 이벤트를 알린다 (맞은 지점에 소리·"가드 파괴" 글자).
 - 맞은 콜라이더(`DamageInfo.HitCollider`): 근접은 칼날 샘플 지점, 범위 마법은 범위 중심에 가장 가까운 대상의 콜라이더(`HitColliderUtility.FindNearest`), 투사체는 레이캐스트에 맞은 콜라이더 ([Part Break](PartBreak.md)).
 - 피해 종류(`DamageInfo.Type`): 근접·화살 = 물리, Wand·Staff 마법 = 마법. 방어력은 방패 개체에서 굴린 값 ([Inventory](Inventory.md)).
@@ -214,3 +216,4 @@ Length               ───────────────────�
 | 2026-11-10 | `MeleeAttacker.SetStaggerLimit`(무기별 경직 횟수 전달), `WeaponTrace` 양 끝 샘플을 반지름만큼 당겨 두께만 늘어나게, `HitReactionData` 경직 0.7·넉백 2 |
 | 2026-11-27 | 소리 알림: `ShieldGuard.GuardBroken`, `MeleeAttacker.SoundCued`·`CueSound`, `IActionContext.PlaySound`, `SoundEvent`(타임라인 노란색), `RangedAttacker.ShotFired(shot, profile)`·`Impacted`, `DamageInfoExtensions.IsFromWeapon` ([Audio](Audio.md)) |
 | 2026-11-30 | 무효 피드백: `DamageResult.Rejected` 반환, 근접 무효 시 히트스톱 생략(`MeleeAttacker`), 무효 화살은 박히지 않고 튕김(`Projectile`), `RangedAttacker.Impacted`에 결과 전달. `GuardBroken`이 `DamageInfo`를 넘김 |
+| 2026-12-04 | Health 체력 하한 단계(`IHealthFloor`, 보스 갑옷 상태), `RangedAttacker.IsLaunchBlocked`(발사 지점~조준점 사이 막힘 검사, [Ranged Combat](RangedCombat.md)) |

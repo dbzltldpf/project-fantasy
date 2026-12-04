@@ -351,6 +351,7 @@
 | PlayerController | Camera Transform | 이동·조준 기준 | 비우면 Main Camera |
 | PlayerController | **Hit Reaction Data** | 피격 경직·넉백 | `PlayerHitReactionData` |
 | PlayerController | Min Aim Facing Distance | 조준점이 이보다 가까우면 카메라 정면을 봄 | 1.5 |
+| PlayerController | Min Launch Aim Distance / Close Launch Back Offset | 조준점이 이보다 가까우면 조준선 위에서 발사 / 그때 조준점에서 물릴 거리 | 3 / 0.3 ([Ranged Combat](Features/RangedCombat.md)) |
 | PlayerController | Trajectory Preview | 조준 경로선 | 씬의 LineRenderer (선택) |
 | PlayerInputHandler | **Action Asset** | 입력 액션 (이름으로 탐색) | `InputSystem_Actions` |
 | PlayerInputHandler | Input Buffer Time | 선입력 보관 시간 | 0.2 |
@@ -400,11 +401,14 @@
 | 자식: Skeleton 모델 | Animator Controller | 상태 재생 | `Create Enemy Animator` 결과 |
 | 자식: EnemyHealthBar | Hide Delay | 전투 종료 후 체력바 유지 | 4 |
 | ProjectileStickBones (직접 추가) | Skinned Mesh | 화살이 박힐 뼈 탐색 (사망 모션을 따라감) | 비움 (자식 자동) |
-| HealthSoundEmitter · AttackSoundEmitter (직접 추가) | Hit / Heavy Hit / Block / Guard Break / Rejected / Death Sound | 맞을 때·공격 소리 | `Hit_Skeleton` / `Hit_Heavy` / `Block` / `GuardBreak` / `Rejected` / `Death_Skeleton` ([Audio](Features/Audio.md)) |
+| HealthSoundEmitter · AttackSoundEmitter (직접 추가) | Hit / Heavy Hit / Block / Guard Break / Rejected / Death / Armored Hit Sound | 맞을 때·공격 소리 | `Hit_Skeleton` / `Hit_Heavy` / `Block` / `GuardBreak` / `Rejected` / `Death_Skeleton` ([Audio](Features/Audio.md)) / 보스만 `ArmoredHit` |
 | PartBreakSoundEmitter (보스, 직접 추가) | Break Sound | 부위 파괴음 | `PartBreak` |
-| BreakablePartManager (보스, 직접 추가) | Breakable Parts | 부위별 이름·히트박스·렌더러·내구도 비율·배율 | 히트박스 = 뼈 아래 콜라이더, 렌더러 = 부위 메시, 비율 합계는 1보다 충분히 낮게 ([Part Break](Features/PartBreak.md)) |
+| BreakablePartManager (보스, 직접 추가) | Armored Health Ratio / Breakable Parts | 부위가 안 부서졌을 때 체력 하한 / 부위별 이름·히트박스·파괴 렌더러·힌트 렌더러·내구도 비율·배율·방패 상실 | 0.5 / 머리·몸통·왼팔, 파괴 렌더러 = 투구·망토·왼팔, 힌트 렌더러 = 머리+투구·몸통+망토·왼팔, 왼팔만 Removes Shield ([Part Break](Features/PartBreak.md)) |
 | PartBreakGroggy (보스, 직접 추가) | Groggy Duration | 부위 파괴 시 그로기 시간 | 3 |
-| BrokenPartOutline (보스, 직접 추가) | Outline Material / Flash Duration / Flash · Idle Color | 파괴 부위 아웃라인 번쩍임 → 약하게 유지 | `PartBreakOutline` / 짧게 / 밝은 HDR 빨강 · 어두운 빨강 |
+| BrokenPartOutline (보스, 직접 추가) | Outline Material / Hint Color / Blink Speed | 갑옷에 막히면 안 부서진 부위 힌트 깜빡임 | `PartBreakOutline` / 밝은 HDR 빨강 / 2 |
+| BrokenPartVisual · PartBreakShieldLoss (보스, 직접 추가) | — | 파괴 부위 모델 숨김 / 왼팔 파괴 시 방패 상실 | 필드 없음 |
+| PartBreakEffect (보스, 직접 추가) | Break Effect Prefab / Break Hit Stop Duration / Effect Root | 파괴 폭발 이펙트·히트스톱 | `PartBreakExplosion` / 0.15 / 비움 |
+| PartBreakNarration (보스, 직접 추가) | Armor Blocked / Armor Broken Narration / Narration Player | 보스전 안내 내레이션 | `Boss_ArmorBlocked` / `Boss_ArmorBroken` / 비움(자동 탐색) |
 
 ## 레이어 마스크 설정 원칙
 공격·조준·감지 마스크는 **Everything을 고른 뒤 제외할 레이어만 해제**한다. 레이어를 하나씩 체크하면 나중에 추가한 레이어(예: Enemy)가 빠져 화살·마법이 통과한다.
@@ -424,7 +428,7 @@
 | Canvas / UI Presenters | PlayerAimPresenter · PlayerMenuPresenter · PlayerHudPresenter | 플레이어·카메라·UI 참조 (Menu는 Inventory Window·**Mastery Window**(필수)·**Pause Presenter**) | `Create Inventory UI` → `Create Mastery UI`가 자동 연결, Pause Presenter는 직접 연결 |
 | PausePresenter | PausePresenter | **Input Handler** / **Third Person Camera** / **Pause Menu View** / **Inventory Window** / **Mastery Window** | 플레이어 / Main Camera / PauseMenuWindow / 인벤토리 창 / 숙련도 창 |
 | PauseMenuWindow | PauseMenuView | **Root** / **Dev Panel** / Show Dev Panel | 일시정지 패널 / DevPanel / 켬 (**제출 빌드 전 끔**) |
-| PauseMenuWindow / DevPanel | DevPanelView | **Previous Stage** / **Next Stage** / **Toggle Invincible** / **Kill Stage Enemies** / **Kill Player** / **Cycle Game Speed** / **Speed Label** / **Exit** | 각 버튼 (OnClick 비움) / 배속 버튼 텍스트 (`배속 x1`) ([Dev](Features/Dev.md)) |
+| PauseMenuWindow / DevPanel | DevPanelView | **Previous Stage** / **Next Stage** / **Toggle Invincible** / **Kill Stage Enemies** / **Heavy Hit Stage Enemies** / **Kill Player** / **Cycle Game Speed** / **Speed Label** / **Exit** | 각 버튼 (OnClick 비움) / 배속 버튼 텍스트 (`배속 x1`) ([Dev](Features/Dev.md)) |
 | DevCommands | DevCommands | **Dev Panel View** / **Stage Director** / **Pause Presenter** / **Player Health** / **Game Flow Presenter** | DevPanel / Stage / PausePresenter / 플레이어 / GameFlow |
 | PauseMenuWindow / Root / ControlsPanel | Image · Vertical Layout Group · Content Size Fitter | Fit (가로·세로) / Pivot·Anchor / Pos | Preferred Size / 오른쪽 위 (1, 1) / (-40, -40), 줄은 `Row` + 키·동작 TMP ([UI](Features/UI.md)) |
 | PauseMenuWindow / Root / Frame · Window | SettingsDropdownView | **Dropdown** | 각자 자기 TMP_Dropdown (DevPanel 밖, 제출 빌드에서도 표시) |
@@ -436,17 +440,19 @@
 | 데미지 숫자 스포너 | DamageNumberSpawner | Pool Root | 비움 (`Pools/DamageNumbers` 자동) |
 | 데미지 숫자 스포너 | DamageNumberSpawner | Immune Text / Immune Color | `무효` / 회색 (적 진영 구역 밖 공격) |
 | 데미지 숫자 스포너 | DamageNumberSpawner | Guard Break Text / Guard Break Color / Text Raise | `가드 파괴` / 주황 / 0.3 (숫자와 겹치면 0.4~0.5) |
+| 데미지 숫자 스포너 | DamageNumberSpawner | Part Break Format / Part Break Color / Part Break Lifetime Scale | `{0} 파괴!` / 빨강 / 2.5 |
 | 필드 아이템 | WorldItem | Item / Count / Tier / Model Root | 아이템 / 수량 (장비는 1) / 티어 / 비움 |
 | 허수아비 | Health · TrainingDummy · DamageNumberEmitter · KillReward | Invincible Duration / Virtual Health / Experience | 0 / 100 / 30 |
 | 스폰 지점 | EnemySpawner | Enemy Prefab / Count / Spawn Radius / Respawn Delay | 적 프리팹 / 3 / 5 / 30 |
 | 스폰 지점 | EnemySpawner | Respawn | 끔 (스테이지 캠프, Count = 목표 처치 수) / 켬 (필드 사냥터) |
 | 스폰 지점 | EnemySpawner | Territory | 진영 구역 (비우면 Leash Range 원) |
 | 진영 구역 | EnemyTerritory + MeshCollider(ProBuilder Poly Shape) 또는 BoxCollider | **Areas** / Convex·Is Trigger / Layer | 구역 콜라이더들 / 둘 다 켬 / `Ignore Raycast`, MeshRenderer 끔 ([Enemy](Features/Enemy.md) 에디터 설정 9) |
-| NavMesh | NavMeshSurface | Use Geometry / Include Layers | Physics Colliders / 지면만 (지형 MeshCollider는 Convex 끔) |
+| NavMesh | NavMeshSurface | Use Geometry / Include Layers / Build Height Mesh | Physics Colliders / 지면만 (지형 MeshCollider는 Convex 끔) / 켬 (에이전트 Step Height 0.5·Max Slope 45 유지) |
+| 적 진영 울타리 | Spline Container (+ Bake한 `Fence_Wood`·`Fence_Stone` 자식) | Static | 켬 (자식 포함) → NavMesh 다시 Bake ([World](Features/World.md)) |
 | Canvas / Status UI | StatusBarView | Warning Threshold / Blink Speed / Value Format | 0.3 / 2 / `{0} / {1}` (`Create Player Status UI`로 생성) |
 | ObjectiveTracker | ObjectiveTracker | — | 필드 없음, 목표 목록은 StageDirector가 넘김 ([Objective](Features/Objective.md)) |
 | StageDirector | StageDirector | **Stages** (Group / Clear Objective / Intro) / **Objective Tracker** / **Area Gate** / **Gate Objective** / **Player Spawn** / **Third Person Camera** / **Player Controller** / **Health** / **Narration Player** / Retry Delay | 캠프 그룹·처치 목표·`Intro_X` 순서대로 / 트래커 / GateField / `ReachGate` / PlayerSpawn / Main Camera / 플레이어 / 플레이어 / NarrationPlayer / 2 ([Stage](Features/Stage.md)) |
-| GameFlow | GameFlowPresenter | **Input Handler** / **Third Person Camera** / **Stage Director** / **Title View** / **Play Record** / **Ending View** | 플레이어 / Main Camera / Stage / TitleWindow / GameFlow / EndingWindow ([Flow](Features/Flow.md)) |
+| GameFlow | GameFlowPresenter | **Input Handler** / **Third Person Camera** / **Stage Director** / **Title View** / **Play Record** / **Ending View** / Narration Player / Ending Narration | 플레이어 / Main Camera / Stage / TitleWindow / GameFlow / EndingWindow / NarrationPlayer / `Ending` ([Flow](Features/Flow.md)) |
 | GameFlow | PlayRecord | **Player Health** | 플레이어 |
 | Canvas / TitleWindow | TitleView | **Root** / **Start Button** / **Quit Button** | 타이틀 패널 / 시작 / 종료 |
 | Canvas / EndingWindow | EndingView | **Root** / **Play Time Label** / **Death Count Label** / **Title Button** | 엔딩 패널 / 플레이 시간 TMP / 쓰러진 횟수 TMP / 타이틀로 |

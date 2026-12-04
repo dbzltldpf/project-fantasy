@@ -16,7 +16,7 @@ KayKit Skeleton 기반 적 4종. 근접(Minion·Warrior), 사격(Rogue 석궁), 
 | [Enemy/EnemyNavigator.cs](../../Assets/Project/Scripts/Enemy/EnemyNavigator.cs) | NavMeshAgent 래퍼: 목적지 이동(재탐색 최소화)·정지·회전(직접 제어)·넉백·직접 이동·히트스톱 정지·순간 이동, 즉시 가속(`SetInstantSpeed`), 수평 거리 도착 판정(`IsNear`) |
 | [Enemy/EnemyPerception.cs](../../Assets/Project/Scripts/Enemy/EnemyPerception.cs) | 대상 감지(구역 → 거리 → 시야각 → 가림, NonAlloc·간격), 공격받으면 공격자 추적(도발 시간), 구역 밖 대상 상실, 사선 확인, `TargetChanged` |
 | [Enemy/EnemyAnimator.cs](../../Assets/Project/Scripts/Enemy/EnemyAnimator.cs) | 상태 재생(해시 캐싱·중복 방지), 액션 재생 속도, 걷기·달리기 전환 속도 계산·재생 속도를 실제 이동 속도에 맞춤(LocomotionSpeed), 자세 고정(`AnimatorPoseHold`), 클립 종료 확인, 누락 상태 검증 |
-| [Enemy/EnemyLoadout.cs](../../Assets/Project/Scripts/Enemy/EnemyLoadout.cs) | 무기·방패 모델, 근접 판정(칼날/몸 기준), 방패 방어력 |
+| [Enemy/EnemyLoadout.cs](../../Assets/Project/Scripts/Enemy/EnemyLoadout.cs) | 무기·방패 모델, 근접 판정(칼날/몸 기준), 방패 방어력, 방패 상실·복구(`RemoveShield`·`RestoreShield`, 보스 왼팔 파괴) |
 | [Enemy/EnemyLoot.cs](../../Assets/Project/Scripts/Enemy/EnemyLoot.cs) | 사망 시 드랍 표 → 주변에 `WorldItem` 생성 |
 | [Enemy/EnemySpawner.cs](../../Assets/Project/Scripts/Enemy/EnemySpawner.cs) | 반경 안 N마리 유지, 사라진 적은 대기 후 같은 인스턴스로 리스폰 (풀링, `respawn` 끄면 안 함), 생성한 적에 진영 구역 전달, `ResetEnemies`(자식 적 전부 껐다 켜서 처음 상태로, 스테이지 재시작) |
 | [Enemy/EnemyTerritory.cs](../../Assets/Project/Scripts/Enemy/EnemyTerritory.cs) | 진영 구역: 콜라이더 여러 개(Convex)로 울타리 안쪽을 덮고 `Contains(point)`로 안/밖 판정 |
@@ -36,7 +36,7 @@ Chase: 전투 방식의 공격 거리 밖이거나 사선이 가리면(원거리
        공격 거리 안: 정지·바라보기 → 전투 방식이 공격 결정 (가까워도 제자리에서 공격, 물러나지 않음)
        대상 상실 / (구역 없을 때) 스폰 지점에서 leashRange 초과 → Return
 Hit: 넉백·경직, 공격 쿨타임 시작 → 반응 막기(방패) 또는 복귀
-Groggy: 외부 요청(StartGroggy)으로 일정 시간 행동 불능, 맞아도 경직 없음 → 복귀
+Groggy: 외부 요청(StartGroggy)으로 주저앉아(Sit_Floor_Idle) 일정 시간 행동 불능, 맞아도 경직 없음 → Idle로 천천히 블렌딩(일어서기) → 복귀
 복귀(공격·막기·사격·시전·경직·그로기 종료): 대상 있으면 Chase, 없으면 Return
 Return: 무적, 대상 버림, 진행 방향으로 즉시 돌아서 returnSpeed로 귀환 위치까지 질주(즉시 가속)
         도착 → 정확한 위치로 보정 → 전투 시작 때 보던 방향으로 돌아섬 → 체력·기여 기록·마법 쿨타임 초기화 → Patrol
@@ -72,6 +72,8 @@ Dead: 콜라이더·에이전트 끔, 사망 모션 → corpseDuration 후 비�
   - 추격 중 대상이 구역을 나가면 대상 상실 → 귀환 (기준은 적이 아니라 **대상 위치**).
   - 구역 밖에서 한 공격(공격자 위치 기준)은 피해 없이 회색 **"무효"** 표시 ([Combat](Combat.md) `IDamageFilter`).
 - 구역이 없으면 기존처럼 스폰 지점에서 `leashRange` 원을 넘으면 귀환.
+- 진영 5곳은 구역 경계를 따라 울타리를 둘렀고 입구로만 드나든다 ([World](World.md) 적 진영 울타리).
+- 막기 가능 여부(`CanGuard`)는 데이터가 아니라 현재 방패(`Loadout.ShieldGuard.HasShield`) 기준이라, 전투 중 방패를 잃으면 바로 막지 않는다.
 
 ### 무기 제한 (Allowed Weapons)
 - 적마다 피해를 줄 수 있는 무기 종류를 `EnemyData.allowedWeapons`로 정한다. **비우면 모든 무기** (허수아비·보스 등 기존 동작 유지).
@@ -201,7 +203,8 @@ Dead: 콜라이더·에이전트 끔, 사망 모션 → corpseDuration 후 비�
    - Mage: `SpellCaster` 추가 (Area Damage Layers = Everything − Enemy, Ground Layers = Default).
    - 누락 시 시작할 때 콘솔에 필요한 컴포넌트·무기 종류가 표시된다.
    - NavMeshAgent Radius 0.4, Height 2, 플레이 중 발이 뜨거나 묻히면 Base Offset으로 보정.
-8. **NavMesh**: 빈 오브젝트에 `NavMeshSurface`(Use Geometry: Physics Colliders, Include Layers: 지면만) → Bake. 에이전트 Step Height 0.4~0.5, Max Slope 45. 지형 MeshCollider는 Convex 끔.
+8. **NavMesh**: 빈 오브젝트에 `NavMeshSurface`(Use Geometry: Physics Colliders, Include Layers: 지면만, **Build Height Mesh 켬**) → Bake. 에이전트 Step Height 0.5, Max Slope 45. 지형 MeshCollider는 Convex 끔.
+   - NavMesh가 바닥보다 떠 보일 때 Step Height·Max Slope를 낮추지 않는다 (작은 턱·이음새에서 길이 끊김). 높이는 Build Height Mesh와 Base Offset으로 맞춘다.
 9. **스포너**: 빈 오브젝트 + `EnemySpawner`(Prefab, Count, Radius, Respawn Delay).
    - **진영 구역**(선택): ProBuilder `New Poly Shape`로 울타리 안쪽을 찍고 Extrude 3~4m(점프해도 안에 있게) → `Center Pivot` → MeshCollider **Convex·Is Trigger** 켜기, MeshRenderer 끄기, Layer `Ignore Raycast` → `EnemyTerritory`의 Areas에 연결 → 스포너 Territory에 연결.
    - 안으로 파인 모양(ㄱ·ㄷ자)은 **볼록한 조각 여러 개**로 나눠 그린다 (Convex를 켜면 파인 곳이 메워짐). 사각형이면 BoxCollider 하나로 충분.
@@ -237,3 +240,4 @@ Dead: 콜라이더·에이전트 끔, 사망 모션 → corpseDuration 후 비�
 | 2026-11-23 | 튜닝: 적 4종·보스 드랍 표 비움(드랍 없음), Warrior 방어력 20 → 10 |
 | 2026-11-18 | 무기 제한: `EnemyData.allowedWeapons`·`AllowsWeapon`, 허용되지 않은 무기 공격 무효(`IWeaponWielder`), 적 4종 무기 지정 |
 | 2026-11-27 | 튜닝: Mage 공격 쿨타임 1~1.5 → 2.5~3.5 (플레이어가 지팡이를 쓸 틈), 적 범위 마법 쿨타임 5. 적 프리팹에 소리 Emitter ([Audio](Audio.md)) |
+| 2026-12-04 | 그로기 앉기(`groggyState` Sit_Floor_Idle, `groggyCrossFade`·`groggyRecoverCrossFade`, `EnemyGroggyState` Down → Recover), 방패 상실·복구(`EnemyLoadout.RemoveShield`·`RestoreShield`, `CanGuard`를 현재 방패 기준으로), 진영 울타리·NavMesh `Build Height Mesh` ([World](World.md)) |

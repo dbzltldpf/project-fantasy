@@ -12,6 +12,7 @@
 | [IDamageBlocker.cs](../../Assets/Project/Scripts/Core/Interfaces/IDamageBlocker.cs) | 피해 적용 전 방어 여부 판정 (`TryBlock`), Health가 호출 |
 | [IDamageReducer.cs](../../Assets/Project/Scripts/Core/Interfaces/IDamageReducer.cs) | 피해 적용 직전 피해량 감소 (`Reduce`, 방어력 등), Health가 호출 |
 | [IDamageMultiplier.cs](../../Assets/Project/Scripts/Core/Interfaces/IDamageMultiplier.cs) | 피해 배율 (`GetMultiplier`, 보스 부위 등), Health가 방어력 계산 전에 호출 |
+| [IHealthFloor.cs](../../Assets/Project/Scripts/Core/Interfaces/IHealthFloor.cs) | 체력 하한 (`IsActive`일 때 `GetMinHealth(최대 체력)` 아래로 안 내려감, 보스 갑옷 상태), Health가 체력을 깎을 때 적용 |
 | [IDamageFilter.cs](../../Assets/Project/Scripts/Core/Interfaces/IDamageFilter.cs) | 피해를 받을지 결정 (`CanReceive`, false면 무시 + `Rejected`), Health가 방어 판정 전에 호출 (적 진영 구역·무기 제한) |
 | [DamageType.cs](../../Assets/Project/Scripts/Core/Types/DamageType.cs) | `Physical` / `Magic` (방어력 종류 구분) |
 | [DamageResult.cs](../../Assets/Project/Scripts/Core/Types/DamageResult.cs) | `Applied` / `Blocked` / `Ignored`(사망·무적·0 피해) / `Rejected`(피해 필터 거부, "무효") (투사체가 박힐지 튕길지, 히트스톱 여부 등 공격 측 반응 결정) |
@@ -55,3 +56,4 @@
 | 2026-11-17 | `IDamageFilter` 추가 |
 | 2026-11-10 | `DamageInfo.StaggerLimit`·`NoStaggerLimit` 추가 |
 | 2026-11-30 | `DamageResult.Rejected` 추가 (무효를 무적·사망과 구분) |
+| 2026-12-04 | `IHealthFloor` 추가 (체력 하한, 보스 갑옷 상태) |
