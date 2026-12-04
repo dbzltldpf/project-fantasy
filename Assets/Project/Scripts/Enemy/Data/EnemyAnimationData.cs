@@ -23,7 +23,7 @@ namespace ProjectFantasy.Enemy
         [SerializeField] private string runState = "Running_B";
         [SerializeField] private string hitState = "Hit_A";
         [Tooltip("그로기 시작 (주저앉기)")]
-        [SerializeField] private string groggyState = "Sit_Floor_Down";
+        [SerializeField] private string groggyState = "Sit_Floor_Idle";
         [Tooltip("그로기 진입 블렌딩 (주저앉는 시간)")]
         [SerializeField, Min(0f)] private float groggyCrossFade = 0.25f;
         [Tooltip("그로기 회복 블렌딩 (일어서는 시간)")]
