@@ -434,6 +434,8 @@
 | PauseMenuWindow / Root / Frame · Window | SettingsDropdownView | **Dropdown** | 각자 자기 TMP_Dropdown (DevPanel 밖, 제출 빌드에서도 표시) |
 | FrameSettings (항상 켜짐) | FrameRateSettings | **Settings Data** / **Dropdown View** | `Data/Settings/FrameRateSettingsData` / Frame ([Settings](Features/Settings.md)) |
 | FrameSettings (항상 켜짐) | DisplayModeSettings | **Settings Data** / **Dropdown View** | `Data/Settings/DisplayModeSettingsData` / Window |
+| PauseMenuWindow / Root / VolumePanel / Master · BGM · SFX | SettingsSliderView | **Slider** / **Value Label** | 각 줄의 Slider (0~1) / 값 TMP |
+| FrameSettings (항상 켜짐) | VolumeSettings ×3 | **Mixer** / **Exposed Parameter** / **Prefs Key** / Default Volume / **Slider View** | `MainMixer` / `MasterVolume` · `BGMVolume` · `SFXVolume` / `Settings.` + 파라미터 이름 / 1 / 같은 채널 줄 ([Settings](Features/Settings.md)) |
 | Canvas / Crosshair | CrosshairView | **Aim Root** / **Default Root** / **Draw Gauge** / Drawing · Full Color | 조준점 / 작은 점 / Filled Radial Image / 연노랑 · 노랑 |
 | 플레이어 / TrajectoryPreview | TrajectoryPreview | Max Points / **Impact Marker** / View Camera / Surface Offset / Screen Size | 64 / 자식 Quad / 비움(Main Camera) / 0.2 / 0.02 ([Ranged Combat](Features/RangedCombat.md)) |
 | UI Presenters | PlayerHudPresenter | Experience / Level Up / Tier Unlock Format | 숙련 안내 문구, 기본값 (`{0}` 이름, `{1}` 값, `{2}` 티어) |
@@ -466,6 +468,6 @@
 | GateField / TriggerGate | LocationTrigger + BoxCollider | **Location Data** / **Target Layers** / Trigger Once / Is Trigger / Layer | `LocationGate` / `Player` / 끔 / 켬 / `Ignore Raycast`, 벽 바로 뒤 |
 | PlayerSpawn | Transform | 위치 / 회전 | 바닥에서 0.1 위 / Z축이 맵 안쪽 |
 | SoundPlayer | SoundPlayer | Pool Size / **Output** / Min · Max Distance | 16 / `MainMixer` SFX / 2 · 30 ([Audio](Features/Audio.md)) |
-| Music | AudioSource | Clip / **Output** / Play On Awake · Loop / Spatial Blend / Priority | `CHIPTUNE_Loop_The_Bards_Tale` / `MainMixer` BGM / 켬 · 켬 / 0 / 0 |
+| Music | AudioSource | Clip / **Output** / Volume / Play On Awake · Loop / Spatial Blend / Priority | `CHIPTUNE_Loop_The_Bards_Tale` / `MainMixer` BGM / 0.22 / 켬 · 켬 / 0 / 0 |
 | GateField | GateSoundEmitter | Open / Close Sound | `Gate_Open` / `Gate_Close` |
 | Canvas / 인벤토리 창 | WindowSoundEmitter | Open / Close Sound | `UI_Open` / `UI_Close` |

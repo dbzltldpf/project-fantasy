@@ -17,6 +17,7 @@
 | [HUD/NarrationView.cs](../../Assets/Project/Scripts/UI/HUD/NarrationView.cs) | 내레이션 자막 표시·숨김 (재생 순서·시간은 `NarrationPlayer`, [Narration](Narration.md)) |
 | [Pause/PauseMenuView.cs](../../Assets/Project/Scripts/UI/Pause/PauseMenuView.cs) | 일시정지 패널 표시/숨김(`Show`·`Hide`·`IsOpen`), 테스트 패널 표시 여부(`showDevPanel`). 일시정지 로직은 `PausePresenter` ([Player](Player.md)). 조작표(`ControlsPanel`)는 Root 아래 UI만 (코드 없음) |
 | [Settings/SettingsDropdownView.cs](../../Assets/Project/Scripts/UI/Settings/SettingsDropdownView.cs) | 일시정지 메뉴의 설정 드롭다운(프레임 제한·화면 모드) 표시·선택 알림 (적용·저장은 `FrameRateSettings`·`DisplayModeSettings`, [Settings](Settings.md)) |
+| [Settings/SettingsSliderView.cs](../../Assets/Project/Scripts/UI/Settings/SettingsSliderView.cs) | 일시정지 메뉴의 볼륨 슬라이더·퍼센트 표시, 변경 알림 (적용·저장은 `VolumeSettings`, [Settings](Settings.md)) |
 | [Dev/DevPanelView.cs](../../Assets/Project/Scripts/UI/Dev/DevPanelView.cs) | 테스트 버튼 클릭 → `CommandChosen` 알림, 배속 글자 ([Dev](Dev.md)) |
 | [Enemy/EnemyHealthBarView.cs](../../Assets/Project/Scripts/UI/Enemy/EnemyHealthBarView.cs) | 적 머리 위 월드 공간 체력바 표시·빌보드 (표시 규칙은 `EnemyHealthBarPresenter`, [Enemy](Enemy.md)) |
 | [Common/BarFill.cs](../../Assets/Project/Scripts/UI/Common/BarFill.cs) | 3조각 바 채움: `SetRatio`(양 끝 유지, 숙련 경험치) / `SetMaskedRatio`(마스크로 잘림, 체력·자원) |
@@ -43,6 +44,7 @@
 일시정지: PlayerInputHandler.PausePressed → PausePresenter → PauseMenuView.Show / Hide
 테스트: DevPanelView.CommandChosen → DevCommands ([Dev](Dev.md))
 설정: SettingsDropdownView.Selected → FrameRateSettings / DisplayModeSettings (드롭다운별) ([Settings](Settings.md))
+      SettingsSliderView.Changed → VolumeSettings (채널별)
 체력: Health.HealthChanged → PlayerHudPresenter → StatusBarView (플레이어) / EnemyHealthBarPresenter → EnemyHealthBarView (적)
 ```
 
@@ -93,3 +95,4 @@
 | 2026-11-25 | 기본 조준점(평소 점·조준 모드 조준점), 활 당김 게이지(`CrosshairView.SetDraw`), 설정 드롭다운 공용 View(`SettingsDropdownView`, 화면 모드 추가), Canvas Scaler 1920x1080 |
 | 2026-11-30 | 조준점 게이지에 마법 쿨타임 표시, "가드 파괴" 글자(`SpawnGuardBreak`, 글자 표시 공용 `SpawnText`, `textRaise`) |
 | 2026-12-04 | 데미지 숫자를 항상 맞은 지점에 표시, Black Han Sans + Overlay 머티리얼(가려짐 방지), "○○ 파괴!" 글자(`SpawnPartBreak`, 수명 배율 `partBreakLifetimeScale`) |
+| 2026-12-07 | 일시정지 메뉴 볼륨 슬라이더(`VolumePanel`, `SettingsSliderView`) |

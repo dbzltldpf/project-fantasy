@@ -29,7 +29,13 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: 798ead509df8c794e9bdbec2d2e96578
+    name: BGMVolume
+  - guid: c0d079ea533ed574892b9ce5c28391cd
+    name: MasterVolume
+  - guid: 76ca00a40c2a78144b43464da7508bfe
+    name: SFXVolume
   m_AudioMixerGroupViews:
   - guids:
     - c83ae5ed493d6824db5aee589db6156e
@@ -83,7 +89,7 @@ AudioMixerSnapshotController:
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: 950bead596e62c9449053a02967c7eeb
   m_FloatValues:
-    798ead509df8c794e9bdbec2d2e96578: -30
+    798ead509df8c794e9bdbec2d2e96578: -0.48234928
   m_TransitionOverrides: {}
 --- !u!243 &8176725433650702037
 AudioMixerGroupController:
