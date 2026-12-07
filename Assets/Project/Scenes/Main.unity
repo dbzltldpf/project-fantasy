@@ -4466,7 +4466,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Mastery.WeaponMastery
   data: {fileID: 11400000, guid: 2abc3d84cc0612149b2292376dc015a8, type: 2}
-  isTestMode: 1
+  isTestMode: 0
   testExperienceMultiplier: 100
   startAtMaxLevel: 0
 --- !u!114 &214369313
@@ -44875,7 +44875,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC774\uAC8C \uBB34\uC2A8 \uAC8C\uC784\uC774\uC9C0"
+  m_text: "\uBF08 \uB54C\uB9AC\uB294 \uBAA8\uD5D8"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b9db865fd6fbb2243b7e2bdba32dd32a, type: 2}
   m_sharedMaterial: {fileID: -3084312892162407640, guid: b9db865fd6fbb2243b7e2bdba32dd32a, type: 2}
