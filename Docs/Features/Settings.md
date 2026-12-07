@@ -87,7 +87,7 @@ Apply(volume) → dB = Log10(max(0.0001, volume)) × 20 → AudioMixer.SetFloat(
    - 꺼진 일시정지 패널 아래에 두면 메뉴를 처음 열 때까지 `Awake`가 돌지 않아 저장값이 시작 시 적용되지 않는다.
 4. 프로젝트 기본값: `Quality → PC → VSync Count = Every V Blank` (설정 스크립트가 돌기 전에도 주사율에 맞춤)
 5. 화면 모드: `Create → ProjectFantasy → Settings → DisplayMode Settings Data` → 위 표대로, Default Index 1. 일시정지 패널에 드롭다운을 하나 더(`Window` + `SettingsDropdownView`, 프레임 드롭다운과 별개) 두고 `FrameSettings`에 `DisplayModeSettings` 추가 → Settings Data·Dropdown View 연결
-6. `Player Settings → Resolution and Presentation`: Default Is Native Resolution 끔, Default Screen 1280 x 720, Resizable Window 켬, **Allow Fullscreen Switch 끔** (Alt+Enter 전환 차단)
+6. `Player Settings → Resolution and Presentation`: Default Is Native Resolution 켬 (끄면 첫 실행이 기본 해상도로 고정될 수 있음), Resizable Window 켬, **Allow Fullscreen Switch 끔** (Alt+Enter 전환 차단)
 7. Canvas Scaler: Scale With Screen Size, 1920 x 1080, Match 0.5 (창모드에서 하단 퀵슬롯이 잘리지 않게)
 8. 볼륨 믹서: `MainMixer`의 Master·BGM·SFX 그룹 Volume 우클릭 → Expose → Exposed Parameters에서 위 표의 이름으로 변경
 9. 볼륨 UI: 일시정지 패널 Root 아래 `VolumePanel`(Image, Vertical Layout Group, Content Size Fitter 가로·세로 Preferred) → 줄 3개(`Master`·`BGM`·`SFX`: Horizontal Layout Group + `SettingsSliderView`) → 이름 TMP·Slider(0~1)·값 TMP
@@ -110,3 +110,4 @@ Apply(volume) → dB = Log10(max(0.0001, volume)) × 20 → AudioMixer.SetFloat(
 | 2026-11-23 | 최초 작성: 프레임 제한 설정(모니터 주사율 기본, 30·60·120·144·제한 없음), 일시정지 메뉴 드롭다운, PlayerPrefs 저장 |
 | 2026-11-25 | 화면 모드 설정(`DisplayModeSettings`: 전체화면·프레임 없는 창모드·창모드 1280x720), 드롭다운 View 공용화(`FrameRateDropdownView` → `SettingsDropdownView`), Alt+Enter 차단, Canvas Scaler 1920x1080 |
 | 2026-12-07 | 볼륨 설정(`VolumeSettings`: 전체·배경음·효과음, 믹서 노출 파라미터), 슬라이더 공용 View(`SettingsSliderView`) |
+| 2026-12-07 | 첫 실행부터 모니터 해상도로 시작 (Default Is Native Resolution 켬) |
