@@ -20,6 +20,7 @@ namespace ProjectFantasy.Stage
             public GameObject group; // 이 스테이지의 적 묶음 (스포너 + 구역)
             public ObjectiveData clearObjective; // 끝나면 게이트를 열 목표
             public NarrationData intro; // 스테이지 시작 시 내레이션 (비우면 없음)
+            public GameObject exitFence; // 클리어하면 치울 출구 울타리
         }
         private const int ObjectivesPerStage = 2;
         [SerializeField] private Stage[] stages;
@@ -77,6 +78,7 @@ namespace ProjectFantasy.Stage
             {
                 stages[i].group.SetActive(i == stageIndex);
             }
+            stages[stageIndex].exitFence.SetActive(true);
             ResetCurrentStageEnemies();
             areaGate.Close();
 
@@ -102,6 +104,7 @@ namespace ProjectFantasy.Stage
         {
             if (stages[stageIndex].clearObjective != objectiveData) return;
             areaGate.Open();
+            stages[stageIndex].exitFence.SetActive(false);
         }
         private void HandleLocationReached(LocationData locationData)
         {
