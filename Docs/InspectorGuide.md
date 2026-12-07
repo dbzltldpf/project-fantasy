@@ -453,7 +453,7 @@
 | 적 진영 울타리 | Spline Container (+ Bake한 `Fence_Wood`·`Fence_Stone` 자식) | Static | 켬 (자식 포함) → NavMesh 다시 Bake ([World](Features/World.md)) |
 | Canvas / Status UI | StatusBarView | Warning Threshold / Blink Speed / Value Format | 0.3 / 2 / `{0} / {1}` (`Create Player Status UI`로 생성) |
 | ObjectiveTracker | ObjectiveTracker | — | 필드 없음, 목표 목록은 StageDirector가 넘김 ([Objective](Features/Objective.md)) |
-| StageDirector | StageDirector | **Stages** (Group / Clear Objective / Intro) / **Objective Tracker** / **Area Gate** / **Gate Objective** / **Player Spawn** / **Third Person Camera** / **Player Controller** / **Health** / **Narration Player** / Retry Delay | 캠프 그룹·처치 목표·`Intro_X` 순서대로 / 트래커 / GateField / `ReachGate` / PlayerSpawn / Main Camera / 플레이어 / 플레이어 / NarrationPlayer / 2 ([Stage](Features/Stage.md)) |
+| StageDirector | StageDirector | **Stages** (Group / Clear Objective / Intro / Exit Fence) / **Objective Tracker** / **Area Gate** / **Gate Objective** / **Player Spawn** / **Third Person Camera** / **Player Controller** / **Health** / **Narration Player** / Retry Delay | 캠프 그룹·처치 목표·내레이션·그 캠프 울타리의 출구 조각(나무 `Instance-16`, 보스 `Instance-11`) 순서대로 / 트래커 / GateField / `ReachGate` / PlayerSpawn / Main Camera / 플레이어 / 플레이어 / NarrationPlayer / 2 ([Stage](Features/Stage.md)) |
 | GameFlow | GameFlowPresenter | **Input Handler** / **Third Person Camera** / **Stage Director** / **Title View** / **Play Record** / **Ending View** / Narration Player / Ending Narration | 플레이어 / Main Camera / Stage / TitleWindow / GameFlow / EndingWindow / NarrationPlayer / `Ending` ([Flow](Features/Flow.md)) |
 | GameFlow | PlayRecord | **Player Health** | 플레이어 |
 | Canvas / TitleWindow | TitleView | **Root** / **Start Button** / **Quit Button** | 타이틀 패널 / 시작 / 종료 |
