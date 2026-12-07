@@ -448,7 +448,7 @@
 | 스폰 지점 | EnemySpawner | Enemy Prefab / Count / Spawn Radius / Respawn Delay | 적 프리팹 / 3 / 5 / 30 |
 | 스폰 지점 | EnemySpawner | Respawn | 끔 (스테이지 캠프, Count = 목표 처치 수) / 켬 (필드 사냥터) |
 | 스폰 지점 | EnemySpawner | Territory | 진영 구역 (비우면 Leash Range 원) |
-| 진영 구역 | EnemyTerritory + MeshCollider(ProBuilder Poly Shape) 또는 BoxCollider | **Areas** / Convex·Is Trigger / Layer | 구역 콜라이더들 / 둘 다 켬 / `Ignore Raycast`, MeshRenderer 끔 ([Enemy](Features/Enemy.md) 에디터 설정 9) |
+| 진영 구역 | EnemyTerritory + MeshCollider(ProBuilder Poly Shape) 또는 BoxCollider | **Areas** / Convex·Is Trigger / Layer / Scale | 구역 콜라이더들 / 둘 다 켬 / `Ignore Raycast`, MeshRenderer 끔 / (1.04, 4, 1) (점프 높이보다 높게) ([Enemy](Features/Enemy.md) 에디터 설정 9) |
 | NavMesh | NavMeshSurface | Use Geometry / Include Layers / Build Height Mesh | Physics Colliders / 지면만 (지형 MeshCollider는 Convex 끔) / 켬 (에이전트 Step Height 0.5·Max Slope 45 유지) |
 | 적 진영 울타리 | Spline Container (+ Bake한 `Fence_Wood`·`Fence_Stone` 자식) | Static | 켬 (자식 포함) → NavMesh 다시 Bake ([World](Features/World.md)) |
 | Canvas / Status UI | StatusBarView | Warning Threshold / Blink Speed / Value Format | 0.3 / 2 / `{0} / {1}` (`Create Player Status UI`로 생성) |
