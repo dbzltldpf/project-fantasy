@@ -40,6 +40,7 @@ namespace ProjectFantasy.CameraSystem
         private float zoomDistance;
         private float targetZoomDistance;
         private bool isLookEnabled = true;
+        private float lastDesiredDistance;
 
         private void Awake()
         {
@@ -49,6 +50,7 @@ namespace ProjectFantasy.CameraSystem
             pitch = cameraData.DefaultPitch;
             zoomDistance = Mathf.Clamp(cameraData.Distance, cameraData.MinZoomDistance, cameraData.MaxZoomDistance);
             targetZoomDistance = zoomDistance;
+            lastDesiredDistance = zoomDistance;
             if (target != null) focusPosition = GetTargetFocus();
         }
 
@@ -133,6 +135,11 @@ namespace ProjectFantasy.CameraSystem
             Vector3 backward = rotation * Vector3.back;
             // 기본 프로필 거리는 휠 줌 값, 조준 프로필은 고정 거리
             float desiredDistance = aimCameraData != null ? Mathf.Lerp(zoomDistance, aimCameraData.Distance, aimBlend) : zoomDistance;
+            // 줌으로 줄어든 거리만큼 벽에 밀린 양도 줄임 (줌 위치보다 앞으로 튀지 않게)
+            float zoomedIn = Mathf.Max(0f, lastDesiredDistance - desiredDistance);
+            collisionPullDistance = Mathf.Max(0f, collisionPullDistance - zoomedIn);
+            lastDesiredDistance = desiredDistance;
+
             float collisionPull = desiredDistance - ResolveCollisionDistance(backward, desiredDistance);
 
             // 벽에 밀린 양만 보간 (밀릴 땐 즉시, 벗어날 땐 부드럽게), 조준·줌 거리 변화는 그대로 따라감
