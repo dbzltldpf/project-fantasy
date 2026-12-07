@@ -13,6 +13,7 @@ namespace ProjectFantasy.Enemy
         private const int SampleAttempts = 8;
         private const float InstantAcceleration = 1000f;
         private const float ArrivalDistance = 0.3f;
+        private const float MinFacingSqrMagnitude = 0.0001f; // 이보다 짧은 방향은 회전에 쓰지 않음
         private NavMeshAgent agent;
         private Vector3 lastDestination;
         private Vector3 knockbackVelocity;
@@ -90,8 +91,7 @@ namespace ProjectFantasy.Enemy
         public void FaceTowards(Vector3 direction, float turnSpeed, float deltaTime)
         {
             direction.y = 0f;
-            if (direction.sqrMagnitude <= Mathf.Epsilon) return;
-
+            if (direction.sqrMagnitude < MinFacingSqrMagnitude) return;
             Quaternion target = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * deltaTime);
         }
@@ -105,7 +105,7 @@ namespace ProjectFantasy.Enemy
         public void SnapRotation(Vector3 direction)
         {
             direction.y = 0f;
-            if (direction.sqrMagnitude > Mathf.Epsilon) transform.rotation = Quaternion.LookRotation(direction);
+            if (direction.sqrMagnitude >= MinFacingSqrMagnitude) transform.rotation = Quaternion.LookRotation(direction);
         }
 
         public void Knockback(Vector3 velocity, float deceleration)
