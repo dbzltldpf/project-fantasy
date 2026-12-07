@@ -46,7 +46,7 @@ GateField          ← AreaGate
 ```
 
 ## 적 진영 울타리
-적 진영 구역([Enemy](Enemy.md) `EnemyTerritory`)의 경계를 눈에 보이게 하고, 입구로만 드나들게 막는 울타리. 코드 없이 Splines 패키지(`com.unity.splines`)로 배치한 뒤 굳힌다.
+적 진영 구역([Enemy](Enemy.md) `EnemyTerritory`)의 경계를 눈에 보이게 하고, 입구로만 드나들게 막는 울타리. 클리어하면 게이트 쪽 출구가 열린다. 코드 없이 Splines 패키지(`com.unity.splines`)로 배치한 뒤 굳힌다.
 
 | 진영 | 울타리 | 프리팹 |
 |---|---|---|
@@ -55,20 +55,38 @@ GateField          ← AreaGate
 
 ### 프리팹 구조
 ```
-Prefabs/Environment/Fence_Wood      ← 빈 루트 + BoxCollider (Size Y 1.2, Center (0, 0.6, 0))
- └ Art/Prefabs/Environment/fence_wood_straight   ← KayKit 모델만, Local Position x = -1
+Prefabs/Environment/Fence_Wood      ← 빈 루트 + BoxCollider (모델 크기와 같게)
+ └ Art/Prefabs/Environment/rpgpp_lt_fence_wood_02a   ← 모델만
 ```
-- 겉모습(`Art/Prefabs`)과 충돌(`Prefabs`)을 나눈다. 돌 울타리도 같은 구조.
-- KayKit 헥사곤 울타리는 피벗이 육각 타일 중심에 있어 모델이 1m 떨어져 있다. 모델을 -1 옮겨 **피벗을 조각 중앙**에 맞춰야 스플라인 선 위에 놓인다.
-- 콜라이더는 모델보다 높은 1.2m 보이지 않는 벽이다. 모델 높이(나무 0.55, 돌 0.27)로 두면 플레이어 Step Offset(0.3)·NavMesh Step Height(0.5)로 넘어간다. 화살은 위로 넘어간다.
+| 프리팹 | 모델 | 모델 자식 | 루트 BoxCollider |
+|---|---|---|---|
+| `Fence_Wood` | `rpgpp_lt_fence_wood_02a` (RPGPP_LT) | Position (0.16, 0, -1.08), Rotation Y 90 | Size (0.33, 2.17, 2.17), Center (0, 1.085, 0) |
+| `Fence_Stone` | `wall_straight` (KayKit MedievalHexagon) | Rotation Y 90, Scale 1.6 | Size (1.28, 1.76, 3.2), Center (0, 0.88, 0) |
+
+- 겉모습(`Art/Prefabs`)과 충돌(`Prefabs`)을 나눈다. 모델 자식으로 **피벗을 조각 중앙**에, 길이 방향을 Z축에 맞춰야 스플라인 선 위에 놓인다.
+- 높이는 플레이어가 넘을 수 있는 높이(점프 1.2 + Step Offset 0.3 = 1.5)보다 높은 모델을 쓴다.
+- 콜라이더를 모델보다 높이지 않는다. 화살이 허공에 박히고 보이지 않는 벽에 막힌다.
 
 ### 배치 순서
-1. 울타리 오브젝트에 `Spline Container` → Draw Splines Tool로 테두리를 따라 클릭(Linear 점), **입구에서 시작해 입구에서 끝나게** 그리고 닫지 않는다 (입구 폭 약 3.3m).
-2. `Spline Instantiate`: Items = 울타리 프리팹(Probability 100), Method `Linear Distance`, Spacing 1.17(Min = Max), Up Y, Forward Z.
+1. 울타리 오브젝트에 `Spline Container` → Draw Splines Tool로 테두리를 따라 클릭(Linear 점), **입구에서 시작해 입구에서 끝나게** 그리고 닫지 않는다.
+2. `Spline Instantiate`: Items = 울타리 프리팹(Probability 100), Method `Linear Distance`, Spacing 나무 2.1 · 돌 3.15(Min = Max), Up Y, Forward Z.
 3. `Bake Instances`로 일반 자식 오브젝트로 굳히고 `Spline Instantiate` 제거 (`Spline Container`는 모양 수정용으로 남김).
-4. 울타리 오브젝트를 자식 포함 Static → NavMesh 다시 Bake.
+4. 울타리 Rotation Y -7.52: 시작점·입구·출구·게이트가 거의 일직선이 된다. 5곳 모두 같은 값이라 울타리 선이 겹친다.
+5. 울타리 오브젝트를 자식 포함 Static(모델까지 적용되게 "change children") → 진영 5곳과 출구 조각을 **모두 켜고** NavMesh Bake.
+- 나무 울타리 4곳은 하나를 완성해 복제한다.
 - 영역 콜라이더보다 조금 바깥에 그려야 울타리 바로 안쪽에서도 추격이 유지된다.
+- NavMesh 하나를 모든 스테이지가 같이 쓴다. 두께가 다른 나무·돌을 겹쳐 구우면 두꺼운 돌 기준으로 막히고, 나무 스테이지에서 적이 울타리에 약 0.5m 덜 붙는 정도라 따로 굽지 않는다.
 - NavMeshSurface는 `Build Height Mesh`를 켜서 에이전트 높이를 실제 바닥에 맞춘다. 에이전트 Step Height·Max Slope는 기본값(0.5 / 45)을 유지한다.
+
+### 출구
+전투 중에는 막혀 있다가 클리어하면 게이트 쪽 조각 하나가 사라져, 입구로 되돌아가지 않고 게이트로 갈 수 있다. 켜고 끄는 건 [Stage](Stage.md) `StageDirector`(`exitFence`)가 한다.
+
+| 울타리 | 출구 조각 |
+|---|---|
+| 나무 4곳 | `Instance-16` |
+| `BossFence` | `Instance-11` |
+
+- 울타리를 다시 Bake하면 조각이 새로 만들어져 `exitFence` 연결이 끊긴다. 다시 연결한다.
 
 ## 주의사항 / 확장 포인트
 - Blocker를 `Ignore Raycast`에 두면 화살·마법탄·카메라 충돌·적 시야가 벽을 통과한다. 벽은 Default, 트리거는 Ignore Raycast로 레이어가 달라 오브젝트를 나눈다.
@@ -82,3 +100,4 @@ Prefabs/Environment/Fence_Wood      ← 빈 루트 + BoxCollider (Size Y 1.2, Ce
 | 2026-11-19 | 게이트 닫기·`IsOpen`, 열림 상태 반투명 문(`openVisual`), 트리거 반복 알림(`triggerOnce`), 게이트 개방을 `StageDirector`가 담당 |
 | 2026-11-27 | `AreaGate.Opened`·`Closed` 이벤트 (상태가 실제로 바뀔 때만, 게이트 소리 [Audio](Audio.md)) |
 | 2026-12-04 | 적 진영 울타리: Splines 배치·Bake, 나무(`Fence_Wood`)·돌(`Fence_Stone`, 보스) 프리팹, 입구 외 통행 차단, NavMesh `Build Height Mesh` |
+| 2026-12-07 | 울타리 모델 교체(점프로 넘을 수 없는 높이, 콜라이더 = 모델 크기), 입구·출구 정렬(Rotation Y -7.52), 클리어 시 게이트 쪽 출구 개방 |
