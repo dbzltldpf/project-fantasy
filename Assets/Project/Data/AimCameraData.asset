@@ -18,10 +18,10 @@ MonoBehaviour:
   defaultPitch: 15
   minPitch: -30
   maxPitch: 70
-  distance: 2.2
+  distance: 3.2
   targetHeight: 2
   followSmoothTime: 0.05
-  shoulderOffset: 0.5
+  shoulderOffset: 1
   fieldOfView: 50
   minZoomDistance: 3
   maxZoomDistance: 12

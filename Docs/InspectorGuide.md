@@ -96,7 +96,7 @@
 | Ammo | 소모 화살 | 활 `ArrowBow`, 석궁 `ArrowCrossBow` |
 | Can Aim | 우클릭 조준 모드 | 한손 석궁 ✖ (우클릭 = 방패 가드) |
 | Requires Reload | 발사 후 장전 | 석궁 ✔ |
-| Muzzle Offset | 발사 지점 (캐릭터 로컬) | 조준 모드 경로선 시작점으로 확인 |
+| Muzzle Offset | 발사 지점 (캐릭터 로컬) | 조준 모드 경로선 시작점으로 확인 (Bow (0.6, 1.2, 0.8), CrossBow2H (0.5, 1.4, 0.6)) |
 | Launch Speed | 발사 속도 | 활·석궁 50 |
 | Draw Duration | 가득 당기는 시간 (0 = 당기기 없음) | 활 1, 석궁 0 |
 | Min Draw Speed Multiplier | 덜 당겼을 때 화살 속도 배율 (낮을수록 사거리 차이 큼) | 활 0.3 |
@@ -277,7 +277,7 @@
 |---|---|---|
 | Mouse / Gamepad Sensitivity | 감도 | 0.1 / 0.06 (조준은 낮게), 패드 180 |
 | Default / Min / Max Pitch | 시작·하한·상한 상하 각도 | 15 / -30 / 70 |
-| Distance / Target Height | 거리·바라보는 높이 | 7 / 3 · 2.2 / 2 |
+| Distance / Target Height | 거리·바라보는 높이 | 7 / 3 · 3.2 / 2 |
 | Shoulder Offset | 오른쪽 어깨 오프셋 | 0 · 1 |
 | Field Of View | 시야각 | 60 · 50 |
 | Follow Smooth Time | 추적 지연 | 0.05 |

@@ -17,6 +17,7 @@
 2. **추적** – 타깃 위치 + `targetHeight`를 `SmoothDamp`로 따라감
 3. **충돌** – 초점에서 뒤쪽으로 `SphereCast` → 막히면 `hit.distance`(최소 `minDistance`)
    - **벽에 밀린 양만** 보간: 밀릴 때 즉시, 벗어날 때 `distanceRecoverSpeed`로 부드럽게
+   - 줌(조준·휠)으로 목표 거리가 줄면 밀린 양도 같은 만큼 줄임: 벽 앞에서 줌할 때 카메라가 줌 위치를 지나쳐 머리까지 다가갔다 돌아오는 현상 방지
    - 줌·조준 전환으로 바뀌는 거리는 그대로 따라감 → 조준 해제 복귀 시간이 줌 거리와 무관 (`aimBlendSpeed` 6 ≈ 0.17초)
 4. `SetPositionAndRotation`으로 한 번에 적용
 
@@ -41,7 +42,7 @@
 | distance | 5 | 기본 거리 |
 | targetHeight | 1.5 | 초점 높이 |
 | followSmoothTime | 0.05 | 추적 스무딩 |
-| shoulderOffset | 0 | 좌우 어깨 오프셋 (조준 프로필 0.5 권장) |
+| shoulderOffset | 0 | 좌우 어깨 오프셋 (조준 프로필 1, 작으면 머리가 조준점을 가림) |
 | fieldOfView | 60 | 시야각 (조준 프로필 50 권장) |
 | collisionLayers | Default Raycast Layers | 충돌 검사 레이어 |
 | collisionRadius | 0.25 | SphereCast 반경 |
@@ -53,7 +54,7 @@
 
 ## 에디터 설정
 - Main Camera에 `ThirdPersonCamera` 추가 → Target(Rogue), CameraData, Look 액션(`Player/Look`), Zoom 액션(`Player/Zoom`) 연결
-- 조준용 `AimCameraData`(distance 2.2, targetHeight 2, shoulderOffset 0.5, FOV 50, mouseSensitivity 0.06) → `Aim Camera Data` (비우면 조준 전환 없음)
+- 조준용 `AimCameraData`(distance 3.2, targetHeight 2, shoulderOffset 1, FOV 50, mouseSensitivity 0.06) → `Aim Camera Data` (비우면 조준 전환 없음)
 - `Project/Data`에서 Create → ProjectFantasy → Camera → Third Person Camera Data 생성
 - ⚠️ `collisionLayers`에서 **Player 레이어 제외** (안 하면 캐릭터 몸에 걸려 카메라가 당겨짐)
 
@@ -69,3 +70,4 @@
 | 2026-10-06 | 마우스 휠 줌, 벽 충돌만 보간하도록 변경(조준 해제 복귀가 줌 거리와 무관), 메뉴 중 시점·줌 정지 |
 | 2026-11-19 | `SnapToTarget` (순간이동 직후 카메라가 날아오지 않게 즉시 맞춤) |
 | 2026-12-04 | 조준 프로필 `shoulderOffset` 1 → 0.5 (근접 화살 발사 보정과 함께, [Ranged Combat](RangedCombat.md)) |
+| 2026-12-07 | 조준 시야 확보(조준 프로필 `distance` 2.2 → 3.2, `shoulderOffset` 0.5 → 1), 벽 앞에서 줌할 때 카메라가 앞으로 튀던 문제 수정(`lastDesiredDistance`) |
