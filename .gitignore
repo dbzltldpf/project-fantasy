@@ -110,3 +110,12 @@ InitTestScene*.unity*
 # Claude Code (local only)
 /CLAUDE.md
 /.claude/
+
+# Asset Store 원본 (재배포 불가, 각자 스토어에서 설치)
+/Assets/Hovl Studio/
+/Assets/Hovl Studio.meta
+/Assets/RPGPP_LT/
+/Assets/RPGPP_LT.meta
+/Assets/Project/Art/Circle2.png*
+/Assets/Project/Art/Crystal1_Normal.png*
+/Assets/Project/Art/Flare.png*
