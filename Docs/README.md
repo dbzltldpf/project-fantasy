@@ -20,7 +20,7 @@
 | [Stage](Features/Stage.md) | 맵·게이트 재사용 5스테이지 진행: 스테이지 목록에서 목표 자동 생성, 클리어 시 게이트 개방, 진입 시 순간이동·다음 적 그룹, 사망 시 현재 스테이지 재시작 |
 | [Flow](Features/Flow.md) | 한 씬 타이틀·엔딩 화면 전환, 엔딩 내레이션, 플레이 기록(시간·쓰러진 횟수), 화면별 입력 차단 |
 | [Narration](Features/Narration.md) | 자막형 내레이션(화자 없음, 시간 정지 없음), 스테이지 인트로, 보스전 안내, 엔딩 |
-| [Settings](Features/Settings.md) | 플레이어 설정: 프레임 제한(모니터 주사율 기본, 일시정지 메뉴 드롭다운, PlayerPrefs 저장) |
+| [Settings](Features/Settings.md) | 플레이어 설정: 프레임 제한·화면 모드·볼륨(전체·배경음·효과음), 일시정지 메뉴에서 변경, PlayerPrefs 저장 |
 | [Dev](Features/Dev.md) | 테스트 패널(일시정지 메뉴 안): 이전·다음 스테이지·무적·적 전멸·적 강타·즉사·배속·타이틀로 |
 | [Camera](Features/Camera.md) | 3인칭 오빗 카메라, 휠 줌, 조준 숄더뷰 |
 | [Audio](Features/Audio.md) | 효과음·BGM: SoundData·SoundPlayer(풀), 이벤트 구독 Emitter(피격·공격·부위 파괴·플레이어 행동·게이트·창), 액션 타임라인 소리 트랙, MainMixer |
@@ -48,7 +48,7 @@ Assets/Project/Scripts/
 ├─ Dev/           DevCommand, DevCommands
 ├─ Narration/     NarrationPlayer, Data/
 ├─ Flow/          GameFlowPresenter, PlayRecord
-├─ Settings/      FrameRateSettings, DisplayModeSettings, Data/
+├─ Settings/      FrameRateSettings, DisplayModeSettings, VolumeSettings, Data/
 ├─ Audio/         SoundData, SoundPlayer, Health·Attack·PartBreak·Player·Gate·WindowSoundEmitter
 ├─ Enemy/         EnemyController, EnemyEvents, Navigator, Perception, Animator, Loadout, Loot, Spawner, Territory, HealthBarPresenter, Combat/, PartBreak/, States/, Data/, Editor/
 └─ Utils/         TransformExtensions, RendererExtensions, AnimatorExtensions, AnimatorPoseHold, FloatRange, PrefabPool, PoolContainers, PoolContainerMap, SubclassSelectorAttribute, Editor/
@@ -99,3 +99,4 @@ Assets/Project/Scripts/
 | 2026-11-27 | Audio(신규), Combat, RangedCombat, Magic, Enemy, World, Player, InspectorGuide | 사운드: SoundData·SoundPlayer(풀)·MainMixer(SFX/BGM), 피격·막기·가드 파괴·사망·휘두르기(SoundEvent)·발사·명중·시전·부위 파괴·활 당기기·장전 완료·장비 교체·줍기·게이트·인벤토리 소리, BGM 루프, Mage 공격 간격 완화 |
 | 2026-11-30 | Core, Combat, RangedCombat, Enemy, Magic, Player, UI, Audio, InspectorGuide | 피드백: 마법 쿨타임 게이지·거부음, "가드 파괴" 글자·맞은 지점 소리, 무효(`DamageResult.Rejected`) 시 화살 튕김·히트스톱 생략·"툭" 소리 통일 |
 | 2026-12-04 | PartBreak, Narration, Flow, World, Enemy, Combat, Core, RangedCombat, Camera, UI, Audio, Dev, InspectorGuide | 보스 부위 파괴 강조·엔딩: 갑옷 상태 체력 하한(`IHealthFloor`, 반피)·부위 모델 제거·방패 상실·파괴 이펙트·히트스톱·"○○ 파괴!" 글자·갑옷 피격음, 안내 내레이션·힌트 아웃라인, 그로기 앉기, 데미지 숫자 맞은 지점·Overlay 머티리얼, 근접 화살 발사 보정(조준선 위 발사), 엔딩 내레이션(`NarrationPlayer.Finished`), 적 진영 울타리(Splines)·NavMesh Build Height Mesh, 테스트 패널 적 강타, 보스 정강이 히트박스 보강 |
+| 2026-12-07 | Settings, Audio, UI, InspectorGuide | 볼륨 설정: 일시정지 메뉴 슬라이더(전체·배경음·효과음, `VolumeSettings`·`SettingsSliderView`), 믹서 볼륨 노출, BGM 균형을 `Music` 소스 볼륨으로 이동 |

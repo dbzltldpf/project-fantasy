@@ -63,11 +63,13 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 | 각 Emitter | soundPlayer | 자동 탐색 | 비우면 씬에서 1회 `FindFirstObjectByType` (적 프리팹용) |
 
 ### MainMixer
-| 그룹 | 볼륨 | 용도 |
+| 그룹 | 노출 파라미터 | 용도 |
 |---|---|---|
-| Master | 0 dB | |
-| SFX | 0 dB | 효과음 전체 (전체가 크면 여기서 -6~-8 dB) |
-| BGM | -13 dB | BGM이 효과음 뒤에 깔리게 |
+| Master | `MasterVolume` | 전체 |
+| SFX | `SFXVolume` | 효과음 전체 |
+| BGM | `BGMVolume` | 배경음 |
+
+그룹 볼륨은 플레이어 설정([Settings](Settings.md) `VolumeSettings`)이 시작할 때 덮어쓴다 (100% = 0 dB). 믹서에서 낮춰도 효과가 없으므로 소리 균형은 소스에서 맞춘다: 효과음은 `SoundData.volume`, BGM은 `Music` AudioSource Volume(0.22).
 
 ### 소리 목록 (`Data/Audio`)
 | SoundData | 클립 | 볼륨 | 피치 | 연결 |
@@ -97,9 +99,9 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 | Rejected | impactSoft_medium (1개) | 0.2 | 0.7 고정 | 적 rejectedSound(무효), 플레이어 rejectSound(쿨타임 중 시전) — 거부 신호 공용 |
 
 ## 에디터 설정
-1. `Assets/Project/Audio/MainMixer`: Master 아래 SFX·BGM 그룹, BGM -13 dB
+1. `Assets/Project/Audio/MainMixer`: Master 아래 SFX·BGM 그룹, 세 그룹의 Volume 노출
 2. 씬 빈 오브젝트 `SoundPlayer` + `SoundPlayer` → Output = SFX
-3. 씬 빈 오브젝트 `Music` + AudioSource: Clip `CHIPTUNE_Loop_The_Bards_Tale`, Output = BGM, Play On Awake·Loop ✔, Spatial Blend 0, Priority 0
+3. 씬 빈 오브젝트 `Music` + AudioSource: Clip `CHIPTUNE_Loop_The_Bards_Tale`, Output = BGM, Volume 0.22(효과음 뒤에 깔리게), Play On Awake·Loop ✔, Spatial Blend 0, Priority 0
 4. BGM 임포트: Load Type Streaming, Vorbis Quality 70, Preload Audio Data 끔 (효과음은 기본값)
 5. `Create → ProjectFantasy → Sound → Sound Data` → `Data/Audio`에 소리별 에셋
 6. Emitter 배치
@@ -118,7 +120,7 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 - **신호음은 고정**(클립 1개, min = max 피치): 게이트·UI·장전 완료·가드 파괴·거부(`Rejected`). 자주 반복되는 전투음은 무작위 유지.
 - 계열 구분: 내가 때림 = Punch("퍽"), 내가 맞음 = Soft("툭"), 막음 = Plate("텅"), 깨짐 = Glass("쩍"), 통하지 않음 = 낮게 고정한 Soft. 금속 클릭은 가까이서 들으면 날카로워 거부음에 쓰지 않는다.
 - 시전 도중 끊겨도 이미 재생된 시전음은 끝까지 난다 (정지 기능 없음). 조준 내내 울리는 루프가 필요하면 SoundPlayer에 핸들·정지 추가.
-- 확장: 보스 BGM 교체(`MusicPlayer` 교차 페이드), 일시정지 Snapshot, 설정 볼륨 슬라이더(믹서 파라미터 노출 + Settings 구조), 숙련 레벨업·목표 완료음(`LevelChanged`·`StepCompleted`).
+- 확장: 보스 BGM 교체(`MusicPlayer` 교차 페이드), 일시정지 Snapshot, 숙련 레벨업·목표 완료음(`LevelChanged`·`StepCompleted`).
 - `using NUnit.Framework`가 자동 완성으로 들어가면 빌드에서 컴파일 오류가 난다. 런타임 스크립트에서는 지운다.
 
 ## 변경 이력
@@ -127,3 +129,4 @@ BGM: 씬 오브젝트 Music의 AudioSource (Loop, Play On Awake) → MainMixer /
 | 2026-11-27 | 최초 작성: SoundData·SoundPlayer(풀)·MainMixer, 피격·막기·가드 파괴·사망음, 휘두르기(SoundEvent), 화살·마법 발사·명중·시전음, 부위 파괴음, 활 당기기·장전 완료·장비 교체·줍기·게이트·인벤토리 소리, BGM 루프 |
 | 2026-11-30 | 거부 소리(`Rejected`): 무효 피격(`HealthSoundEmitter.rejectedSound`)·쿨타임 중 시전(`PlayerSoundEmitter.rejectSound`) 공용, 무효 투사체 명중음 생략, 가드 파괴음을 맞은 지점에서 |
 | 2026-12-04 | 갑옷 피격음(`HealthSoundEmitter.armoredHitSound`, `ArmoredHit`, 보스 체력 하한 동안), 부위 파괴음 위치를 `BreakablePart.GetCenter`로 공용화 |
+| 2026-12-07 | 믹서 그룹 볼륨 노출(설정 슬라이더), BGM 균형을 믹서에서 `Music` AudioSource Volume(0.22)으로 이동 |
