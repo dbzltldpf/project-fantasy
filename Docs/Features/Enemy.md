@@ -13,7 +13,7 @@ KayKit Skeleton 기반 적 4종. 근접(Minion·Warrior), 사격(Rogue 석궁), 
 | [Enemy/EnemyController.cs](../../Assets/Project/Scripts/Enemy/EnemyController.cs) | 컴포넌트 조립, 상태 머신, 스폰·리스폰, 공격 쿨타임·막기 쿨타임·경직 판정, `Despawned`, `CombatReset`(귀환·리스폰 초기화 알림), `StartGroggy`(외부 그로기 요청), 사망 시 자식 콜라이더까지 끔, 사망 시 `EnemyEvents.RaiseEnemyKilled`, 귀환 위치·방향 기록, 진영 구역(`SetTerritory`)·구역 밖 공격 거부, 허용되지 않은 무기 공격 거부(`IDamageFilter`: `IsInTerritory && IsAllowedWeapon`) |
 | [Enemy/EnemyEvents.cs](../../Assets/Project/Scripts/Enemy/EnemyEvents.cs) | 적 전역 알림 `EnemyKilled(EnemyData)` (목표 시스템 등 적을 직접 모르는 쪽이 구독, [Objective](Objective.md)) |
 | [Enemy/EnemyStaggerCounter.cs](../../Assets/Project/Scripts/Enemy/EnemyStaggerCounter.cs) | 무기별 경직 횟수·면역 판정 (`TryStagger`, 일반 클래스) |
-| [Enemy/EnemyNavigator.cs](../../Assets/Project/Scripts/Enemy/EnemyNavigator.cs) | NavMeshAgent 래퍼: 목적지 이동(재탐색 최소화)·정지·회전(직접 제어)·넉백·직접 이동·히트스톱 정지·순간 이동, 즉시 가속(`SetInstantSpeed`), 수평 거리 도착 판정(`IsNear`) |
+| [Enemy/EnemyNavigator.cs](../../Assets/Project/Scripts/Enemy/EnemyNavigator.cs) | NavMeshAgent 래퍼: 목적지 이동(재탐색 최소화)·정지·회전(직접 제어, 0에 가까운 방향은 무시)·넉백·직접 이동·히트스톱 정지·순간 이동, 즉시 가속(`SetInstantSpeed`), 수평 거리 도착 판정(`IsNear`) |
 | [Enemy/EnemyPerception.cs](../../Assets/Project/Scripts/Enemy/EnemyPerception.cs) | 대상 감지(구역 → 거리 → 시야각 → 가림, NonAlloc·간격), 공격받으면 공격자 추적(도발 시간), 구역 밖 대상 상실, 사선 확인, `TargetChanged` |
 | [Enemy/EnemyAnimator.cs](../../Assets/Project/Scripts/Enemy/EnemyAnimator.cs) | 상태 재생(해시 캐싱·중복 방지), 액션 재생 속도, 걷기·달리기 전환 속도 계산·재생 속도를 실제 이동 속도에 맞춤(LocomotionSpeed), 자세 고정(`AnimatorPoseHold`), 클립 종료 확인, 누락 상태 검증 |
 | [Enemy/EnemyLoadout.cs](../../Assets/Project/Scripts/Enemy/EnemyLoadout.cs) | 무기·방패 모델, 근접 판정(칼날/몸 기준), 방패 방어력, 방패 상실·복구(`RemoveShield`·`RestoreShield`, 보스 왼팔 파괴) |
@@ -207,6 +207,7 @@ Dead: 콜라이더·에이전트 끔, 사망 모션 → corpseDuration 후 비�
    - NavMesh가 바닥보다 떠 보일 때 Step Height·Max Slope를 낮추지 않는다 (작은 턱·이음새에서 길이 끊김). 높이는 Build Height Mesh와 Base Offset으로 맞춘다.
 9. **스포너**: 빈 오브젝트 + `EnemySpawner`(Prefab, Count, Radius, Respawn Delay).
    - **진영 구역**(선택): ProBuilder `New Poly Shape`로 울타리 안쪽을 찍고 Extrude 3~4m(점프해도 안에 있게) → `Center Pivot` → MeshCollider **Convex·Is Trigger** 켜기, MeshRenderer 끄기, Layer `Ignore Raycast` → `EnemyTerritory`의 Areas에 연결 → 스포너 Territory에 연결.
+     - 구역이 점프 높이(1.2)보다 낮으면 점프하는 순간 구역 밖으로 판정돼 추적이 끊기고 공격이 "무효"가 된다. 현재 5곳은 Extrude 1에 Scale (1.04, 4, 1)로 높이 약 3.9, 울타리에 붙어도 구역 안이다.
    - 안으로 파인 모양(ㄱ·ㄷ자)은 **볼록한 조각 여러 개**로 나눠 그린다 (Convex를 켜면 파인 곳이 메워짐). 사각형이면 BoxCollider 하나로 충분.
    - 진영 부모 오브젝트 아래에 구역·스포너를 Local Position 0으로 두면 함께 옮길 수 있다. 스폰 반경(Gizmo)이 구역 안에 들어오게.
 10. **플레이어 레이어 마스크**: RangedAttacker Aim·Projectile Hit, SpellCaster Area Damage에 Enemy 포함 (Everything에서 Player 등을 빼는 방식 권장, [인스펙터 가이드](../InspectorGuide.md)).
@@ -241,3 +242,4 @@ Dead: 콜라이더·에이전트 끔, 사망 모션 → corpseDuration 후 비�
 | 2026-11-18 | 무기 제한: `EnemyData.allowedWeapons`·`AllowsWeapon`, 허용되지 않은 무기 공격 무효(`IWeaponWielder`), 적 4종 무기 지정 |
 | 2026-11-27 | 튜닝: Mage 공격 쿨타임 1~1.5 → 2.5~3.5 (플레이어가 지팡이를 쓸 틈), 적 범위 마법 쿨타임 5. 적 프리팹에 소리 Emitter ([Audio](Audio.md)) |
 | 2026-12-04 | 그로기 앉기(`groggyState` Sit_Floor_Idle, `groggyCrossFade`·`groggyRecoverCrossFade`, `EnemyGroggyState` Down → Recover), 방패 상실·복구(`EnemyLoadout.RemoveShield`·`RestoreShield`, `CanGuard`를 현재 방패 기준으로), 진영 울타리·NavMesh `Build Height Mesh` ([World](World.md)) |
+| 2026-12-07 | 진영 구역 확대(Scale (1.04, 4, 1): 점프·울타리 밀착 시 추적 끊김 수정), 멈추기 직전 적 회전 오류 수정(`EnemyNavigator.MinFacingSqrMagnitude`) |

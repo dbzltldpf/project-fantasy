@@ -101,3 +101,4 @@ Assets/Project/Scripts/
 | 2026-12-04 | PartBreak, Narration, Flow, World, Enemy, Combat, Core, RangedCombat, Camera, UI, Audio, Dev, InspectorGuide | 보스 부위 파괴 강조·엔딩: 갑옷 상태 체력 하한(`IHealthFloor`, 반피)·부위 모델 제거·방패 상실·파괴 이펙트·히트스톱·"○○ 파괴!" 글자·갑옷 피격음, 안내 내레이션·힌트 아웃라인, 그로기 앉기, 데미지 숫자 맞은 지점·Overlay 머티리얼, 근접 화살 발사 보정(조준선 위 발사), 엔딩 내레이션(`NarrationPlayer.Finished`), 적 진영 울타리(Splines)·NavMesh Build Height Mesh, 테스트 패널 적 강타, 보스 정강이 히트박스 보강 |
 | 2026-12-07 | Settings, Audio, UI, InspectorGuide | 볼륨 설정: 일시정지 메뉴 슬라이더(전체·배경음·효과음, `VolumeSettings`·`SettingsSliderView`), 믹서 볼륨 노출, BGM 균형을 `Music` 소스 볼륨으로 이동 |
 | 2026-12-07 | World, Stage, Enemy, InspectorGuide | 진영 울타리 개선: 점프로 넘을 수 없는 높은 모델로 교체, 클리어 시 게이트 쪽 출구 개방(`Stage.exitFence`), 입구·출구 정렬, NavMesh 다시 Bake |
+| 2026-12-07 | Enemy, InspectorGuide | 점프·울타리 밀착 시 추적이 끊기던 진영 구역 확대, 적이 멈추기 직전 회전 오류 수정 |
