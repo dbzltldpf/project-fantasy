@@ -25,7 +25,9 @@ namespace ProjectFantasy.Combat
         public int MaxHealth => maxHealth;
         public int CurrentHealth { get; private set; }
         public bool IsAlive => CurrentHealth > 0;
-        public bool IsInvincible => isInvincibleForced || Time.time < invincibleEndTime;
+        // 테스트 메뉴용 무적 (회피·부활로 풀리지 않음)
+        public bool IsTestInvincible { get; set; }
+        public bool IsInvincible => IsTestInvincible || isInvincibleForced || Time.time < invincibleEndTime;
 
         public event Action<int, int> HealthChanged;
         public event Action<DamageInfo> Damaged;
