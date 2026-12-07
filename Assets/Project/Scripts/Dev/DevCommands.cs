@@ -22,7 +22,6 @@ namespace ProjectFantasy.Dev
         [Tooltip("종료 시 타이틀 화면 복귀")]
         [SerializeField] private GameFlowPresenter gameFlowPresenter;
 
-        private bool isInvincible;
         private static readonly float[] SpeedSteps = { 1f, 2f, 0.5f };
         private int speedIndex;
         private void OnEnable()
@@ -75,11 +74,7 @@ namespace ProjectFantasy.Dev
             if (stageDirector.CurrentStageIndex + 1 >= stageDirector.StageCount) return;
             stageDirector.GoToStage(stageDirector.CurrentStageIndex + 1);
         }
-        private void ToggleInvincible()
-        {
-            isInvincible = !isInvincible;
-            playerHealth.SetInvincible(isInvincible);
-        }
+        private void ToggleInvincible() => playerHealth.IsTestInvincible = !playerHealth.IsTestInvincible;
         private void KillStageEnemies()
         {
             foreach (Health enemyHealth in stageDirector.CurrentGroup.GetComponentsInChildren<Health>())
@@ -96,7 +91,6 @@ namespace ProjectFantasy.Dev
         }
         private void KillPlayer()
         {
-            isInvincible = false;
             playerHealth.Kill();
         }
         private void CycleGameSpeed()

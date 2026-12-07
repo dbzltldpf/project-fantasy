@@ -216,7 +216,7 @@
 | 필드 | 하는 일 | 넣을 값 |
 |---|---|---|
 | Max Level | 최대 레벨 | 50 |
-| Experience Base / Exponent | 다음 레벨 필요 경험치 = 기본값 × 레벨^지수 | 100 / 1.5 (Lv 1→2: 100, Lv 49→50: 34,300) |
+| Experience Base / Exponent | 다음 레벨 필요 경험치 = 기본값 × 레벨^지수 | 1 / 1.5 (Lv 1→2: 1, Lv 49→50: 343) |
 | Tier Unlock Levels | 티어별 해금 레벨 (개수 = 최대 티어) | 1, 10, 20, 30, 40 |
 | Bonus Per Level | 레벨당 보너스 (무기·마법서 피해, 방패 방어력) | 0.01 (1%) |
 | Display Names | 창·알림 이름 (`MasteryType` 순서) | 맨손, 한손검, 양손검, 활, 한손 석궁, 양손 석궁, Wand, Staff, 방패, 마법서 |
@@ -427,7 +427,7 @@
 | Main Camera | ThirdPersonCamera | Aim Blend Speed | 6 |
 | Canvas / UI Presenters | PlayerAimPresenter · PlayerMenuPresenter · PlayerHudPresenter | 플레이어·카메라·UI 참조 (Menu는 Inventory Window·**Mastery Window**(필수)·**Pause Presenter**) | `Create Inventory UI` → `Create Mastery UI`가 자동 연결, Pause Presenter는 직접 연결 |
 | PausePresenter | PausePresenter | **Input Handler** / **Third Person Camera** / **Pause Menu View** / **Inventory Window** / **Mastery Window** | 플레이어 / Main Camera / PauseMenuWindow / 인벤토리 창 / 숙련도 창 |
-| PauseMenuWindow | PauseMenuView | **Root** / **Dev Panel** / Show Dev Panel | 일시정지 패널 / DevPanel / 켬 (**제출 빌드 전 끔**) |
+| PauseMenuWindow | PauseMenuView | **Root** / **Dev Panel** / Show Dev Panel | 일시정지 패널 / DevPanel / 켬 (제출 빌드에서도 켬) |
 | PauseMenuWindow / DevPanel | DevPanelView | **Previous Stage** / **Next Stage** / **Toggle Invincible** / **Kill Stage Enemies** / **Heavy Hit Stage Enemies** / **Kill Player** / **Cycle Game Speed** / **Speed Label** / **Exit** | 각 버튼 (OnClick 비움) / 배속 버튼 텍스트 (`배속 x1`) ([Dev](Features/Dev.md)) |
 | DevCommands | DevCommands | **Dev Panel View** / **Stage Director** / **Pause Presenter** / **Player Health** / **Game Flow Presenter** | DevPanel / Stage / PausePresenter / 플레이어 / GameFlow |
 | PauseMenuWindow / Root / ControlsPanel | Image · Vertical Layout Group · Content Size Fitter | Fit (가로·세로) / Pivot·Anchor / Pos | Preferred Size / 오른쪽 위 (1, 1) / (-40, -40), 줄은 `Row` + 키·동작 TMP ([UI](Features/UI.md)) |

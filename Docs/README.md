@@ -103,3 +103,4 @@ Assets/Project/Scripts/
 | 2026-12-07 | World, Stage, Enemy, InspectorGuide | 진영 울타리 개선: 점프로 넘을 수 없는 높은 모델로 교체, 클리어 시 게이트 쪽 출구 개방(`Stage.exitFence`), 입구·출구 정렬, NavMesh 다시 Bake |
 | 2026-12-07 | Enemy, InspectorGuide | 점프·울타리 밀착 시 추적이 끊기던 진영 구역 확대, 적이 멈추기 직전 회전 오류 수정 |
 | 2026-12-07 | Camera, RangedCombat, InspectorGuide | 조준 시야 개선: 조준 카메라를 뒤·오른쪽으로 이동(머리가 조준점을 가리지 않게), 활·양손 석궁 발사 지점 조정, 벽 앞에서 줌할 때 카메라가 앞으로 튀던 문제 수정 |
+| 2026-12-07 | README, Dev, Mastery, Settings, InspectorGuide | 제출 준비: 게임 이름·아이콘, README(실행·테스트 메뉴·조작법), 테스트 무적 유지(`Health.IsTestInvincible`), 숙련도 성장 속도 조정, 첫 실행 해상도 수정 |

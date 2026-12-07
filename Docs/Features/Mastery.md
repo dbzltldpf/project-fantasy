@@ -32,7 +32,7 @@
  → PlayerMasteryRewarder: 처치 순간 장착 무기 숙련 + 활성 보조 장비 숙련 각각 전액
 ```
 - 무기를 바꿔 가며 때려도 **처치 순간** 장비 기준. 비활성 보조 장비(무기와 맞지 않음)는 받지 않는다.
-- 필요 경험치 = `experienceBase × 현재 레벨^experienceExponent` (기본 100 × Lv^1.5), 한 번에 여러 레벨 상승 가능, 최대 레벨이면 누적 안 함.
+- 필요 경험치 = `experienceBase × 현재 레벨^experienceExponent` (1 × Lv^1.5, 짧은 플레이에서도 성장이 보이게 낮춤), 한 번에 여러 레벨 상승 가능, 최대 레벨이면 누적 안 함.
 
 ### 티어 장착 조건
 - 해금 레벨: T0 = 1, T1 = 10, T2 = 20, T3 = 30, T4 = 40 (`tierUnlockLevels`).
@@ -58,7 +58,7 @@
 | 에셋/컴포넌트 | 필드 | 기본값 | 의미 |
 |---|---|---|---|
 | MasteryData | maxLevel | 50 | 최대 레벨 |
-| MasteryData | experienceBase / experienceExponent | 100 / 1.5 | 경험치 곡선 |
+| MasteryData | experienceBase / experienceExponent | 1 / 1.5 | 경험치 곡선 |
 | MasteryData | tierUnlockLevels | 1, 10, 20, 30, 40 | 티어별 해금 레벨 (개수 = 최대 티어) |
 | MasteryData | bonusPerLevel | 0.01 | 레벨당 보너스 |
 | MasteryData | displayNames | 맨손 … 마법서 | 창·알림 이름 (`MasteryType` 순서, 개수 다르면 경고) |
@@ -90,3 +90,4 @@
 |---|---|
 | 2026-10-07 | 최초 작성: 무기 종류별 숙련(석궁 한손/양손 분리), 처치 경험치(장착 무기·보조 장비 각각 전액), 티어 장착 조건, 레벨당 보너스, 숙련도 창(K), 테스트 옵션 |
 | 2026-10-07 | 티어 0부터: 해금 T0 = Lv 1 … T4 = Lv 40 |
+| 2026-12-07 | `experienceBase` 100 → 1, 테스트 모드 끔 (에디터와 빌드의 성장 속도를 같게) |
