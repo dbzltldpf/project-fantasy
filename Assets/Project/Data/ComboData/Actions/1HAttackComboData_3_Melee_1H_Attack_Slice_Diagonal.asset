@@ -10,42 +10,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 711cd0bca8cbfbd4794ba0a7d621252e, type: 3}
-  m_Name: 1HAttackComboData_3_Melee_1H_Attack_Chop
+  m_Name: 1HAttackComboData_3_Melee_1H_Attack_Slice_Diagonal
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Combat.ActionData
-  clip: {fileID: 7400000, guid: 1788310ab9667c54a949061810ed3821, type: 2}
+  clip: {fileID: 7400000, guid: 4a1c5b0b56ee4444aa26fc9bb3942ff8, type: 2}
   stateName: 
-  lengthFrames: 29
+  lengthFrames: 25
   playbackSpeed: 1
   crossFadeDuration: 0.1
   events:
-  - rid: 1646186660429561944
-  - rid: 1646186660429561945
-  - rid: 1056537649960190034
-  - rid: 1056537832464580704
+  - rid: 1646186660429561942
+  - rid: 1056537649960190033
+  - rid: 1056537832464580703
   references:
     version: 2
     RefIds:
-    - rid: 1056537649960190034
+    - rid: 1056537649960190033
       type: {class: CancelWindowEvent, ns: ProjectFantasy.Combat, asm: Assembly-CSharp}
       data:
-        startFrame: 20
-        endFrame: 29
-    - rid: 1056537832464580704
+        startFrame: 14
+        endFrame: 25
+    - rid: 1056537832464580703
       type: {class: SoundEvent, ns: ProjectFantasy.Audio, asm: Assembly-CSharp}
       data:
-        startFrame: 16
-        endFrame: 20
+        startFrame: 6
+        endFrame: 14
         sound: {fileID: 11400000, guid: a6d17936e3440914584a13a69995e287, type: 2}
-    - rid: 1646186660429561944
+    - rid: 1646186660429561942
       type: {class: HitWindowEvent, ns: ProjectFantasy.Combat, asm: Assembly-CSharp}
       data:
-        startFrame: 16
-        endFrame: 20
+        startFrame: 6
+        endFrame: 14
         damageMultiplier: 1.5
-        hitStopDuration: 0.06
-    - rid: 1646186660429561945
-      type: {class: ComboWindowEvent, ns: ProjectFantasy.Combat, asm: Assembly-CSharp}
-      data:
-        startFrame: 17
-        endFrame: 27
-        transitionFrame: 24
+        hitStopDuration: 0.1

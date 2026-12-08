@@ -10,42 +10,42 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 711cd0bca8cbfbd4794ba0a7d621252e, type: 3}
-  m_Name: 1HAttackComboData_2_Melee_1H_Attack_Slice_Diagonal
+  m_Name: 1HAttackComboData_2_Melee_1H_Attack_Slice_Diagonal_Left
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Combat.ActionData
-  clip: {fileID: 7400000, guid: 4a1c5b0b56ee4444aa26fc9bb3942ff8, type: 2}
+  clip: {fileID: 7400000, guid: c95c89eb26a9554498542be01e2d7cb5, type: 2}
   stateName: 
-  lengthFrames: 25
+  lengthFrames: 23
   playbackSpeed: 1
   crossFadeDuration: 0.1
   events:
-  - rid: 1646186660429561942
-  - rid: 1646186660429561943
-  - rid: 1056537649960190033
-  - rid: 1056537832464580703
+  - rid: 1646186660429561944
+  - rid: 1056537649960190034
+  - rid: 1056537832464580704
+  - rid: 3505161895483277390
   references:
     version: 2
     RefIds:
-    - rid: 1056537649960190033
+    - rid: 1056537649960190034
       type: {class: CancelWindowEvent, ns: ProjectFantasy.Combat, asm: Assembly-CSharp}
       data:
-        startFrame: 14
-        endFrame: 25
-    - rid: 1056537832464580703
+        startFrame: 15
+        endFrame: 23
+    - rid: 1056537832464580704
       type: {class: SoundEvent, ns: ProjectFantasy.Audio, asm: Assembly-CSharp}
       data:
-        startFrame: 6
+        startFrame: 10
         endFrame: 14
         sound: {fileID: 11400000, guid: a6d17936e3440914584a13a69995e287, type: 2}
-    - rid: 1646186660429561942
+    - rid: 1646186660429561944
       type: {class: HitWindowEvent, ns: ProjectFantasy.Combat, asm: Assembly-CSharp}
       data:
-        startFrame: 6
-        endFrame: 14
+        startFrame: 10
+        endFrame: 15
         damageMultiplier: 1
         hitStopDuration: 0.06
-    - rid: 1646186660429561943
+    - rid: 3505161895483277390
       type: {class: ComboWindowEvent, ns: ProjectFantasy.Combat, asm: Assembly-CSharp}
       data:
         startFrame: 11
         endFrame: 21
-        transitionFrame: 15
+        transitionFrame: 17
