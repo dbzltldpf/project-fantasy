@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace ProjectFantasy.Combat
 {
     // ActionData 재생: 프레임 시계를 진행하며 이벤트 구간 진입·유지·종료 호출 (재생 중 GC 없음)
@@ -14,7 +16,8 @@ namespace ProjectFantasy.Combat
         public bool IsPlaying => Current != null;
         public float CurrentFrame => Current != null ? elapsedTime * Current.FrameRate : 0f;
         public bool IsFinished => Current != null && CurrentFrame >= Current.LengthFrames;
-
+        // 액션이 끝날 때까지 남은 시간 (초)
+        public float RemainingTime => Current != null ? Mathf.Max(0f, Current.LengthFrames - CurrentFrame) / (Current.FrameRate * Current.PlaybackSpeed) : 0f;
         public ActionPlayer(IActionContext context)
         {
             this.context = context;

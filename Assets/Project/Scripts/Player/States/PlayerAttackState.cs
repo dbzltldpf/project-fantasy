@@ -19,6 +19,9 @@ namespace ProjectFantasy.Player
 
         private AttackComboData ComboData => Controller.AttackComboData;
         private bool isCancelWindowOpen;
+        private float attackReadyTime;
+        // 이동으로 캔슬해도 원래 액션이 끝날 때까지 다음 공격 불가
+        public bool IsReady => Time.time >= attackReadyTime;
         public PlayerAttackState(PlayerController controller) : base(controller)
         {
             actionPlayer = new ActionPlayer(this);
@@ -54,6 +57,7 @@ namespace ProjectFantasy.Player
             if (hasQueuedAttack || CanChainCombo) return false;
             if (HasMoveInput)
             {
+                attackReadyTime = Time.time + actionPlayer.RemainingTime;
                 Controller.ChangeState(Controller.LocomotionState);
                 return true;
             }
