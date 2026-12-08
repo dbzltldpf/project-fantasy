@@ -243,3 +243,4 @@ Dead: 콜라이더·에이전트 끔, 사망 모션 → corpseDuration 후 비�
 | 2026-11-27 | 튜닝: Mage 공격 쿨타임 1~1.5 → 2.5~3.5 (플레이어가 지팡이를 쓸 틈), 적 범위 마법 쿨타임 5. 적 프리팹에 소리 Emitter ([Audio](Audio.md)) |
 | 2026-12-04 | 그로기 앉기(`groggyState` Sit_Floor_Idle, `groggyCrossFade`·`groggyRecoverCrossFade`, `EnemyGroggyState` Down → Recover), 방패 상실·복구(`EnemyLoadout.RemoveShield`·`RestoreShield`, `CanGuard`를 현재 방패 기준으로), 진영 울타리·NavMesh `Build Height Mesh` ([World](World.md)) |
 | 2026-12-07 | 진영 구역 확대(Scale (1.04, 4, 1): 점프·울타리 밀착 시 추적 끊김 수정), 멈추기 직전 적 회전 오류 수정(`EnemyNavigator.MinFacingSqrMagnitude`) |
+| 2026-12-08 | Minion·Warrior·보스의 한손 콤보도 새 순서 적용 (`Enemy_Minion`·`Enemy_Warrior`에 `Melee_1H_Attack_Slice_Diagonal_Left` 상태 추가) |

@@ -178,7 +178,7 @@ flowchart LR
 - `PlayerController.CanUseItems`: 장비 변경·아이템 사용 가능 상태 = Locomotion·Reload (그 외 상태에서는 "지금은 사용할 수 없습니다"). 상태 비교는 `IsCurrentState`.
 - 피격 경직은 플레이어 `PlayerHitReactionData`(0.45초), 적 `EnemyHitReactionData`(0.7초)로 분리 ([Combat](Combat.md)).
 - `AimHeadFader`는 `sharedMaterial`만 교체 → 인스턴스 머티리얼이 생기지 않고, 비활성화 시 원래 머티리얼로 복구.
-- 회피 진입은 `PlayerStateBase.TryStartDodge`(쿨 확인 후 입력 소비 → 쿨 중 입력은 버퍼에 남음). 공격 중 회피 캔슬은 지원하지 않는다.
+- 회피 진입은 `PlayerStateBase.TryStartDodge`(쿨 확인 후 입력 소비 → 쿨 중 입력은 버퍼에 남음). 공격 중에는 캔슬 구간에서만 회피할 수 있다.
 - 예정: 주목(락온), 저스트 회피, 스태미나, 점프 시작/착지 애니메이션.
 
 ## 변경 이력
@@ -205,3 +205,4 @@ flowchart LR
 | 2026-11-25 | 근접 공격을 조준점(카메라) 방향으로, 조준 머리 페이드(`AimHeadFader`), 석궁 장전 중 회피·이동·무기 교체, 발사 후 회피 캔슬, `HasMoveInput`·`TryHandleQuickSlot`·`CanUseItems` 공용화, 활 당김(`Draw`), 플레이어 피격 경직 0.45초(전용 에셋) |
 | 2026-11-27 | 소리 알림: `PlayerItemHandler.Equipped`(직접 바꿀 때만)·`PickedUp`, `RangedDraw.Started`, `PlayerSpellTargetState.Enter`·`PlayerCastState`에서 시전 시작 알림, `PlayerAttackState`의 `IActionContext.PlaySound` ([Audio](Audio.md)) |
 | 2026-11-30 | `PlayerAimPresenter` 게이지: 활 당김 우선, 아니면 마법 쿨타임. `PlayerSpellTargetState`에서 쿨타임 중 클릭 시 `NotifyCastRejected` |
+| 2026-12-08 | 이동 키를 누르고 공격하면 막타 후딜레이가 생략되어 콤보가 빨라지던 문제 수정 (`PlayerAttackState.IsReady`) |

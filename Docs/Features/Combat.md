@@ -20,7 +20,7 @@
 | [Action/ActionEvent.cs](../../Assets/Project/Scripts/Combat/Action/ActionEvent.cs) | 이벤트 베이스: `[startFrame, endFrame)` 구간, `OnBegin` / `OnTick` / `OnEnd`, 검증 |
 | [Action/Events/](../../Assets/Project/Scripts/Combat/Action/Events/) | `HitWindowEvent`(타격 구간), `ComboWindowEvent`(입력 예약·전이 프레임), `CancelWindowEvent`(회피·이동으로 후딜레이 캔슬), `MoveEvent`(전진), `SoundEvent`(지정 프레임 소리 신호 → `MeleeAttacker.SoundCued`, [Audio](Audio.md)) |
 | [DamageInfoExtensions.cs](../../Assets/Project/Scripts/Combat/DamageInfoExtensions.cs) | `IsFromWeapon(WeaponType)`: 가해자 무기 종류 확인 (가드 파괴·무거운 타격음 공용) |
-| [Action/ActionPlayer.cs](../../Assets/Project/Scripts/Combat/Action/ActionPlayer.cs) | 프레임 시계 진행, 이벤트 진입·유지·종료 호출 (GC 없음, 프레임 드랍 시에도 구간 1회 실행 보장) |
+| [Action/ActionPlayer.cs](../../Assets/Project/Scripts/Combat/Action/ActionPlayer.cs) | 프레임 시계 진행, 이벤트 진입·유지·종료 호출 (GC 없음, 프레임 드랍 시에도 구간 1회 실행 보장), 남은 시간(`RemainingTime`) |
 | [Action/IActionContext.cs](../../Assets/Project/Scripts/Combat/Action/IActionContext.cs) | 이벤트가 소유자에게 요청하는 동작 (판정, 콤보 창, 캔슬 구간, 이동) – 플레이어는 `PlayerAttackState`, 적은 `EnemyAttackState`가 구현 (적은 캔슬 구간 빈 구현) |
 | [Action/Editor/ActionDataEditor.cs](../../Assets/Project/Scripts/Combat/Action/Editor/ActionDataEditor.cs) | ActionData 인스펙터: 타임라인 열기, 이벤트 추가·삭제, 검증 경고 표시 |
 | [Action/Editor/ActionTimelineWindow.cs](../../Assets/Project/Scripts/Combat/Action/Editor/ActionTimelineWindow.cs) | 타임라인 창: 대상·캐릭터·무기 선택, 재생 제어, 선택 이벤트 상세 |
@@ -44,6 +44,7 @@ frame 0 ──── 6 ────── 10 ── 14 ────────�
 - **HitWindowEvent**: 구간마다 `BeginSwing` → 매 프레임 `TickHit` → `EndSwing`. 한 액션에 여러 개 두면 다단 히트(대상 목록은 구간마다 초기화)
 - **ComboWindowEvent**: 구간 안에서만 공격 입력을 예약, 예약되면 `transitionFrame`에 다음 액션 시작 → 히트·팔로스루가 잘리지 않음
 - **CancelWindowEvent**: 구간 안에서 회피 입력 → 즉시 회피, 이동 입력 → 남은 후딜레이를 버리고 Locomotion. 이동 캔슬은 예약 공격이 없고 이어 갈 다음 타의 콤보 창이 닫혔을 때만(`CanChainCombo`) → 방향키를 누른 채 연타해도 콤보가 끊기지 않음. 휘두르는 중(타격 구간)에는 캔슬 불가
+  - 이동으로 캔슬해도 다음 근접 공격은 원래 액션이 끝날 시각까지 기다린다(`ActionPlayer.RemainingTime` → `PlayerAttackState.IsReady`). 방향키를 누르고 연타해도 콤보 속도가 같다. 회피 캔슬에는 대기가 없다.
 - **MoveEvent**: 구간 동안 정면으로 `speed` 전진 (재생 속도 배율 적용)
 - **종료**: 예약이 없으면 `lengthFrames`에서 Locomotion 복귀
 - 이벤트는 에셋 공유 데이터 → 런타임 상태는 `IActionContext` 구현체(플레이어는 `PlayerAttackState`)가 보관. 적 AI도 같은 인터페이스로 재사용
@@ -217,3 +218,4 @@ Length               ───────────────────�
 | 2026-11-27 | 소리 알림: `ShieldGuard.GuardBroken`, `MeleeAttacker.SoundCued`·`CueSound`, `IActionContext.PlaySound`, `SoundEvent`(타임라인 노란색), `RangedAttacker.ShotFired(shot, profile)`·`Impacted`, `DamageInfoExtensions.IsFromWeapon` ([Audio](Audio.md)) |
 | 2026-11-30 | 무효 피드백: `DamageResult.Rejected` 반환, 근접 무효 시 히트스톱 생략(`MeleeAttacker`), 무효 화살은 박히지 않고 튕김(`Projectile`), `RangedAttacker.Impacted`에 결과 전달. `GuardBroken`이 `DamageInfo`를 넘김 |
 | 2026-12-04 | Health 체력 하한 단계(`IHealthFloor`, 보스 갑옷 상태), `RangedAttacker.IsLaunchBlocked`(발사 지점~조준점 사이 막힘 검사, [Ranged Combat](RangedCombat.md)) |
+| 2026-12-08 | 한손검 콤보 개선: 새 대각선 베기 `Melee_1H_Attack_Slice_Diagonal_Left`(오른쪽 위 → 왼쪽 아래)를 2타로, 기존 대각선을 3타(피해 1.5배, 히트스톱 0.1)로 옮겨 베는 방향이 번갈아 이어짐. 1타 전이 26 → 18, 내려찍기 액션 제거. 이동 캔슬 뒤 공격 대기(`ActionPlayer.RemainingTime`) |
