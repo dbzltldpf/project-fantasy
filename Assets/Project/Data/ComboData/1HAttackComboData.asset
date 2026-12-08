@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectFantasy.Combat.AttackComboData
   actions:
   - {fileID: 11400000, guid: b7285329015ea0d4cb4f97b3d9d0a4cd, type: 2}
+  - {fileID: 11400000, guid: a34846fde12e65e4ba44400daf6b0d52, type: 2}
   - {fileID: 11400000, guid: 80e67bbe6d71e7245b97780c43e825d4, type: 2}
-  - {fileID: 11400000, guid: 8cded41797867044094fa02199cfd36e, type: 2}

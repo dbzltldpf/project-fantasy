@@ -48,4 +48,4 @@ MonoBehaviour:
       data:
         startFrame: 7
         endFrame: 21
-        transitionFrame: 26
+        transitionFrame: 18

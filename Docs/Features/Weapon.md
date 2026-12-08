@@ -119,7 +119,7 @@
    | 무기 | 모델 | Type | Grip Hand | Occupies Off Hand | 대기 모션 | 콤보 |
    |---|---|---|---|---|---|---|
    | 맨손 | — | Unarmed | Right | ❌ | `Melee_Unarmed_Idle` | Punch_A → Kick |
-   | 한손검 | `sword_1handed` | OneHanded | Right | ❌ | `Idle_A` | 1H Slice_Horizontal → Slice_Diagonal → Chop |
+   | 한손검 | `sword_1handed` | OneHanded | Right | ❌ | `Idle_A` | 1H Slice_Horizontal → Slice_Diagonal_Left → Slice_Diagonal |
    | 양손검 | `sword_2handed` | TwoHanded | Right | ✅ | `Melee_2H_Idle` | 2H Slice → Chop → Spin |
    | 지팡이 | `wand` | Wand (**MagicWeaponData**) | Right | ❌ | `Idle_A` | — (Spell: 직선 마법탄) |
    | 스태프 | `staff` | Staff (**MagicWeaponData**, allowsShield ❌) | Right | ❌ | `Idle_A` | — (Spell: 범위 마법) |
@@ -137,7 +137,7 @@
 - `unarmedWeapon`은 **필수**. 비어 있으면 시작 시 콘솔 에러.
 - 무기 모델이 손에서 어긋나면 먼저 클립 마스크(1번)를 확인. grip 보정은 마지막 수단.
 - 칼날 값은 Action Timeline 창 Scene 미리보기(노란 선)로 확인하며 조정 ([Combat](Combat.md)). 플레이 중 값 변경은 무기 교체 시 반영.
-  - Sword1H: Base (0, 1.39, 0), Tip (0, 0.3, 0), Radius 0.3 (내려찍기도 맞도록 두껍게) / Sword2H: Base (0, 0.65, 0), Tip (0, 1.88, 0), Radius 0.1
+  - Sword1H: Base (0, 1.39, 0), Tip (0, 0.3, 0), Radius 0.3 / Sword2H: Base (0, 0.65, 0), Tip (0, 1.88, 0), Radius 0.1
 - 적(스켈레톤 등)은 `EquipmentVisual` + `WeaponData`를 그대로 재사용 가능.
 - 클립 Root Transform은 Rotation/Y/XZ 모두 **Bake Into Pose ✓ + Based Upon: Original** (FBX 재추출 시 .anim에 재적용).
 - 필드별 역할·권장값: [인스펙터 가이드](../InspectorGuide.md).
@@ -158,3 +158,4 @@
 | 2026-11-18 | `IWeaponWielder` 추가 (현재 무기 종류 조회, 적 무기 제한) |
 | 2026-11-25 | `RangedWeaponData` 당기기 필드(`drawDuration`·속도·데미지 배율), 석궁 공격력 상향 |
 | 2026-11-25 | 맨손에도 마법서 장착 허용(`SpellbookData.CanEquipWith`, 배율은 마법 무기일 때만), 마법서 쥐는 자세 조정, 플레이어 장비 설명 문구 |
+| 2026-12-08 | 한손검 콤보 순서 변경 ([Combat](Combat.md)) |

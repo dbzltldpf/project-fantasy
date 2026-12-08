@@ -61,7 +61,7 @@ namespace ProjectFantasy.Player
                 return true;
             }
 
-            if (!Controller.CanAttack || !InputHandler.ConsumeAttack()) return false;
+            if (!Controller.CanAttack || !Controller.AttackState.IsReady || !InputHandler.ConsumeAttack()) return false;
 
             Controller.ChangeState(Controller.AttackState);
             return true;
