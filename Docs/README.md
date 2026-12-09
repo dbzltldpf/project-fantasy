@@ -105,3 +105,4 @@ Assets/Project/Scripts/
 | 2026-12-07 | Camera, RangedCombat, InspectorGuide | 조준 시야 개선: 조준 카메라를 뒤·오른쪽으로 이동(머리가 조준점을 가리지 않게), 활·양손 석궁 발사 지점 조정, 벽 앞에서 줌할 때 카메라가 앞으로 튀던 문제 수정 |
 | 2026-12-07 | README, Dev, Mastery, Settings, InspectorGuide | 제출 준비: 게임 이름·아이콘, README(실행·테스트 메뉴·조작법), 테스트 무적 유지(`Health.IsTestInvincible`), 숙련도 성장 속도 조정, 첫 실행 해상도 수정 |
 | 2026-12-08 | Combat, Player, Weapon, Enemy, InspectorGuide | 한손검 콤보 개선: 새 대각선 베기 추가, 베는 방향이 번갈아 이어지도록 순서 변경, 이동 키를 누르고 공격하면 콤보가 빨라지던 문제 수정 |
+| 2026-12-09 | PartBreak, InspectorGuide | 보스 왼팔 파괴 시 팔은 남기고 방패만 떨어뜨림 (박힌 화살이 떠 보이던 문제 해결, 부서진 팔에 1.5배 피해 유지) |
