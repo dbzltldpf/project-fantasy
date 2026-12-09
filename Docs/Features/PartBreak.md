@@ -3,7 +3,7 @@
 ## 개요
 보스 몸을 부위(머리·몸통·왼팔)로 나눠 **맞은 부위마다 내구도**를 따로 깎는다. 내구도는 보스 최대 체력의 비율로 정해진다.
 부위가 하나도 안 부서진 동안(갑옷 상태)은 **체력이 절반 아래로 내려가지 않아** 부위 파괴가 처치 조건이 된다. 체력이 하한에 닿으면 내레이션이 부위를 부수라고 알려 주고, 안 부서진 부위의 아웃라인이 깜빡인다.
-부위가 부서지면 그 부위 모델(투구·망토·왼팔)이 사라지고, 폭발 이펙트·히트스톱·"○○ 파괴!" 글자·소리가 나며, 보스가 주저앉아 그로기에 빠진다. 왼팔이 부서지면 방패도 잃는다. 귀환·리스폰 시 모든 부위가 복구된다.
+부위가 부서지면 투구·망토가 사라지고(왼팔은 방패만 떨어뜨리고 팔은 남음), 폭발 이펙트·히트스톱·"○○ 파괴!" 글자·소리가 나며, 보스가 주저앉아 그로기에 빠진다. 왼팔이 부서지면 방패도 잃는다. 귀환·리스폰 시 모든 부위가 복구된다.
 피해는 기존 전투 흐름(`Health`)을 그대로 쓰고, 부위 시스템은 `IDamageMultiplier`(배율)·`IHealthFloor`(체력 하한)·`Health.Damaged`(내구도) 세 지점에만 연결된다.
 
 ## 구성 스크립트
@@ -56,14 +56,14 @@ ShieldGuard.GuardBroken(양손검 가드 파괴) → removesShield 부위에 같
 ```
 - 내구도는 **배율·방어력이 적용된 최종 피해**만큼 깎인다. 하한에 막혀 체력이 안 깎여도 `Damaged`는 그대로 나가므로 부위 내구도는 계속 깎인다.
 - 최대 내구도 = `최대 체력 × 비율`(반올림, 최소 1). 체력은 `EnemyController.Awake`에서 정해지므로 `ResetState`에서 계산한다.
-- 현재 `Warrior_Boss` 최대 체력 600, 하한 비율 0.5(300) → 머리 48 · 몸통 90 · 왼팔 60 (비율 0.08 / 0.15 / 0.1, 파괴 배율 1.5)
+- 현재 `Warrior_Boss` 최대 체력 600, 하한 비율 0.5(300) → 머리 48 · 몸통 90 · 왼팔(표시 이름 "방패") 60 (비율 0.08 / 0.15 / 0.1, 파괴 배율 1.5)
 - 배율은 매 타격마다 `IsBroken`을 새로 확인하므로 파괴 직후부터 자동으로 바뀐다.
 - `ArmorBlocked` 알림은 `DamageHitPart` 뒤에서 확인한다. 부위가 아닌 곳을 맞아도 하한에 닿으면 알린다.
 
 ### 파괴 연출
 ```
 PartBroken(부위)
- ├─ BrokenPartVisual    : 부위 렌더러 끄기 (투구·망토·왼팔 모델이 사라짐)
+ ├─ BrokenPartVisual    : 부위 렌더러 끄기 (투구·망토가 사라짐, 왼팔은 렌더러 없음)
  ├─ PartBreakShieldLoss : removesShield면 방패 모델 숨김 + 막기 끔
  ├─ PartBreakEffect     : 부위 중심에 PartBreakExplosion(OneShot) + HitStop 0.15초
  ├─ DamageNumberEmitter : "○○ 파괴!" 글자 (수명 2.5배, [UI](UI.md))
@@ -82,7 +82,7 @@ ArmorBlocked : isHinting = true
 Update       : isHinting일 때만, 안 부서진 부위 아웃라인을 검정 ↔ hintColor로 PingPong
 PartBroken / CombatReset : isHinting = false → 전 부위 검정
 ```
-- **파괴 렌더러와 힌트 렌더러를 나눈다.** 부서져 사라지는 건 투구·망토·왼팔이지만, 맞혀야 하는 곳(콜라이더)은 머리·몸통·왼팔이라 힌트는 머리+투구, 몸통+망토, 왼팔에 그린다. 힌트 렌더러를 비우면 파괴 렌더러를 쓴다.
+- **파괴 렌더러와 힌트 렌더러를 나눈다.** 부서져 사라지는 건 투구·망토뿐이지만, 맞혀야 하는 곳(콜라이더)은 머리·몸통·왼팔이라 힌트는 머리+투구, 몸통+망토, 왼팔에 그린다. 힌트 렌더러를 비우면 파괴 렌더러를 쓴다.
 - 아웃라인 셰이더는 가산 혼합이라 **검정 = 보이지 않음**, 밝기(HDR 색)로 강약을 준다. 알파는 쓰지 않는다.
 - 색은 `MaterialPropertyBlock` + 슬롯 인덱스로 아웃라인 슬롯에만 적용 (머티리얼 복사본 생성 없음).
 
@@ -115,7 +115,7 @@ PartBroken → PartBreakGroggy → EnemyController.StartGroggy(시간)
 1. 보스 프리팹 루트(= `Health`·`EnemyController`가 있는 오브젝트)에 `BreakablePartManager`, `BrokenPartVisual`, `PartBreakShieldLoss`, `PartBreakEffect`, `PartBreakNarration`, `BrokenPartOutline`, `PartBreakGroggy` 추가 (`PartBreakEffect`는 `HitStop` 필요).
 2. 뼈 아래에 부위별 히트박스 콜라이더 배치 (루트 캡슐은 제거).
 3. `BreakablePartManager` → **Breakable Parts**에 부위마다 이름·콜라이더·렌더러·힌트 렌더러·내구도 비율·배율·방패 상실 지정.
-   - 렌더러는 부서져 사라질 메시 (KayKit Skeleton: 투구·망토·`ArmLeft`), 힌트 렌더러는 맞혀야 할 메시 (`Head`+투구, `Body`+망토, `ArmLeft`).
+   - 렌더러는 부서져 사라질 메시 (KayKit Skeleton: 투구·망토, 왼팔은 비움), 힌트 렌더러는 맞혀야 할 메시 (`Head`+투구, `Body`+망토, `ArmLeft`).
    - 한 콜라이더를 여러 부위에 넣으면 첫 부위만 쓰고 경고를 띄운다.
 4. `BrokenPartOutline` → **Outline Material** = `PartBreakOutline`, 힌트 색(HDR)·깜빡임 속도 조정.
 5. `PartBreakEffect` → **Break Effect Prefab** = `PartBreakExplosion` (원본 이펙트에서 Looping 끈 Variant).
@@ -148,3 +148,4 @@ PartBroken → PartBreakGroggy → EnemyController.StartGroggy(시간)
 | 2026-11-06 | 부위 파괴 그로기(`PartBreakGroggy`, `EnemyGroggyState`, `StartGroggy`), 내구도를 최대 체력 비율로 변경(`durabilityRatio`) |
 | 2026-11-11 | `Warrior_Boss` 최대 체력 120 → 600 (부위 파괴를 충분히 체감하도록) |
 | 2026-12-04 | 부위 파괴 강조: 부위 3개(머리·몸통·왼팔)로 정리, 갑옷 상태 체력 하한(`IHealthFloor`, 반피), 부위 모델 제거(`BrokenPartVisual`), 왼팔 파괴 시 방패 상실(`PartBreakShieldLoss`)·가드 파괴 시 방패 부위 피해, 폭발 이펙트·히트스톱(`PartBreakEffect`), "○○ 파괴!" 글자, 안내 내레이션(`ArmorBlocked`·`PartBreakNarration`), 아웃라인을 파괴 번쩍임 → 힌트 깜빡임으로 변경(`hintRenderers`), 그로기 앉기·일어서기, 정강이 히트박스 보강 |
+| 2026-12-09 | 왼팔 파괴 시 팔은 남기고 방패만 떨어뜨림 (팔 렌더러를 파괴 렌더러에서 힌트 렌더러로 옮김, 표시 이름 "방패"): 숨긴 팔의 뼈에 박힌 화살이 떠 보이던 문제 해결, 부서진 팔을 계속 맞혀 1.5배 피해 |

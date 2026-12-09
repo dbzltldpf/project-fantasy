@@ -406,7 +406,7 @@
 | BreakablePartManager (보스, 직접 추가) | Armored Health Ratio / Breakable Parts | 부위가 안 부서졌을 때 체력 하한 / 부위별 이름·히트박스·파괴 렌더러·힌트 렌더러·내구도 비율·배율·방패 상실 | 0.5 / 머리·몸통·왼팔, 파괴 렌더러 = 투구·망토·왼팔, 힌트 렌더러 = 머리+투구·몸통+망토·왼팔, 왼팔만 Removes Shield ([Part Break](Features/PartBreak.md)) |
 | PartBreakGroggy (보스, 직접 추가) | Groggy Duration | 부위 파괴 시 그로기 시간 | 3 |
 | BrokenPartOutline (보스, 직접 추가) | Outline Material / Hint Color / Blink Speed | 갑옷에 막히면 안 부서진 부위 힌트 깜빡임 | `PartBreakOutline` / 밝은 HDR 빨강 / 2 |
-| BrokenPartVisual · PartBreakShieldLoss (보스, 직접 추가) | — | 파괴 부위 모델 숨김 / 왼팔 파괴 시 방패 상실 | 필드 없음 |
+| BrokenPartVisual · PartBreakShieldLoss (보스, 직접 추가) | — | 파괴 부위 모델(투구·망토) 숨김 / 왼팔 파괴 시 방패 상실 | 필드 없음 |
 | PartBreakEffect (보스, 직접 추가) | Break Effect Prefab / Break Hit Stop Duration / Effect Root | 파괴 폭발 이펙트·히트스톱 | `PartBreakExplosion` / 0.15 / 비움 |
 | PartBreakNarration (보스, 직접 추가) | Armor Blocked / Armor Broken Narration / Narration Player | 보스전 안내 내레이션 | `Boss_ArmorBlocked` / `Boss_ArmorBroken` / 비움(자동 탐색) |
 
