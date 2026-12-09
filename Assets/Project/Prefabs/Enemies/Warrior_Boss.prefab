@@ -305,9 +305,9 @@ MonoBehaviour:
   - displayName: "\uC67C\uD314"
     colliders:
     - {fileID: 6313619197798893682}
-    renderers:
+    renderers: []
+    hintRenderers:
     - {fileID: 7981553809001041443}
-    hintRenderers: []
     normalMultiplier: 1
     brokenMultiplier: 1.5
     durabilityRatio: 0.1
